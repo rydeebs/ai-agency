@@ -119,6 +119,9 @@ http.route({
         consentTermsAt: value.consentTermsAt,
         emailSubject,
         emailBody,
+        // The website emails a branded PDF itself when it can; the CRM then
+        // records the lead without sending a duplicate text email.
+        resultEmailDelivery: value.resultEmailDelivery === "website" ? "website" : "crm",
       });
       return Response.json({ ok: true, assessmentId }, { status: 202 });
     } catch (error) {

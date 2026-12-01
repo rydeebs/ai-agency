@@ -53,7 +53,25 @@ Set these values in the website deployment (for example, Vercel project environm
 | `CONVEX_LEAD_INGEST_SECRET` | Shared bearer secret; must equal the CRM deployment's `WEBSITE_LEAD_INGEST_SECRET` |
 | `RATE_LIMIT_SALT` | Optional secret used to hash request addresses for process-local abuse throttling |
 | `TOOL_RESULTS_GATE_MODE` | `preview` (default) shows one useful result before the email gate and the complete report after submission; `email-only` shows no preview and delivers the complete result only by email |
+| `SMTP_USER`, `SMTP_PASS` | The sending mailbox and its app password (Google Workspace by default). Used for the visitor's PDF report and the team copy, and for intake notes. `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` are optional overrides |
+| `INTAKE_EMAIL_TO` | Team recipients for lead copies; defaults to `team@newrevgen.com`, comma-separated list allowed |
+| `INTAKE_WEBHOOK_URL` | Optional Slack/Zapier-style webhook that also gets a short lead notification (never the PDF) |
+| `REPORT_REPLY_TO` | Reply-to on the visitor's report email; defaults to `team@newrevgen.com` |
+| `REPORT_DELIVERY_MODE` | Set to `outbox` to write every report email to disk instead of sending it (tests and local QA) |
+| `REPORT_OUTBOX_DIR` | Outbox folder; defaults to `.report-outbox/` in the server's working directory |
 
-Submissions fail closed if the Convex URL or shared secret is missing; the browser never receives either value. The public-page audit accepts only HTTP(S), revalidates redirects and DNS, blocks private/local address ranges, limits response size and duration, and applies a process-local throttle. Add a platform-level rate limit in front of `/api/tools/*` for distributed production enforcement.
+### Emailed PDF reports
+
+After the email gate, `/api/tools/submit` recalculates the result, renders a branded PDF with `@react-pdf/renderer` (`src/lib/report`), and emails it to the visitor with a short HTML message. The team gets the same PDF by email with the lead as reply-to, plus the optional webhook notification. When the CRM is configured the lead is also recorded there with `resultEmailDelivery: "website"`, so the CRM does not send its own text email; if the website could not email the visitor, the CRM sends its text result email as the fallback.
+
+Locally, with no SMTP credentials, report emails (HTML, text, and the PDF) are written to `.report-outbox/` instead of being sent. Preview the sample report for any assessment in `npm run dev`:
+
+- `/dev/reports/<tool-slug>` renders the PDF from fixed sample inputs
+- `/dev/reports/<tool-slug>?view=email` shows the visitor email
+- `/dev/reports/<tool-slug>?view=team` shows the team copy
+
+These routes return 404 in production builds. Fonts (OFL, from Fontsource) and the logo are read from disk and listed in `outputFileTracingIncludes` in `next.config.ts`.
+
+A submission fails closed when neither the website (SMTP) nor the CRM could deliver the report; the browser never receives the Convex URL or shared secret. The public-page audit accepts only HTTP(S), revalidates redirects and DNS, blocks private/local address ranges, limits response size and duration, and applies a process-local throttle. Add a platform-level rate limit in front of `/api/tools/*` for distributed production enforcement.
 
 Result calculations are repeated on the server instead of trusting browser values. Only respondents who select the benchmark checkbox have the six comparable metrics saved for future aggregate reporting.

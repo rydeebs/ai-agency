@@ -138,10 +138,10 @@ export const assessmentTools: ToolDefinition[] = [
         label: "Could this lead-to-booked-job system operate for 10 business days without the owner?",
         type: "select",
         options: [
-          { label: "No—the process would largely stop", value: "0" },
+          { label: "No, the process would largely stop", value: "0" },
           { label: "Only with major gaps or constant calls", value: "0.35" },
           { label: "Mostly, with a few owner decisions", value: "0.7" },
-          { label: "Yes—the team and systems can run it", value: "1" },
+          { label: "Yes, the team and systems can run it", value: "1" },
         ],
       },
     ],

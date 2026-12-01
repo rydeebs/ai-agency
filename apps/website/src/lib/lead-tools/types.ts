@@ -60,6 +60,53 @@ export interface BenchmarkMetrics {
   ownerIndependence?: number;
 }
 
+/** A 0..max score drawn as a gauge in the PDF report. */
+export interface ResultGauge {
+  label: string;
+  value: number;
+  max: number;
+  band?: string;
+  /** True when a lower value is the healthier one (owner dependence). */
+  lowerIsBetter?: boolean;
+}
+
+/** One horizontal bar. `value` is plotted against `max`; `display` is the printed label. */
+export interface ResultBar {
+  label: string;
+  value: number;
+  max: number;
+  display: string;
+}
+
+export interface ResultBarChart {
+  title: string;
+  /** "score" bars are 0 to 100 health scores; "count" bars are plain quantities. */
+  scale: "score" | "count";
+  caption?: string;
+  bars: ResultBar[];
+}
+
+/** Low, middle, and high scenario values for the calculator range chart. */
+export interface ResultRange {
+  title: string;
+  caption?: string;
+  low: number;
+  middle?: number;
+  high: number;
+}
+
+/**
+ * Structured chart data for the emailed PDF report. Every number here is
+ * derived from the respondent's inputs or the deterministic score; nothing is
+ * a third-party statistic.
+ */
+export interface ResultVisuals {
+  gauges?: ResultGauge[];
+  barCharts?: ResultBarChart[];
+  range?: ResultRange;
+  signals?: Array<{ label: string; passed: boolean }>;
+}
+
 export interface ToolResult {
   toolSlug: ToolSlug;
   preview: {
@@ -74,6 +121,7 @@ export interface ToolResult {
   nextAction: string;
   disclaimer: string;
   benchmarkMetrics: BenchmarkMetrics;
+  visuals?: ResultVisuals;
 }
 
 export interface LeadIdentity {

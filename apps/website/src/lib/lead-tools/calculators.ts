@@ -6,7 +6,7 @@ import type {
   ToolSlug,
 } from "./types";
 
-const bookingUrl = "https://calendar.app.google/fvAx1yvcih4jMp346";
+export const bookingUrl = "https://calendar.app.google/fvAx1yvcih4jMp346";
 
 const numberValue = (answers: ToolAnswers, key: string): number => {
   const value = answers[key];
@@ -34,7 +34,7 @@ const currency = (value: number): string =>
   }).format(Math.max(0, Math.round(value)));
 
 const range = (low: number, high: number): string =>
-  `${currency(low)}–${currency(high)}`;
+  `${currency(low)} to ${currency(high)}`;
 
 function maturityBand(score: number): string {
   if (score < 40) return "Exposed";
@@ -73,7 +73,7 @@ function calculateRevenueLeak(answers: ToolAnswers): ToolResult {
           ratioValue(answers, "ownerIndependence") * 0.35) *
         100,
       description:
-        "Opportunities should move because the system assigns the work—not because the owner remembers it.",
+        "Opportunities should move because the system assigns the work, not because the owner remembers it.",
     },
     {
       title: "System visibility",
@@ -141,6 +141,28 @@ function calculateRevenueLeak(answers: ToolAnswers): ToolResult {
     nextAction: `Start with ${leaks[0]?.title.toLowerCase() ?? "the lowest-scoring workflow"}: document the handoff, assign one owner, and measure it weekly for 30 days.`,
     disclaimer:
       "This directional model uses your inputs and conservative scenario assumptions. It is not a promise of recovered revenue or financial advice.",
+    visuals: {
+      gauges: [{ label: "Revenue-system score", value: score, max: 100, band }],
+      barCharts: [
+        {
+          title: "Score by workflow",
+          scale: "score",
+          caption: "Each workflow is scored 0 to 100 from your answers. Lower bars are the likeliest leaks.",
+          bars: categoryScores.map((category) => ({
+            label: category.title,
+            value: clampScore(category.score),
+            max: 100,
+            display: `${clampScore(category.score)}`,
+          })),
+        },
+      ],
+      range: {
+        title: "Modeled monthly opportunity",
+        caption: "Conservative low and high scenarios built only from your lead volume, job value, and open estimates.",
+        low: monthlyLow,
+        high: monthlyHigh,
+      },
+    },
     benchmarkMetrics: {
       missedCallRecovery: clampScore(ratioValue(answers, "missedCallHandling") * 100),
       responseTime: clampScore(ratioValue(answers, "responseTime") * 100),
@@ -178,7 +200,7 @@ function calculateMissedCalls(answers: ToolAnswers): ToolResult {
     },
     headline: `${range(low, high)} in monthly revenue may be exposed.`,
     summary:
-      "This is scenario modeling—not expected recovered revenue. It estimates the booked-job value attached to missed qualified calls if they behaved like answered qualified calls.",
+      "This is scenario modeling, not expected recovered revenue. It estimates the booked-job value attached to missed qualified calls if they behaved like answered qualified calls.",
     metrics: [
       { label: "Low scenario / month", value: currency(low) },
       { label: "Middle scenario / month", value: currency(middle) },
@@ -187,7 +209,7 @@ function calculateMissedCalls(answers: ToolAnswers): ToolResult {
       {
         label: "Gross-profit exposure / month",
         value: range(low * marginLow, high * marginHigh),
-        detail: `Using the selected ${Math.round(marginLow * 100)}%–${Math.round(marginHigh * 100)}% margin range`,
+        detail: `Using the selected ${Math.round(marginLow * 100)}% to ${Math.round(marginHigh * 100)}% margin range`,
       },
     ],
     findings: [
@@ -214,6 +236,35 @@ function calculateMissedCalls(answers: ToolAnswers): ToolResult {
       "Pull 30 days of call logs, sample the missed calls, and tag which were genuine opportunities. That replaces the two most sensitive assumptions with observed data.",
     disclaimer:
       "Potentially exposed revenue is not guaranteed recovery. The low, middle, and high cases vary the most uncertain conversion assumptions around the values you supplied.",
+    visuals: {
+      range: {
+        title: "Monthly revenue potentially exposed",
+        caption: "Low and high cases vary your missed-call, qualified-call, and booking assumptions around the values you entered.",
+        low,
+        middle,
+        high,
+      },
+      barCharts: [
+        {
+          title: "From calls to booked-job equivalents (monthly)",
+          scale: "count",
+          caption: "Each step applies one of your own percentages to the step above it.",
+          bars: (() => {
+            const missedCalls = calls * missed;
+            const qualified = missedCalls * opportunities;
+            const booked = qualified * booking;
+            const max = Math.max(1, calls);
+            const fmt = (value: number) => (value >= 10 ? Math.round(value).toLocaleString("en-US") : value.toFixed(1));
+            return [
+              { label: "Inbound calls", value: calls, max, display: fmt(calls) },
+              { label: "Missed calls", value: missedCalls, max, display: fmt(missedCalls) },
+              { label: "Missed sales opportunities", value: qualified, max, display: fmt(qualified) },
+              { label: "Jobs those calls could have booked", value: booked, max, display: fmt(booked) },
+            ];
+          })(),
+        },
+      ],
+    },
     benchmarkMetrics: {},
   };
 }
@@ -280,10 +331,31 @@ function calculateEstimateGap(answers: ToolAnswers): ToolResult {
     findings,
     nextAction:
       ownership === 0
-        ? "Assign one owner and a dated next action to every open estimate, beginning with the 7–29 day queue."
-        : "Run a 30-day follow-up test on the 7–29 day queue and compare incremental closes with your current baseline.",
+        ? "Assign one owner and a dated next action to every open estimate, beginning with the 7 to 29 day queue."
+        : "Run a 30-day follow-up test on the 7 to 29 day queue and compare incremental closes with your current baseline.",
     disclaimer:
       "This model discounts older estimates and applies a conservative incremental close-rate range. It does not assume every open estimate is recoverable.",
+    visuals: {
+      gauges: [{ label: "Follow-up maturity", value: score, max: 100 }],
+      barCharts: [
+        {
+          title: "Open estimates by age",
+          scale: "count",
+          caption: "Older estimates are discounted in the model because fewer of them are still viable.",
+          bars: [
+            { label: "Open 7 to 13 days", value: open7, max: Math.max(1, open7, open14, open30), display: `${Math.round(open7)}` },
+            { label: "Open 14 to 29 days", value: open14, max: Math.max(1, open7, open14, open30), display: `${Math.round(open14)}` },
+            { label: "Open 30 days or more", value: open30, max: Math.max(1, open7, open14, open30), display: `${Math.round(open30)}` },
+          ],
+        },
+      ],
+      range: {
+        title: "Modeled recovery opportunity",
+        caption: "A modest incremental close-rate range applied to age-weighted open estimate value.",
+        low,
+        high,
+      },
+    },
     benchmarkMetrics: {
       estimateFollowUp: score,
     },
@@ -363,6 +435,25 @@ function calculateSellerIndependence(answers: ToolAnswers): ToolResult {
       },
     ],
     findings: risks,
+    visuals: {
+      gauges: [
+        { label: "Owner dependence", value: ownerDependence, max: 100, lowerIsBetter: true },
+        { label: "Revenue transferability", value: transferability, max: 100 },
+      ],
+      barCharts: [
+        {
+          title: "Repeatability by area",
+          scale: "score",
+          caption: "0 means no reliable process; 100 means consistent, measured, and owned without the owner.",
+          bars: scored.map((item) => ({
+            label: item.title,
+            value: clampScore(item.value * 100),
+            max: 100,
+            display: `${clampScore(item.value * 100)}`,
+          })),
+        },
+      ],
+    },
     nextAction: `Choose one recurring exception inside ${risks[0]?.title.toLowerCase() ?? "the lowest-scoring area"}, document the decision rule, assign a non-owner decision maker, and review the outcome weekly.`,
     disclaimer:
       "This operational check is not a valuation, diligence report, legal opinion, or assurance that a business can operate without its owner.",

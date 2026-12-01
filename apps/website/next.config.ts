@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: repoRoot,
   },
+  // The PDF report reads its fonts and logo from disk at runtime.
+  outputFileTracingIncludes: {
+    "/api/tools/submit": ["./src/lib/report/fonts/*.woff", "./public/images/logo.png"],
+    "/dev/reports/*": ["./src/lib/report/fonts/*.woff", "./public/images/logo.png"],
+  },
   async redirects() {
     return [
       {

@@ -207,6 +207,10 @@ export async function auditWebsite(websiteUrl: string): Promise<ToolResult> {
         : "Run one real mobile call and form submission through the complete handoff to verify what page markup alone cannot see.",
     disclaimer:
       "This is a tightly scoped automated assessment of one public page, not a full accessibility, SEO, analytics, security, or conversion review. Some tools load only after interaction and may not be detectable from server-rendered HTML.",
+    visuals: {
+      gauges: [{ label: "Signals detected", value: passCount, max: allFindings.length }],
+      signals: allFindings.map((item) => ({ label: item.title, passed: item.status === "pass" })),
+    },
     benchmarkMetrics: {},
   };
 }
