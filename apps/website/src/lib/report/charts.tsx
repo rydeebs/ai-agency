@@ -111,7 +111,7 @@ export function BarChart({ chart }: { chart: ResultBarChart }) {
                   style={[
                     styles.barFill,
                     { width: `${Math.max(width * 100, 3)}%`, backgroundColor: fill },
-                    fill === colors.lime || fill === colors.yellow ? { borderWidth: 0.8, borderColor: "#B9BD9A" } : {},
+                    fill === colors.lime ? { borderWidth: 0.8, borderColor: "#B9BD9A" } : {},
                   ]}
                 />
               ) : null}
@@ -171,11 +171,11 @@ export function RangeChart({ range, period = "per month" }: { range: ResultRange
   );
 }
 
-/** Small round status mark: lime check for a pass, yellow exclamation for a warning. */
+/** Small round status mark: lime check for a pass, purple exclamation for a warning. */
 export function StatusMark({ passed, size = 14 }: { passed: boolean; size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 14 14">
-      <Circle cx={7} cy={7} r={7} fill={passed ? colors.lime : colors.yellow} />
+      <Circle cx={7} cy={7} r={7} fill={passed ? colors.lime : colors.lavender} />
       {passed ? (
         <Path d="M4 7.2 L6.1 9.2 L10 5" stroke={colors.dark} strokeWidth={1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       ) : (

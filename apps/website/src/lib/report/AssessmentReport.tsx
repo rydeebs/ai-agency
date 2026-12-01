@@ -363,7 +363,7 @@ export function AssessmentReport({ model, logoSrc }: { model: ReportModel; logoS
               <View key={signal.label} style={styles.signalRow}>
                 <StatusMark passed={signal.passed} />
                 <Text style={styles.signalLabel}>{signal.label}</Text>
-                <Text style={[styles.signalState, { color: signal.passed ? colors.ink : "#9A6B00" }]}>
+                <Text style={[styles.signalState, { color: signal.passed ? colors.ink : colors.purpleInk }]}>
                   {signal.passed ? "Detected" : "Not detected"}
                 </Text>
               </View>
@@ -382,7 +382,7 @@ export function AssessmentReport({ model, logoSrc }: { model: ReportModel; logoS
                 <View style={{ flex: 1 }}>
                   <View style={styles.findingTitleRow}>
                     <Text style={styles.h3}>{finding.title}</Text>
-                    <Text style={[styles.pill, { backgroundColor: passed ? colors.lime : colors.yellow }]}>
+                    <Text style={[styles.pill, { backgroundColor: passed ? colors.lime : colors.lavenderTint }]}>
                       {passed ? "Looks solid" : "Needs attention"}
                     </Text>
                   </View>

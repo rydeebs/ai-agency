@@ -5,8 +5,10 @@ export const colors = {
   darkLine: "#2E3035",
   lime: "#D3F463",
   limeCard: "#D8F66F",
-  pink: "#FF7D84",
-  yellow: "#FFE176",
+  purple: "#8D96FD",
+  lavender: "#C9CDFE",
+  lavenderTint: "#E4E6FF",
+  purpleInk: "#4A53B8",
   blue: "#007AFF",
   bodyBg: "#EFEFEF",
   panel: "#F5F5F3",
@@ -24,8 +26,8 @@ export const fonts = {
 
 /** Health color for a 0 to 100 score where higher is better. */
 export function scoreTone(score: number): string {
-  if (score < 40) return colors.pink;
-  if (score < 70) return colors.yellow;
+  if (score < 40) return colors.purple;
+  if (score < 70) return colors.lavender;
   return colors.lime;
 }
 
