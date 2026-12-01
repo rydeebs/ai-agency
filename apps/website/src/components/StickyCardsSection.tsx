@@ -201,6 +201,7 @@ export function StickyCardsSection() {
                   }}
                 >
                   <video
+                    aria-hidden="true"
                     autoPlay
                     loop
                     muted

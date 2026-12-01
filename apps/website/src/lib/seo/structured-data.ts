@@ -1,19 +1,17 @@
 import type { QuestionAnswer } from "@/components/landing/types";
 
-export const siteUrl = "https://newrevgen.com";
-export const organizationId = `${siteUrl}/#organization`;
+import { absoluteUrl, organizationId } from ".";
+
+export { absoluteUrl, organizationId, siteUrl } from ".";
 
 type JsonLdNode = Record<string, unknown>;
 
-export function absoluteUrl(path: string): string {
-  return path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`;
-}
-
+// The full Organization node is emitted site-wide by the root layout; this is a named reference to it.
 const provider = {
   "@type": "Organization",
   "@id": organizationId,
   name: "NewRevGen",
-  url: `${siteUrl}/`,
+  url: "https://newrevgen.com/",
 };
 
 export function serviceNode({

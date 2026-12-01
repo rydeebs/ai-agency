@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { absoluteUrl } from "./structured-data";
+import { buildMetadata } from ".";
 
+/** Thin wrapper kept for the roofing pages; prefer `buildMetadata` from "@/lib/seo". */
 export function pageMetadata({
   path,
   title,
@@ -10,22 +11,6 @@ export function pageMetadata({
   title: string;
   description: string;
 }): Metadata {
-  const url = absoluteUrl(path);
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: "NewRevGen",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  // Content titles may carry a "| NewRevGen" suffix; the layout template adds it.
+  return buildMetadata({ path, title: title.replace(/\s*\|\s*NewRevGen$/, ""), description });
 }

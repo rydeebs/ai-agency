@@ -10,8 +10,9 @@ const bookingUrl = "https://calendar.app.google/fvAx1yvcih4jMp346";
 const navLinks = [
   { label: "Roofing", href: "/roofing" },
   { label: "Contractors", href: "/operations" },
+  { label: "Industries", href: "/industries" },
+  { label: "Resources", href: "/resources" },
   { label: "All tools", href: "/tools" },
-  { label: "What we fix", href: "/#services" },
 ];
 
 export function ToolHeader() {

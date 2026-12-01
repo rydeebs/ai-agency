@@ -10,7 +10,8 @@ export function Navbar() {
   const navLinks = [
     { label: "Roofing", href: "/roofing" },
     { label: "Contractors", href: "/operations" },
-    { label: "Capabilities", href: "/#services" },
+    { label: "Industries", href: "/industries" },
+    { label: "Resources", href: "/resources" },
     { label: "Tools", href: "/tools" },
     { label: "About", href: "/about" },
   ];

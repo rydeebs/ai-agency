@@ -93,8 +93,10 @@ export function FAQSection() {
                 }}
               >
                 {/* Question header */}
+                <h3 style={{ margin: 0, fontSize: 'inherit', fontWeight: 'inherit' }}>
                 <button
                   type="button"
+                  aria-expanded={openIndex === index}
                   onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
                   style={{
                     display: 'flex',
@@ -137,6 +139,7 @@ export function FAQSection() {
                     {openIndex === index ? '−' : '+'}
                   </span>
                 </button>
+                </h3>
 
                 {/* Answer body */}
                 <div

@@ -1,20 +1,38 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
 
-const navLinksCol1 = [
-  { label: 'Roofing', href: '/roofing' },
-  { label: 'Contractors', href: '/operations' },
-  { label: 'Why Us', href: '/#why-us' },
-  { label: 'Capabilities', href: '/#services' },
-  { label: 'Free Assessments', href: '/tools' },
-];
-
-const navLinksCol2 = [
-  { label: 'About Us', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Privacy', href: '/privacy' },
-  { label: 'Terms', href: '/terms' },
+const footerColumns: Array<{ heading: string; links: Array<{ label: string; href: string }> }> = [
+  {
+    heading: 'Company',
+    links: [
+      { label: 'Why Us', href: '/#why-us' },
+      { label: 'Capabilities', href: '/#services' },
+      { label: 'About Us', href: '/about' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    heading: 'Industries',
+    links: [
+      { label: 'Roofing', href: '/roofing' },
+      { label: 'Contractors & Service', href: '/operations' },
+      { label: 'HVAC', href: '/industries/hvac' },
+      { label: 'Plumbing', href: '/industries/plumbing' },
+      { label: 'Propane & Fuel', href: '/industries/propane-fuel-delivery' },
+      { label: 'Accounting Firms', href: '/firms' },
+      { label: 'All Industries', href: '/industries' },
+    ],
+  },
+  {
+    heading: 'Resources',
+    links: [
+      { label: 'Guides', href: '/resources' },
+      { label: 'Free Assessments', href: '/tools' },
+      { label: 'AI 101', href: '/101' },
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Terms', href: '/terms' },
+    ],
+  },
 ];
 
 export function Footer() {
@@ -82,61 +100,35 @@ export function Footer() {
               justifyContent: 'space-between',
             }}
           >
-            {/* Nav links — two columns */}
-            <div style={{ display: 'flex', gap: 'clamp(24px, 5vw, 48px)' }}>
-              {/* Col 1 */}
-              <div>
-                {navLinksCol1.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
+            {/* Nav link columns */}
+            <nav aria-label="Footer" className="footer-columns">
+              {footerColumns.map((column) => (
+                <div key={column.heading}>
+                  <p
                     style={{
-                      display: 'block',
-                      marginBottom: 'clamp(8px, 2vw, 12px)',
-                      fontSize: 'clamp(14px, 2.5vw, 16px)',
-                      color: 'rgba(255,255,255,0.6)',
-                      textDecoration: 'none',
+                      fontSize: '12px',
+                      letterSpacing: '2px',
+                      textTransform: 'uppercase',
+                      color: 'rgba(255,255,255,0.35)',
+                      fontWeight: 600,
+                      margin: '0 0 clamp(10px, 2vw, 14px)',
                       fontFamily: 'var(--font-dm-sans, DM Sans, sans-serif)',
-                      transition: 'color 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => {
-                      (e.target as HTMLAnchorElement).style.color = 'white';
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.target as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.6)';
                     }}
                   >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-              {/* Col 2 */}
-              <div>
-                {navLinksCol2.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    style={{
-                      display: 'block',
-                      marginBottom: 'clamp(8px, 2vw, 12px)',
-                      fontSize: 'clamp(14px, 2.5vw, 16px)',
-                      color: 'rgba(255,255,255,0.6)',
-                      textDecoration: 'none',
-                      fontFamily: 'var(--font-dm-sans, DM Sans, sans-serif)',
-                      transition: 'color 0.2s ease',
-                    }}
-                    onMouseEnter={(e) => {
-                      (e.target as HTMLAnchorElement).style.color = 'white';
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.target as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.6)';
-                    }}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
+                    {column.heading}
+                  </p>
+                  <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                    {column.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className="footer-link">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
 
             {/* Book a Call button */}
             <a

@@ -34,7 +34,33 @@ const publicPages = [
   "/tools/seller-independence-check",
   "/privacy",
   "/terms",
+  "/industries",
+  "/industries/hvac",
+  "/industries/plumbing",
+  "/industries/electrical",
+  "/industries/propane-fuel-delivery",
+  "/industries/septic-excavation-well-drilling",
+  "/industries/restoration",
+  "/industries/waste-moving-logistics",
+  "/resources",
+  "/resources/stop-losing-revenue-from-missed-calls",
+  "/resources/follow-up-on-open-estimates",
+  "/resources/what-to-automate-first",
+  "/resources/ai-receptionist-vs-answering-service",
+  "/resources/connect-crm-dispatch-accounting",
+  "/resources/ai-for-accounting-firms-client-data",
+  "/resources/reduce-owner-dependence-before-selling",
+  "/resources/what-a-practical-ai-pilot-looks-like",
 ];
+
+function jsonLdTypes(html) {
+  const types = new Set();
+  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    const data = JSON.parse(match[1]);
+    for (const node of data["@graph"] ?? [data]) types.add(node["@type"]);
+  }
+  return types;
+}
 
 const roofingServicePages = publicPages.filter((pathname) =>
   pathname.startsWith("/roofing/"),
@@ -299,7 +325,7 @@ test("homepage metadata and JSON-LD identify NewRevGen consistently", async () =
   assert.match(html, /<meta property="og:type" content="website"\/?>/);
   assert.match(
     html,
-    /<meta property="og:image" content="https:\/\/newrevgen\.com\/images\/cta-background\.png"\/?>/,
+    /<meta property="og:image" content="https:\/\/newrevgen\.com\/opengraph-image[^"]*"\/?>/,
   );
   assert.doesNotMatch(html, /newrevegen/i);
 
@@ -317,6 +343,51 @@ test("homepage metadata and JSON-LD identify NewRevGen consistently", async () =
   assert.equal(organization.contactPoint.contactType, "sales and customer support");
   assert.equal(organization.address["@type"], "PostalAddress");
   assert.equal(organization.address.addressCountry, "US");
+});
+
+test("every public page has one h1, a unique title, its own og:url, and valid JSON-LD", async () => {
+  const titles = new Map();
+  for (const pathname of publicPages) {
+    const html = await (await fetch(`${baseUrl}${pathname}`, { headers: { Accept: "text/html" } })).text();
+    const h1s = html.match(/<h1[\s>]/g) ?? [];
+    assert.equal(h1s.length, 1, `${pathname} has exactly one h1`);
+
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+    assert.ok(title, `${pathname} has a title`);
+    assert.ok(!titles.has(title), `${pathname} title duplicates ${titles.get(title)}`);
+    titles.set(title, pathname);
+
+    const expectedUrl = `https://newrevgen.com${pathname === "/" ? "" : pathname}`;
+    assert.match(
+      html,
+      new RegExp(`<meta property="og:url" content="${expectedUrl.replaceAll(".", "\\.")}/?"\\/?>`),
+      `${pathname} og:url`,
+    );
+    assert.match(html, /<meta property="og:image" content="https:\/\/newrevgen\.com\/[^"]*opengraph-image/, `${pathname} og:image`);
+
+    const types = jsonLdTypes(html);
+    assert.ok(types.has("Organization"), `${pathname} carries Organization JSON-LD`);
+    if (pathname !== "/privacy" && pathname !== "/terms") {
+      assert.ok(types.has("WebPage") || types.has("AboutPage") || types.has("ContactPage") || types.has("CollectionPage"), `${pathname} has a page node`);
+    }
+    if (pathname.startsWith("/industries/") || pathname.startsWith("/resources/") || ["/", "/operations", "/firms", "/101"].includes(pathname)) {
+      assert.ok(types.has("FAQPage"), `${pathname} has FAQPage JSON-LD`);
+    }
+    if (pathname.startsWith("/resources/")) assert.ok(types.has("Article"), `${pathname} has Article JSON-LD`);
+    if (pathname.startsWith("/industries/")) assert.ok(types.has("Service"), `${pathname} has Service JSON-LD`);
+  }
+});
+
+test("llms-full.txt and OG images are served without content negotiation errors", async () => {
+  const full = await fetch(`${baseUrl}/llms-full.txt`);
+  assert.equal(full.status, 200);
+  const text = await full.text();
+  assert.match(text, /Source: https:\/\/newrevgen\.com\/industries\/hvac/);
+  assert.match(text, /Source: https:\/\/newrevgen\.com\/resources\/what-to-automate-first/);
+
+  const og = await fetch(`${baseUrl}/industries/hvac/opengraph-image`, { headers: { Accept: "image/*" } });
+  assert.equal(og.status, 200);
+  assert.match(og.headers.get("content-type") ?? "", /^image\/png/);
 });
 
 test("trust pages contain substantive, specific content", async () => {
@@ -338,6 +409,10 @@ test("machine-readable discovery files are valid and reference canonical routes"
   assert.match(llms, /\*\*When to use NewRevGen\*\*/);
   assert.match(llms, /## Primary pages\n\n- \[Homepage\]/);
   assert.match(llms, /https:\/\/newrevgen\.com\/contact\.md/);
+  assert.match(llms, /## Industries\n\n/);
+  assert.match(llms, /https:\/\/newrevgen\.com\/industries\/hvac\.md/);
+  assert.match(llms, /https:\/\/newrevgen\.com\/resources\/what-to-automate-first\.md/);
+
   for (const pathname of publicPages.filter((page) => page.startsWith("/roofing"))) {
     assert.match(
       llms,

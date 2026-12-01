@@ -31,6 +31,7 @@ export function CTAVariant({ content, ctaHref = "#contact" }: Props) {
         }}
       >
         <video
+          aria-hidden="true"
           key={content.videoSrc ?? "/videos/cta-background.mp4"}
           autoPlay
           loop

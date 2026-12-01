@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Footer } from "../Footer";
 import { JsonLd } from "../JsonLd";
+import { webPageNode } from "@/lib/seo";
 import { CTAVariant } from "./CTAVariant";
 import { FAQVariant } from "./FAQVariant";
 import { ServicePageHeader } from "./ServicePageHeader";
@@ -24,6 +25,7 @@ export function ServicePage({ content }: ServicePageProps) {
     { path: content.path, label: content.breadcrumbLabel },
   ];
   const structuredData = jsonLdGraph([
+    webPageNode({ path: content.path, name: content.h1, description: content.meta.description }),
     serviceNode({ path: content.path, ...content.service }),
     faqPageNode(content.path, [...content.quickAnswers, ...content.faq.items]),
     breadcrumbNode(content.path, trail),

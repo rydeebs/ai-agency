@@ -129,6 +129,7 @@ export function WhatWeDoVariant({ content }: Props) {
             }}
           >
             <video
+              aria-hidden="true"
               autoPlay
               loop
               muted

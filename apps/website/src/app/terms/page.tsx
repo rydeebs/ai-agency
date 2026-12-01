@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Terms of Use | NewRevGen",
+export const metadata: Metadata = buildMetadata({
+  title: "Terms of Use",
   description: "Terms governing use of the NewRevGen website and revenue operations tools.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
