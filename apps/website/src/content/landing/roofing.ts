@@ -178,6 +178,14 @@ export const aiForRoofingContent: ServicePageContent = {
         title: "Owner dashboard",
         text: "A simple daily view of new leads, response speed, open estimates, and booked jobs.",
       },
+      {
+        title: "Ad data and optimization",
+        text: "Ad, call, CRM, and signed-job data in one warehouse, with AI agents that flag wasted spend and draft Meta and social ad changes for your approval.",
+      },
+      {
+        title: "Before and after and drone video",
+        text: "Marketing videos and images from your real jobs, including before and after reveals, drone footage edits, and social-ready cuts.",
+      },
     ],
     approvalNote:
       "You approve every message template before it goes live. Bulk messages, such as reopening old estimates, go out only after you review the list.",
@@ -212,6 +220,10 @@ export const aiForRoofingContent: ServicePageContent = {
       a: "With a free revenue leak assessment. We walk through how calls, leads, and estimates move through your company today, pick one workflow to fix first, and agree on how we will measure it.",
     },
     {
+      q: "Can you help with roofing marketing, ads, and video?",
+      a: "Yes. We can connect your ad accounts, calls, CRM, and signed jobs into one data warehouse, set up AI agents that read it to tune Meta and other social campaigns with your approval, and produce marketing videos and images from your jobs, such as before and after reveals and drone footage of a finished re-roof. If you need something custom built, we can build that too.",
+    },
+    {
       q: "Do you only work with roofing companies?",
       a: "No. Roofing is a main focus, and we also work with HVAC, plumbing, electrical, remodeling, and other owner-led contractors.",
     },
@@ -221,7 +233,7 @@ export const aiForRoofingContent: ServicePageContent = {
     name: "AI systems for roofing contractors",
     serviceType: "AI automation for roofing contractors",
     description:
-      "NewRevGen sets up missed-call text-back, AI call answering, instant lead response, estimate follow-up, and storm intake for owner-led roofing companies, built on their existing phone system and CRM with owner approval of customer-facing messages.",
+      "NewRevGen sets up missed-call text-back, AI call answering, instant lead response, estimate follow-up, storm intake, ad data and optimization, and before and after and drone video for owner-led roofing companies, built on their existing phone system and CRM with owner approval of customer-facing messages.",
     audience: "Owner-led roofing contractors",
   },
 };
@@ -675,7 +687,7 @@ export const roofingHubContent = {
     "NewRevGen helps owner-led roofing contractors answer more calls, respond to leads faster, and follow up on every estimate, using AI and automation built on the tools they already use. Start with the problem closest to booked work.",
   quickAnswer: {
     q: "What does NewRevGen do for roofing companies?",
-    a: "NewRevGen sets up practical AI and automation for roofing contractors: missed-call text-back and AI call answering, instant replies to web and Google leads, estimate follow-up, and storm surge intake. We start with one workflow, build it on your current phone system and CRM, and measure it before expanding.",
+    a: "NewRevGen sets up practical AI and automation for roofing contractors: missed-call text-back and AI call answering, instant replies to web and Google leads, estimate follow-up, and storm surge intake. We start with one workflow, build it on your current phone system and CRM, and measure it before expanding. We also build ad data pipelines, produce before and after and drone video, and build custom tools when a roofer needs something specific.",
   },
   pages: roofingServicePages.map((page) => ({
     href: page.path,

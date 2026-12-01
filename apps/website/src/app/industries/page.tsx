@@ -75,6 +75,14 @@ export default function IndustriesPage() {
           </Link>
         </div>
 
+        <h2>Marketing, data, and creative for any trade</h2>
+        <p>
+          Beyond operations, we build marketing data pipelines and data warehouses that AI agents read to optimize Meta
+          and other social ad campaigns, produce marketing videos and images such as before and after visuals and drone
+          footage edits, and build custom software when nothing off the shelf fits.{" "}
+          <Link href="/#capabilities">See everything we build</Link>.
+        </p>
+
         <h2>Don&apos;t see your industry?</h2>
         <p>
           The same patterns apply to equipment repair, automotive, appliance, pressure washing, property maintenance,

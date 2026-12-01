@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { IntakeChat } from "./IntakeChat";
+import { growthServiceLabels } from "@/content/capabilities";
 
 const industryLinks = [
   { label: "Roofing companies", href: "/roofing" },
@@ -17,6 +18,7 @@ export function WhatWeDoSection() {
     'Knowledge Intelligence',
     'Document Automation',
     'Analytics & Decision Support',
+    ...growthServiceLabels,
     'Human-in-the-Loop Controls',
     'Security & AI Governance',
     'Managed AI Deployment',
@@ -111,7 +113,7 @@ export function WhatWeDoSection() {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 'clamp(6px, 1.5vw, 10px)',
-                  animation: 'ticker-scroll 12s linear infinite',
+                  animation: 'ticker-scroll 16s linear infinite',
                 }}
               >
                 {tickerItems.map((service, i) => (

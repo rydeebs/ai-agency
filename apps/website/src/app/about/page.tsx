@@ -52,6 +52,14 @@ export default function AboutPage() {
           better data quality, lower administrative load, and more consistent
           execution.
         </p>
+        <p>
+          The work does not stop at the office. We also build marketing data
+          pipelines and data warehouses that AI agents read to optimize Meta
+          and other social ad campaigns, produce marketing videos and images
+          such as before and after visuals and drone footage edits, and build
+          custom software, portals, and agents when nothing off the shelf
+          fits. If a customer needs it, we can build it.
+        </p>
 
         <h2>Who we serve</h2>
         <p>

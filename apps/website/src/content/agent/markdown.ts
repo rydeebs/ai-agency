@@ -7,6 +7,7 @@ import { ai101Content } from "@/content/landing/101";
 import { firmsContent } from "@/content/landing/firms";
 import { operationsContent } from "@/content/landing/operations";
 import { homeFaqs } from "@/content/home";
+import { growthCapabilities, growthCapabilitiesIntro } from "@/content/capabilities";
 import { industries, getIndustry } from "@/content/industries";
 import { resources, getResource } from "@/content/resources";
 import type { Industry, QA, Resource, ResourceBlock } from "@/content/types";
@@ -26,7 +27,7 @@ const homeMarkdown = `# NewRevGen
 
 > Practical AI systems and workflow automation for growing businesses.
 
-NewRevGen designs, deploys, and manages AI systems that connect existing tools, automate repetitive work, and improve how a business sells, serves customers, and operates.
+NewRevGen designs, deploys, and manages AI systems that connect existing tools, automate repetitive work, and improve how a business markets, sells, serves customers, and operates. If a customer needs something built, NewRevGen can build it.
 
 ## When NewRevGen is a good fit
 
@@ -46,6 +47,16 @@ NewRevGen designs, deploys, and manages AI systems that connect existing tools, 
 - Internal knowledge search and grounded AI assistants
 - Reporting, dashboards, alerts, and operational metrics
 - Integrations across email, CRM, spreadsheets, calendars, accounting, and other systems
+- Marketing data pipelines and data warehouses that AI agents read
+- Meta and social ad optimization with human approval of changes
+- Marketing video and image production, including before and after visuals and drone footage edits
+- Custom software, AI agents, portals, and internal tools built to order
+
+## Marketing, data, and creative
+
+${growthCapabilitiesIntro.description}
+
+${growthCapabilities.map((capability) => `### ${capability.title}\n\n${capability.text}`).join("\n\n")}
 
 ## How engagements work
 
@@ -84,7 +95,7 @@ const aboutMarkdown = `# About NewRevGen
 
 > NewRevGen is an AI automation agency that turns useful AI capabilities into reliable day-to-day business systems.
 
-NewRevGen works with operationally intensive service businesses and growing teams whose work is coordinated through calls, email, forms, spreadsheets, CRMs, dispatch systems, accounting tools, and institutional knowledge. The team looks for repetitive, manual, slow, or error-prone workflows and improves them with practical automation and system integration.
+NewRevGen works with operationally intensive service businesses and growing teams whose work is coordinated through calls, email, forms, spreadsheets, CRMs, dispatch systems, accounting tools, and institutional knowledge. The team looks for repetitive, manual, slow, or error-prone workflows and improves them with practical automation and system integration. NewRevGen also builds marketing data pipelines and data warehouses that AI agents read to optimize Meta and other social ad campaigns, produces marketing videos and images such as before and after visuals and drone footage edits, and builds custom software when nothing off the shelf fits.
 
 ## Approach
 
@@ -466,6 +477,10 @@ ${list([
     `[Contractors and service businesses](${siteUrl}/operations): Revenue systems for field-service teams.`,
     `[Accounting and finance firms](${siteUrl}/firms): Workflow automation for professional practices.`,
   ])}
+
+## Marketing, data, and creative for any trade
+
+Beyond operations, NewRevGen builds marketing data pipelines and data warehouses that AI agents read to optimize Meta and other social ad campaigns, produces marketing videos and images such as before and after visuals and drone footage edits, and builds custom software when nothing off the shelf fits. See the [homepage capabilities](${siteUrl}/#capabilities).
 `;
 }
 

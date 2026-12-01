@@ -12,7 +12,7 @@ export const operationsContent: LandingContent = {
       "AI revenue systems built around how contractors actually operate: calls, estimates, dispatch, crews, reviews, and follow-up.",
   },
   summary:
-    "NewRevGen builds AI revenue systems for contractors and field-service businesses: missed-call text-back, instant lead response, estimate follow-up, AI-assisted call routing, and cleaner tools and reporting. We start with one measurable workflow inside the CRM and phone system you already use, and keep a person in charge of anything customer-facing or consequential.",
+    "NewRevGen builds AI revenue systems for contractors and field-service businesses: missed-call text-back, instant lead response, estimate follow-up, AI-assisted call routing, and cleaner tools and reporting. We start with one measurable workflow inside the CRM and phone system you already use, and keep a person in charge of anything customer-facing or consequential. We also build marketing data pipelines that AI agents read to optimize Meta and social ads, produce before and after and drone video for marketing, and build custom tools when nothing off the shelf fits.",
   schema: {
     kind: "Service",
     name: "AI revenue systems for contractors and service businesses",
@@ -59,6 +59,9 @@ export const operationsContent: LandingContent = {
       "CRM cleanup & enrichment",
       "Tool consolidation",
       "Owner dashboards that matter",
+      "Ad data pipelines & optimization",
+      "Before/after & drone video",
+      "Custom builds for your shop",
     ],
     videoSrc: "/videos/how-we-work.mp4",
   },
@@ -119,6 +122,9 @@ export const operationsContent: LandingContent = {
       "Routing rules",
       "Owner dashboards",
       "Tool consolidation",
+      "Ad optimization",
+      "Drone and job-site video",
+      "Custom builds",
     ],
     strip2: [
       "Concrete",
@@ -190,6 +196,14 @@ export const operationsContent: LandingContent = {
       {
         q: "Will this replace my office staff?",
         a: "No. It gives them back hours. We replace the chase work: manual follow-ups, missed-call text-backs, quote reminders, list-building, and status updates, so your team can focus on closing, scheduling, and customer experience.",
+      },
+      {
+        q: "Can you help us bring in more work, too?",
+        a: "Yes. We usually fix what happens after the lead comes in first, because that is the cheapest revenue to recover. From there we can build a marketing data pipeline that connects your ad accounts, calls, CRM, and booked jobs, set up AI agents that read it to tune Meta and other social campaigns with your approval, and produce marketing video and photos from your real jobs, like before and after shots and drone footage.",
+      },
+      {
+        q: "What if we need something you do not list here?",
+        a: "Tell us. We build custom tools, customer portals, integrations, dashboards, and AI agents for contractors. If your shop needs it, we will scope it plainly and build it.",
       },
       {
         q: "What does the free revenue leak assessment include?",
