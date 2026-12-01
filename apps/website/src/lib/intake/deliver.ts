@@ -1,50 +1,42 @@
 import { randomUUID } from "node:crypto";
-import nodemailer from "nodemailer";
+import { sendMail, teamRecipients, type OutgoingAttachment } from "@/lib/mail/smtp";
 import { formatIntake, type IntakeSubmission } from "./schema";
 
 export type DeliveryResult =
   | { ok: true; submissionId: string }
   | { ok: false; reason: "not_configured" | "failed" };
 
-interface TeamMessage {
+export interface TeamMessage {
   subject: string;
   text: string;
+  html?: string;
   replyTo?: string;
+  /** Email only; attachments are never forwarded to the webhook. */
+  attachments?: OutgoingAttachment[];
   source: string;
   payload: Record<string, unknown>;
 }
 
 /**
- * Email through the team's own mailbox over SMTP (Google Workspace by
- * default). Needs SMTP_USER (the sending address, e.g. team@newrevgen.com)
- * and SMTP_PASS (a Google app password). INTAKE_EMAIL_TO defaults to
- * team@newrevgen.com and accepts a comma-separated list.
+ * Email through the team's own mailbox over SMTP (see `@/lib/mail/smtp`:
+ * SMTP_USER + SMTP_PASS). INTAKE_EMAIL_TO defaults to team@newrevgen.com and
+ * accepts a comma-separated list. In development without SMTP the message is
+ * written to the local outbox instead.
  */
 async function sendEmail(message: TeamMessage): Promise<boolean | null> {
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  if (!user || !pass) return null;
-  const port = Number(process.env.SMTP_PORT ?? 465);
-  const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST ?? "smtp.gmail.com",
-    port,
-    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
-    auth: { user, pass },
-    connectionTimeout: 10_000,
-    socketTimeout: 10_000,
-  });
-  const to = (process.env.INTAKE_EMAIL_TO ?? "team@newrevgen.com")
-    .split(",")
-    .map((a) => a.trim())
-    .filter(Boolean);
-  await transport.sendMail({
-    from: { name: "NewRevGen website", address: user },
-    to,
-    subject: message.subject,
-    text: message.text,
-    ...(message.replyTo ? { replyTo: message.replyTo } : {}),
-  });
-  return true;
+  const outcome = await sendMail(
+    {
+      fromName: "NewRevGen website",
+      to: teamRecipients(),
+      subject: message.subject,
+      text: message.text,
+      html: message.html,
+      replyTo: message.replyTo,
+      attachments: message.attachments,
+    },
+    `team-${message.source}`,
+  );
+  return outcome === null ? null : true;
 }
 
 /** Slack/Zapier/Make-style webhook; body carries a Slack-compatible `text`. */
@@ -76,7 +68,7 @@ async function sendWebhook(message: TeamMessage, submissionId: string): Promise<
  * webhook). Succeeds when at least one channel accepts it. Never logs the
  * content: it contains contact details.
  */
-async function sendToTeam(message: TeamMessage): Promise<DeliveryResult> {
+export async function sendToTeam(message: TeamMessage): Promise<DeliveryResult> {
   const submissionId = randomUUID();
   const outcomes = await Promise.allSettled([
     sendEmail(message),

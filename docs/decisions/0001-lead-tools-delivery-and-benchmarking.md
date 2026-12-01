@@ -19,3 +19,7 @@ Benchmark use is separate from report delivery. A respondent must explicitly opt
 - The `TOOL_RESULTS_GATE_MODE` website setting can switch between a pre-gate preview and email-only delivery without changing assessment code.
 - The seller tool carries a brand code so a later broker-branded presentation can reuse the same scoring and storage contract.
 - Opportunity figures must always be labeled as directional scenarios, never guaranteed recovered revenue.
+
+## Update, 2026-12-01: emailed PDF reports
+
+The website now renders each assessment result as a branded PDF (`@react-pdf/renderer`, no headless browser, runs in the Node runtime on Vercel) and emails it to the visitor over the team's SMTP mailbox, with a copy to the team. The CRM still records every lead; the website sends `resultEmailDelivery: "website"` so Convex skips its plain-text result email, and Convex sends that email only as the fallback when the website could not. Older CRM deployments ignore the field and keep sending the text email until they are redeployed.

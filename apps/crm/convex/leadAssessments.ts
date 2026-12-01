@@ -29,6 +29,8 @@ export const ingestFromWebsite = internalMutation({
     consentTermsAt: v.number(),
     emailSubject: v.string(),
     emailBody: v.string(),
+    /** "website" means the website already emailed the visitor a PDF report. */
+    resultEmailDelivery: v.optional(v.union(v.literal("website"), v.literal("crm"))),
   },
   returns: v.id("leadAssessments"),
   handler: async (ctx, args) => {
@@ -91,17 +93,20 @@ export const ingestFromWebsite = internalMutation({
       emailQueuedAt,
     });
 
+    const emailedByWebsite = args.resultEmailDelivery === "website";
     await insertActivity(ctx, {
       type: "NOTE",
-      body: `Completed website assessment: ${args.toolSlug}. Result email queued.${args.benchmarkConsent ? " Permissioned de-identified metrics for the future benchmark." : " Benchmark use not permitted."}`,
+      body: `Completed website assessment: ${args.toolSlug}. ${emailedByWebsite ? "PDF report emailed by the website." : "Result email queued."}${args.benchmarkConsent ? " Permissioned de-identified metrics for the future benchmark." : " Benchmark use not permitted."}`,
       companyId: company?._id,
       contactId: contact?._id,
     });
-    await ctx.scheduler.runAfter(0, internal.email.sendNotification, {
-      to: args.email,
-      subject: args.emailSubject,
-      body: args.emailBody,
-    });
+    if (!emailedByWebsite) {
+      await ctx.scheduler.runAfter(0, internal.email.sendNotification, {
+        to: args.email,
+        subject: args.emailSubject,
+        body: args.emailBody,
+      });
+    }
     return assessmentId;
   },
 });
