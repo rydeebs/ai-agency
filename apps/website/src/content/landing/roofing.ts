@@ -10,12 +10,15 @@ export const roofingHubPath = "/roofing";
 const roofingParent = { path: roofingHubPath, label: "Roofing" };
 
 const roofingCta: CTAContent = {
-  headlineLine1: "Find the leak",
-  headlineLine2: "closest to booked roofs.",
+  headlineLine1: "See where your jobs",
+  headlineLine2: "are slipping away.",
   description:
-    "Book a free revenue leak assessment. We will walk through how calls, web leads, estimates, and storm surges move through your office today and name the first workflow worth fixing.",
-  ctaLabel: "Get my free assessment",
-  videoSrc: "/videos/cta-background-operations.mp4",
+    "Answer 12 quick questions about how your office handles calls, web leads, and estimates. In about 3 minutes, you will see where jobs slip between the first call and a signed contract, and which gap to fix first.",
+  ctaLabel: "Take the free assessment",
+  ctaHref: "/tools/revenue-leak-scorecard",
+  layout: "split",
+  videoSrc: "/videos/roofing-demo.mp4",
+  posterSrc: "/images/roofing-demo-poster.jpg",
 };
 
 function roofingFaq(items: QuestionAnswer[]) {

@@ -50,7 +50,7 @@ export function ServicePageHeader({
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               className="rounded-lg bg-cp-lime px-5 py-3 text-sm font-bold text-cp-dark transition hover:opacity-85"
-              href="/contact"
+              href="/tools/revenue-leak-scorecard"
             >
               Get a free revenue leak assessment ↗
             </Link>
