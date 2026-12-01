@@ -1,3 +1,4 @@
+import { paginationOptsValidator } from "convex/server";
 import { v } from "convex/values";
 import { authedQuery, writeMutation } from "./model/functions";
 import { entityDefaults } from "./tableSettings";
@@ -13,37 +14,47 @@ const domainKey = (value: string | undefined) => {
   return text.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
 };
 
+// Exports are paged so large workspaces stay under Convex's per-query read and
+// time limits; the client walks the cursor until isDone.
 export const exportCompanies = authedQuery({
-  args: {},
-  handler: async (ctx) => {
-    const rows = await ctx.db.query("companies").withIndex("by_name").collect();
-    return rows.map((row) => ({
-      name: row.name,
-      segment: row.segment ?? "",
-      domain: row.domain ?? "",
-      industry: row.industry ?? "",
-      description: row.description ?? "",
-    }));
+  args: { paginationOpts: paginationOptsValidator },
+  handler: async (ctx, args) => {
+    const result = await ctx.db.query("companies").withIndex("by_name").paginate(args.paginationOpts);
+    return {
+      ...result,
+      page: result.page.map((row) => ({
+        name: row.name,
+        segment: row.segment ?? "",
+        domain: row.domain ?? "",
+        industry: row.industry ?? "",
+        description: row.description ?? "",
+      })),
+    };
   },
 });
 
 export const exportContacts = authedQuery({
-  args: {},
-  handler: async (ctx) => {
-    const rows = await ctx.db.query("contacts").order("asc").collect();
-    const result = [];
-    for (const row of rows) {
-      const company = row.companyId ? await ctx.db.get("companies", row.companyId) : null;
-      result.push({
-        name: row.name,
-        email: row.email ?? "",
-        phone: row.phone ?? "",
-        title: row.title ?? "",
-        company: company?.name ?? "",
-        company_domain: company?.domain ?? "",
-      });
-    }
-    return result;
+  args: { paginationOpts: paginationOptsValidator },
+  handler: async (ctx, args) => {
+    const result = await ctx.db.query("contacts").order("asc").paginate(args.paginationOpts);
+    const companyIds = [...new Set(result.page.flatMap((row) => (row.companyId ? [row.companyId] : [])))];
+    const companies = new Map(
+      await Promise.all(companyIds.map(async (id) => [id, await ctx.db.get("companies", id)] as const)),
+    );
+    return {
+      ...result,
+      page: result.page.map((row) => {
+        const company = row.companyId ? companies.get(row.companyId) : null;
+        return {
+          name: row.name,
+          email: row.email ?? "",
+          phone: row.phone ?? "",
+          title: row.title ?? "",
+          company: company?.name ?? "",
+          company_domain: company?.domain ?? "",
+        };
+      }),
+    };
   },
 });
 

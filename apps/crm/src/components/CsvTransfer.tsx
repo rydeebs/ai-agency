@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "convex/react";
+import { useConvex, useMutation } from "convex/react";
 import { useRef, useState } from "react";
 import { api } from "../../convex/_generated/api";
 import { Button, Panel, Select } from "./ui";
@@ -7,6 +7,8 @@ import { OUTREACH_SEGMENTS } from "../lib/segments";
 
 type Entity = "companies" | "contacts";
 
+const EXPORT_PAGE_SIZE = 500;
+
 export function CsvTransfer({ entity }: { entity: Entity }) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<CsvRow[]>([]);
@@ -14,12 +16,34 @@ export function CsvTransfer({ entity }: { entity: Entity }) {
   const [message, setMessage] = useState("");
   const [segment, setSegment] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const companyExport = useQuery(api.imports.exportCompanies, open && entity === "companies" ? {} : "skip");
-  const contactExport = useQuery(api.imports.exportContacts, open && entity === "contacts" ? {} : "skip");
+  const [exporting, setExporting] = useState(false);
+  const convex = useConvex();
   const importCompanies = useMutation(api.imports.importCompanies);
   const importContacts = useMutation(api.imports.importContacts);
 
-  const exportRows = entity === "companies" ? companyExport : contactExport;
+  // Fetch on click: the export is a one-off snapshot, not something to keep subscribed to.
+  const exportFile = async () => {
+    setExporting(true);
+    try {
+      const exportRows: CsvRow[] = [];
+      let cursor: string | null = null;
+      for (;;) {
+        const paginationOpts = { numItems: EXPORT_PAGE_SIZE, cursor };
+        const result: { page: CsvRow[]; isDone: boolean; continueCursor: string } = entity === "companies"
+          ? await convex.query(api.imports.exportCompanies, { paginationOpts })
+          : await convex.query(api.imports.exportContacts, { paginationOpts });
+        exportRows.push(...result.page);
+        if (result.isDone) break;
+        cursor = result.continueCursor;
+      }
+      if (!exportRows.length) { window.alert(`No ${entity} to export.`); return; }
+      downloadCsv(`${entity}.csv`, exportRows);
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Export failed");
+    } finally {
+      setExporting(false);
+    }
+  };
   const close = () => { setOpen(false); setRows([]); setMessage(""); setFilename(""); };
   const handleFile = async (file: File) => {
     setFilename(file.name);
@@ -47,7 +71,7 @@ export function CsvTransfer({ entity }: { entity: Entity }) {
   return <>
     <div className="flex gap-2">
       <Button onClick={() => setOpen(true)}>Import CSV</Button>
-      <Button onClick={() => exportRows && downloadCsv(`${entity}.csv`, exportRows)}>Export CSV</Button>
+      <Button disabled={exporting} onClick={() => void exportFile()}>{exporting ? "Exporting…" : "Export CSV"}</Button>
     </div>
     {open ? <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
       <Panel className="w-full max-w-xl p-5 shadow-2xl">

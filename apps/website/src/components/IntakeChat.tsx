@@ -61,7 +61,7 @@ export function IntakeChat() {
   const [mode, setMode] = useState<Mode>("agent");
   const [saved, setSaved] = useState(false);
   const [showEmailFallback, setShowEmailFallback] = useState(false);
-  const [contact, setContact] = useState({ name: "", email: "", company: "" });
+  const [contact, setContact] = useState({ name: "", email: "", phone: "", company: "" });
   const [contactError, setContactError] = useState("");
   const threadRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -369,6 +369,17 @@ export function IntakeChat() {
                     value={contact.email}
                     onChange={(e) =>
                       setContact({ ...contact, email: e.target.value })
+                    }
+                  />
+                  <input
+                    aria-label="Phone"
+                    placeholder="Phone (so we can call you)"
+                    type="tel"
+                    autoComplete="tel"
+                    maxLength={40}
+                    value={contact.phone}
+                    onChange={(e) =>
+                      setContact({ ...contact, phone: e.target.value })
                     }
                   />
                   <input
