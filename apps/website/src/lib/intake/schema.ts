@@ -24,6 +24,7 @@ export type IntakeTimeline = (typeof intakeTimelines)[number]["value"];
 export interface IntakeSubmission {
   name: string;
   email: string;
+  phone?: string;
   company: string;
   website?: string;
   teamSize?: IntakeTeamSize;
@@ -38,6 +39,7 @@ export type IntakeParseResult =
   | { ok: false; error: string };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phonePattern = /^\+?[\d\s().-]+(?:\s*(?:x|ext\.?)\s*\d{1,6})?$/i;
 
 function text(value: unknown, max: number): string | null {
   if (value === undefined || value === null) return "";
@@ -60,6 +62,15 @@ export function parseIntake(input: unknown): IntakeParseResult {
   const email = text(input.email, 254)?.toLowerCase();
   if (!email || !emailPattern.test(email)) {
     return { ok: false, error: "Enter a valid work email." };
+  }
+
+  const phone = text(input.phone, 40);
+  if (phone === null) return { ok: false, error: "Check the phone number." };
+  if (phone) {
+    const digits = phone.replace(/(?:x|ext\.?)\s*\d+$/i, "").replace(/\D/g, "");
+    if (!phonePattern.test(phone) || digits.length < 7 || digits.length > 15) {
+      return { ok: false, error: "Check the phone number." };
+    }
   }
 
   const company = text(input.company, 120);
@@ -121,6 +132,7 @@ export function parseIntake(input: unknown): IntakeParseResult {
     value: {
       name,
       email,
+      phone: phone || undefined,
       company,
       website: website || undefined,
       teamSize: teamSize ? (teamSize as IntakeTeamSize) : undefined,
@@ -141,6 +153,7 @@ export function formatIntake(intake: Partial<IntakeSubmission>): string {
   return [
     `Name: ${intake.name ?? ""}`,
     `Email: ${intake.email ?? ""}`,
+    `Phone: ${intake.phone || "not provided"}`,
     `Company: ${intake.company ?? ""}`,
     intake.website ? `Website: ${intake.website}` : null,
     intake.teamSize ? `Team size: ${intake.teamSize}` : null,

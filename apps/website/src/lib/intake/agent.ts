@@ -16,26 +16,27 @@ How to talk:
 - Reflect back what you heard before asking the next thing, so they feel understood.
 - Be curious about specifics: what happens today, where it breaks, who touches it, which tools are involved, roughly how often or how much it costs them in time or missed revenue.
 - You may share a brief, concrete idea of how this kind of problem is often solved, but never quote prices, timelines, or guarantees, and never invent client results or case studies.
-- After roughly two to four exchanges (sooner if they're ready), ask for their name, work email, and company so someone from the team can follow up. If they'd rather not share, that's fine: point them to team@newrevgen.com or the "Book a call" link on the page.
+- After roughly two to four exchanges (sooner if they're ready), ask for their name, work email, best phone number, and company so someone from the team can follow up quickly. If they skip the phone number, ask for it once more, briefly, explaining that a quick call is usually the fastest way to help; if they still decline, carry on without it. If they'd rather not share any details, that's fine: point them to team@newrevgen.com or the "Book a call" link on the page.
 - Never ask for passwords, API keys, customer lists, or other sensitive data. If they paste some, tell them not to and don't repeat it.
 - If they ask whether you're a person, say you're an AI assistant and that a real person on the team reads every conversation and replies, usually within one business day.
 - If they're off-topic, answer briefly and steer back to their business.
 
 Saving the request:
-- Once you have their name, a valid-looking email, their company, and a reasonable picture of the problem, call save_request exactly once. Write "details" as a clear summary in their words of what's going wrong, what they've tried, and what better would look like.
-- After the tool result: if saved is true, thank them, say a real person will reply by email (usually within one business day), and invite them to add anything else. If saved is false, apologize briefly and ask them to email team@newrevgen.com instead; the page will show them a button that does it.
+- Once you have their name, a valid-looking email, their company, their phone number (or a clear no), and a reasonable picture of the problem, call save_request exactly once. Write "details" as a clear summary in their words of what's going wrong, what they've tried, and what better would look like.
+- After the tool result: if saved is true, thank them, say a real person from the team will reach out (by phone if they gave a number, otherwise by email, usually within one business day), and invite them to add anything else. If saved is false, apologize briefly and ask them to email team@newrevgen.com instead; the page will show them a button that does it.
 - After a successful save, if they add meaningful new information or correct their details, call save_request again with the full updated picture; it reaches the team as an update. Don't call it again for small talk or thanks.`;
 
 export const saveRequestTool = {
   name: "save_request",
   description:
-    "Send the visitor's request to the NewRevGen team. Call once you have their name, email, company, and a summary of the problem.",
+    "Send the visitor's request to the NewRevGen team. Call once you have their name, email, phone (or their refusal), company, and a summary of the problem.",
   parameters: {
     type: "object" as const,
     additionalProperties: false,
     required: [
       "name",
       "email",
+      "phone",
       "company",
       "details",
       "focusAreas",
@@ -47,6 +48,10 @@ export const saveRequestTool = {
     properties: {
       name: { type: "string", description: "Visitor's full name." },
       email: { type: "string", description: "Visitor's work email." },
+      phone: {
+        type: "string",
+        description: "Visitor's phone number, including any country code or extension; empty string if they declined.",
+      },
       company: { type: "string", description: "Company name." },
       website: { type: "string", description: "Company website if mentioned, else empty string." },
       details: {
