@@ -42,6 +42,7 @@ const publicPages = [
   "/industries/septic-excavation-well-drilling",
   "/industries/restoration",
   "/industries/waste-moving-logistics",
+  "/industries/paving",
   "/resources",
   "/resources/stop-losing-revenue-from-missed-calls",
   "/resources/follow-up-on-open-estimates",

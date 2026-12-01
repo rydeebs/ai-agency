@@ -8,7 +8,7 @@ import { breadcrumbNode, buildMetadata, graph, itemListNode, webPageNode } from 
 
 const title = "AI Automation for Service Industries";
 const description =
-  "How NewRevGen applies practical AI and workflow automation to HVAC, plumbing, electrical, propane, septic, roofing, restoration, and logistics companies.";
+  "How NewRevGen applies practical AI and workflow automation to HVAC, plumbing, electrical, propane, septic, roofing, restoration, logistics, and paving companies.";
 
 export const metadata: Metadata = buildMetadata({ title, description, path: "/industries" });
 
