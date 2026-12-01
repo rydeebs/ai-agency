@@ -100,7 +100,7 @@ export const resources: Resource[] = [
     datePublished: "2026-12-01",
     dateModified: "2026-12-01",
     relatedTools: ["/tools/missed-call-calculator", "/tools/revenue-leak-scorecard"],
-    relatedIndustries: ["hvac", "plumbing", "electrical", "roofing-remodeling"],
+    relatedIndustries: ["hvac", "plumbing", "electrical"],
   },
   {
     slug: "follow-up-on-open-estimates",
@@ -165,7 +165,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "Which trades benefit most?" },
       {
         type: "p",
-        text: "Any business with a gap between quote and decision. That includes [roofing and remodeling](/industries/roofing-remodeling), system replacements for [HVAC](/industries/hvac), and larger [septic, excavation, and well drilling](/industries/septic-excavation-well-drilling) projects where customers take time to decide. If you are not sure whether estimates or missed calls are the bigger leak, read [what to automate first](/resources/what-to-automate-first).",
+        text: "Any business with a gap between quote and decision. That includes [roofing](/roofing/estimate-follow-up), system replacements for [HVAC](/industries/hvac), and larger [septic, excavation, and well drilling](/industries/septic-excavation-well-drilling) projects where customers take time to decide. If you are not sure whether estimates or missed calls are the bigger leak, read [what to automate first](/resources/what-to-automate-first).",
       },
       { type: "h2", text: "Where NewRevGen fits" },
       {
@@ -190,7 +190,7 @@ export const resources: Resource[] = [
     datePublished: "2026-12-01",
     dateModified: "2026-12-01",
     relatedTools: ["/tools/estimate-follow-up-gap", "/tools/revenue-leak-scorecard"],
-    relatedIndustries: ["roofing-remodeling", "hvac", "septic-excavation-well-drilling", "restoration"],
+    relatedIndustries: ["hvac", "septic-excavation-well-drilling", "restoration"],
   },
   {
     slug: "what-to-automate-first",
@@ -287,7 +287,7 @@ export const resources: Resource[] = [
     datePublished: "2026-12-01",
     dateModified: "2026-12-01",
     relatedTools: ["/tools/revenue-leak-scorecard", "/tools/website-revenue-audit"],
-    relatedIndustries: ["hvac", "plumbing", "electrical", "roofing-remodeling", "propane-fuel-delivery"],
+    relatedIndustries: ["hvac", "plumbing", "electrical", "propane-fuel-delivery"],
   },
   {
     slug: "ai-receptionist-vs-answering-service",
@@ -780,7 +780,7 @@ export const resources: Resource[] = [
     datePublished: "2026-12-01",
     dateModified: "2026-12-01",
     relatedTools: ["/tools/revenue-leak-scorecard", "/tools/website-revenue-audit", "/tools/estimate-follow-up-gap"],
-    relatedIndustries: ["hvac", "plumbing", "roofing-remodeling", "restoration"],
+    relatedIndustries: ["hvac", "plumbing", "restoration"],
   },
 ];
 

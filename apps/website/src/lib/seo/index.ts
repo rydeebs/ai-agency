@@ -151,6 +151,7 @@ export function organizationNode(): JsonLdNode {
       "Systems integration",
       "Revenue operations",
       "Field service operations",
+      "AI for roofing contractors",
       "Missed-call follow-up",
       "Estimate follow-up automation",
       "AI receptionists",

@@ -1,10 +1,9 @@
-import type { QA } from "./types";
+import type { QuestionAnswer } from "@/components/landing/types";
 
-/** Homepage FAQ. Shared by the FAQ section, FAQPage JSON-LD, and the Markdown variant. */
-export const homeFaqs: QA[] = [
+export const homeFaqs: QuestionAnswer[] = [
   {
     q: 'Do you only work with construction and service businesses?',
-    a: "No. We work especially well with operationally complex, owner-led companies—including construction, field services, consumer goods, distributors, manufacturers, ecommerce brands, and businesses preparing for a sale or succession.",
+    a: "No. We work especially well with operationally complex, owner-led companies, including construction, field services, consumer goods, distributors, manufacturers, ecommerce brands, and businesses preparing for a sale or succession.",
   },
   {
     q: 'What can AI improve across our business?',
@@ -24,6 +23,6 @@ export const homeFaqs: QA[] = [
   },
   {
     q: 'Will AI replace our team?',
-    a: "Our goal is to remove repetitive work and give people better information—not remove judgment where it matters. We design clear ownership, human approvals, escalation paths, and operating controls into each system.",
+    a: "Our goal is to remove repetitive work and give people better information, not remove judgment where it matters. We design clear ownership, human approvals, escalation paths, and operating controls into each system.",
   },
 ];

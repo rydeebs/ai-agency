@@ -7,7 +7,10 @@ export const metadata: Metadata = buildMetadata({
   title: operationsContent.meta.title,
   description: operationsContent.meta.description,
   path: "/operations",
-  image: { url: "/operations/opengraph-image", alt: operationsContent.meta.title },
+  image: {
+    url: "/operations/opengraph-image",
+    alt: operationsContent.meta.title,
+  },
   ogTitle: operationsContent.meta.ogTitle,
   ogDescription: operationsContent.meta.ogDescription,
 });

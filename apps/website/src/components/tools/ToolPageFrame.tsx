@@ -4,7 +4,7 @@ import { ToolHeader } from "./ToolHeader";
 
 interface ToolPageFrameProps {
   children: ReactNode;
-  /** Server-rendered content below the interactive frame (e.g. crawlable explainer copy). */
+  /** Server-rendered content shown below the dark tool card. */
   after?: ReactNode;
 }
 

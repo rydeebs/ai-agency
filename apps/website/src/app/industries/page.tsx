@@ -8,11 +8,12 @@ import { breadcrumbNode, buildMetadata, graph, itemListNode, webPageNode } from 
 
 const title = "AI Automation for Service Industries";
 const description =
-  "How NewRevGen applies practical AI and workflow automation to HVAC, plumbing, electrical, propane, septic, roofing, restoration, and logistics businesses.";
+  "How NewRevGen applies practical AI and workflow automation to HVAC, plumbing, electrical, propane, septic, roofing, restoration, and logistics companies.";
 
 export const metadata: Metadata = buildMetadata({ title, description, path: "/industries" });
 
 const items = [
+  { name: "AI for roofing contractors", path: "/roofing" },
   ...industries.map((industry) => ({ name: `AI for ${midSentence(industry.name)}`, path: `/industries/${industry.slug}` })),
   { name: "AI for accounting and finance firms", path: "/firms" },
 ];
@@ -60,6 +61,10 @@ export default function IndustriesPage() {
 
         <h2>Also built for</h2>
         <div className="content-cards">
+          <Link className="content-card" href="/roofing">
+            <strong>Roofing contractors</strong>
+            <span>Missed-call recovery, estimate follow-up, and storm lead response for owner-led roofing companies.</span>
+          </Link>
           <Link className="content-card" href="/operations">
             <strong>Contractors and service businesses</strong>
             <span>Missed-call text-back, estimate follow-up, AI-assisted routing, and cleaner tools and reporting.</span>

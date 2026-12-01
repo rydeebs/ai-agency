@@ -23,7 +23,7 @@ const sharedFaqs: QA[] = [
 ];
 
 /** Crawlable explainer copy shown under each interactive tool. */
-export const toolGuides: Record<ToolSlug, ToolGuide> = {
+export const toolGuides: Partial<Record<ToolSlug, ToolGuide>> = {
   "revenue-leak-scorecard": {
     measures:
       "How well the systems between a new inquiry and a booked job are working: call handling, response time, lead tracking, estimate follow-up, and ownership of each step.",
@@ -35,36 +35,6 @@ export const toolGuides: Record<ToolSlug, ToolGuide> = {
       {
         q: "What does a revenue leak mean for a service business?",
         a: "A revenue leak is demand you already paid to generate that never becomes booked work, such as missed calls, slow responses, or estimates that never get a follow-up.",
-      },
-      ...sharedFaqs,
-    ],
-  },
-  "missed-call-calculator": {
-    measures:
-      "A conservative range of revenue potentially exposed by qualified calls that go unanswered, based on your call volume, answer rate, close rate, and average job value.",
-    audience:
-      "Contractors and service businesses that rely on inbound phone calls and want to size the cost of calls that go to voicemail or are never returned.",
-    readingResults:
-      "Treat the result as a range to check against your own phone records, not a precise figure. If the range is meaningful, a missed-call text-back and callback workflow is usually a practical first fix.",
-    faqs: [
-      {
-        q: "How do you calculate the cost of missed calls?",
-        a: "Multiply the number of missed qualified calls by the share you would normally close and by your average job value. The calculator applies that logic with conservative assumptions.",
-      },
-      ...sharedFaqs,
-    ],
-  },
-  "estimate-follow-up-gap": {
-    measures:
-      "How consistently open estimates are followed up and how much value is sitting in estimates that have not been won or closed out.",
-    audience:
-      "Contractors, installers, and service companies that send quotes or estimates and rely on manual reminders to follow up.",
-    readingResults:
-      "A large open-estimate value combined with inconsistent follow-up points to a structured follow-up sequence, with a person approving messages at first, as a measurable place to start.",
-    faqs: [
-      {
-        q: "How many times should you follow up on an estimate?",
-        a: "There is no single right number. What matters is that every open estimate has a defined next touch, an owner, and a clear end point, so nothing goes quiet by accident.",
       },
       ...sharedFaqs,
     ],

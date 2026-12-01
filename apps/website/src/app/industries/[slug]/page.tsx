@@ -143,6 +143,9 @@ export default async function IndustryRoute({ params }: IndustryRouteProps) {
             </li>
           ))}
           <li>
+            <RichText text="[AI for roofing contractors](/roofing)" />
+          </li>
+          <li>
             <RichText text="[All contractor and service-business systems](/operations)" />
           </li>
         </ul>

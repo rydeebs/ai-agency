@@ -71,7 +71,10 @@ export function LandingPageTemplate({ content }: Props) {
         linksHeading={content.vertical === "operations" ? "Built for your trade" : undefined}
         links={
           content.vertical === "operations"
-            ? industries.map((industry) => ({ label: industry.name, href: `/industries/${industry.slug}` }))
+            ? [
+                { label: "Roofing contractors", href: "/roofing" },
+                ...industries.map((industry) => ({ label: industry.name, href: `/industries/${industry.slug}` })),
+              ]
             : undefined
         }
       />

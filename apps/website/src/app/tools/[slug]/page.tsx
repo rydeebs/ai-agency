@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { AssessmentExperience } from "@/components/tools/AssessmentExperience";
 import { PublicAuditExperience } from "@/components/tools/PublicAuditExperience";
+import { ToolGuideSection } from "@/components/tools/ToolGuideSection";
 import { ToolExplainer } from "@/components/tools/ToolExplainer";
 import { ToolPageFrame } from "@/components/tools/ToolPageFrame";
 import { toolGuides } from "@/content/toolGuides";
+import { getToolGuide } from "@/content/tools/guides";
 import { assessmentTools, getAssessmentTool } from "@/lib/lead-tools/catalog";
 import {
   absoluteUrl,
@@ -62,6 +64,11 @@ export async function generateMetadata({ params }: ToolRouteProps): Promise<Meta
   });
 }
 
+/** Master's detailed guides (missed-call, estimate gap) win; the generic explainer covers the rest. */
+function toolFaqs(slug: string) {
+  return getToolGuide(slug)?.faq ?? toolGuides[slug as ToolSlug]?.faqs ?? [];
+}
+
 function toolJsonLd(info: NonNullable<ReturnType<typeof toolInfo>>) {
   const path = `/tools/${info.slug}`;
   return graph(
@@ -82,7 +89,7 @@ function toolJsonLd(info: NonNullable<ReturnType<typeof toolInfo>>) {
       { name: "Free assessments", path: "/tools" },
       { name: info.title, path },
     ]),
-    faqNode(toolGuides[info.slug as ToolSlug].faqs, path),
+    faqNode(toolFaqs(info.slug), path),
   );
 }
 
@@ -91,14 +98,18 @@ export default async function ToolRoute({ params }: ToolRouteProps) {
   const info = toolInfo(slug);
   if (!info) notFound();
 
-  const explainer = (
+  const detailedGuide = getToolGuide(info.slug);
+  const fallbackGuide = toolGuides[info.slug as ToolSlug];
+  const explainer = detailedGuide ? (
+    <ToolGuideSection guide={detailedGuide} />
+  ) : fallbackGuide ? (
     <ToolExplainer
       href={`/tools/${info.slug}`}
       timeEstimate={info.timeEstimate}
       questions={info.questions}
-      guide={toolGuides[info.slug as ToolSlug]}
+      guide={fallbackGuide}
     />
-  );
+  ) : null;
 
   if (info.slug === websiteAudit.slug) {
     return (

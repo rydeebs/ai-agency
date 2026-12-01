@@ -1,8 +1,9 @@
 import { midSentence } from "@/lib/text";
 import { industries } from "./industries";
+import { roofingHubContent, roofingServicePages } from "./landing/roofing";
 import { resources } from "./resources";
 
-export type RouteSection = "primary" | "industries" | "resources" | "tools" | "policies";
+export type RouteSection = "primary" | "roofing" | "industries" | "resources" | "tools" | "policies";
 
 export interface SiteRoute {
   path: string;
@@ -39,8 +40,35 @@ const staticRoutes: SiteRoute[] = [
   { path: "/terms", label: "Terms of use", summary: "Terms for the website and free tools.", section: "policies", lastModified: "2026-09-08", priority: 0.3, changeFrequency: "yearly" },
 ];
 
+/** Roofing pages shipped 2026-11-23 (PR #4). */
+const ROOFING_RELEASE = "2026-11-23";
+
+const roofingRoutes: SiteRoute[] = [
+  {
+    path: roofingHubContent.path,
+    label: "Roofing hub",
+    summary: roofingHubContent.meta.description,
+    section: "roofing",
+    lastModified: ROOFING_RELEASE,
+    priority: 0.9,
+    changeFrequency: "monthly",
+  },
+  ...roofingServicePages.map(
+    (page): SiteRoute => ({
+      path: page.path,
+      label: page.breadcrumbLabel,
+      summary: page.meta.description,
+      section: "roofing",
+      lastModified: ROOFING_RELEASE,
+      priority: 0.9,
+      changeFrequency: "monthly",
+    }),
+  ),
+];
+
 export const siteRoutes: SiteRoute[] = [
   ...staticRoutes,
+  ...roofingRoutes,
   ...industries.map((industry) => ({
     path: `/industries/${industry.slug}`,
     label: `AI for ${midSentence(industry.name)}`,

@@ -14,6 +14,7 @@ const footerColumns: Array<{ heading: string; links: Array<{ label: string; href
   {
     heading: 'Industries',
     links: [
+      { label: 'Roofing', href: '/roofing' },
       { label: 'Contractors & Service', href: '/operations' },
       { label: 'HVAC', href: '/industries/hvac' },
       { label: 'Plumbing', href: '/industries/plumbing' },

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import { homeFaqs } from "@/content/faq";
+import { homeFaqs } from "@/content/home";
 import { buildMetadata, faqNode, graph, webPageNode } from "@/lib/seo";
 import { HeroSection } from "@/components/HeroSection";
 import { StatementSection } from "@/components/StatementSection";

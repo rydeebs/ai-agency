@@ -2,9 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { homeFaqs as faqs } from '@/content/faq';
-
-
+import { homeFaqs as faqs } from '@/content/home';
 
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0);

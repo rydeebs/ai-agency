@@ -24,6 +24,7 @@ const intro = `# NewRevGen
 
 const sections: Array<{ section: RouteSection; heading: string }> = [
   { section: "primary", heading: "Primary pages" },
+  { section: "roofing", heading: "Roofing contractors" },
   { section: "industries", heading: "Industries" },
   { section: "resources", heading: "Guides and answers" },
   { section: "tools", heading: "Assessments and tools" },
