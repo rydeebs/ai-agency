@@ -158,7 +158,7 @@ export function FoundersSection() {
       id="team"
       style={{
         backgroundColor: '#0F1012',
-        padding: 'clamp(40px, 8vw, 80px) clamp(20px, 5vw, 80px)',
+        padding: 'var(--section-y-tight) clamp(20px, 5vw, 80px)',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -228,7 +228,7 @@ export function FoundersSection() {
               fontSize: 'clamp(14px, 3vw, 18px)',
               color: 'rgba(255,255,255,0.6)',
               textAlign: 'center',
-              marginBottom: 'clamp(40px, 8vw, 64px)',
+              marginBottom: 'var(--stack-gap)',
               fontFamily: 'var(--font-dm-sans)',
               maxWidth: '700px',
               marginLeft: 'auto',

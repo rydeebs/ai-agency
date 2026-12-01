@@ -21,7 +21,7 @@ export function WhatWeDoVariant({ content }: Props) {
 
       <div
         style={{
-          padding: "clamp(64px, 10vw, 100px) clamp(20px, 5vw, 60px)",
+          padding: "var(--section-y) var(--section-x)",
           maxWidth: "1440px",
           margin: "0 auto",
           position: "relative",

@@ -43,6 +43,7 @@ export function Navbar() {
           style={{
             display: "flex",
             alignItems: "center",
+            minHeight: "44px",
             textDecoration: "none",
           }}
         >
@@ -160,9 +161,11 @@ export function Navbar() {
             background: "none",
             border: "none",
             cursor: "pointer",
-            padding: "8px",
+            padding: "10px",
+            marginRight: "-10px",
           }}
           aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
         >
           <svg
             width="24"

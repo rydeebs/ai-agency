@@ -12,7 +12,7 @@ export function StatementSection() {
       
       <div
         style={{
-          padding: 'clamp(64px, 12vw, 128px) clamp(20px, 5vw, 60px)',
+          padding: 'var(--section-y-tight) var(--section-x)',
           maxWidth: '1440px',
           margin: '0 auto',
           position: 'relative',

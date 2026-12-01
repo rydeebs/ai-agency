@@ -21,7 +21,7 @@ export function AnswerSummary({ summary, label = "In short", links, linksHeading
         style={{
           maxWidth: "1440px",
           margin: "0 auto",
-          padding: "clamp(40px, 7vw, 80px) clamp(20px, 5vw, 60px) 0",
+          padding: "var(--section-y-tight) var(--section-x) 0",
         }}
       >
         <div style={{ maxWidth: "880px", borderLeft: "3px solid #D3F463", paddingLeft: "clamp(16px, 3vw, 28px)" }}>
@@ -60,7 +60,9 @@ export function AnswerSummary({ summary, label = "In short", links, linksHeading
                     <Link
                       href={link.href}
                       style={{
-                        display: "inline-block",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        minHeight: "44px",
                         padding: "6px 14px",
                         borderRadius: "999px",
                         border: "1px solid #D0D0D0",

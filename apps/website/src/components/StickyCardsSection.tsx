@@ -57,7 +57,7 @@ export function StickyCardsSection() {
       
       <div
         style={{
-          padding: 'clamp(64px, 12vw, 128px) clamp(20px, 5vw, 60px)',
+          padding: 'var(--section-y) var(--section-x)',
           maxWidth: '1440px',
           margin: '0 auto',
           position: 'relative',
@@ -132,7 +132,7 @@ export function StickyCardsSection() {
               display: 'flex',
               flexDirection: 'column',
               gap: '24px',
-              paddingBottom: 'clamp(100px, 20vw, 200px)',
+              paddingBottom: 'clamp(24px, 8vw, 140px)',
             }}
           >
             {cards.map((card, index) => (

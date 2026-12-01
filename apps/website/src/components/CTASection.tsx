@@ -119,10 +119,19 @@ function MissedCallTeaser() {
           color: #fff;
           font-size: 13px;
         }
+        /* The input is a 28px touch target; the visible track stays 4px. */
         input[type="range"] {
           -webkit-appearance: none;
           appearance: none;
           width: 100%;
+          height: 28px;
+          margin: -12px 0;
+          background: transparent;
+          outline: none;
+          cursor: pointer;
+          touch-action: pan-y;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
           height: 4px;
           border-radius: 999px;
           background: linear-gradient(
@@ -130,11 +139,19 @@ function MissedCallTeaser() {
             #d3f463 0 var(--fill),
             rgba(255, 255, 255, 0.14) var(--fill) 100%
           );
-          outline: none;
-          cursor: pointer;
+        }
+        input[type="range"]::-moz-range-track {
+          height: 4px;
+          border-radius: 999px;
+          background: linear-gradient(
+            90deg,
+            #d3f463 0 var(--fill),
+            rgba(255, 255, 255, 0.14) var(--fill) 100%
+          );
         }
         input[type="range"]::-webkit-slider-thumb {
           -webkit-appearance: none;
+          margin-top: -7px;
           width: 18px;
           height: 18px;
           border-radius: 50%;
@@ -263,7 +280,7 @@ export function CTASection() {
       <style jsx>{`
         .section_cta {
           background-color: #efefef;
-          padding: 0 clamp(20px, 5vw, 60px) clamp(40px, 8vw, 80px);
+          padding: 0 var(--section-x) var(--section-y-tight);
           max-width: 1440px;
           margin: 0 auto;
         }
@@ -352,6 +369,9 @@ export function CTASection() {
           text-decoration: underline;
           text-underline-offset: 4px;
           text-decoration-color: rgba(255, 255, 255, 0.3);
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
         }
         .cta-actions :global(.cta-secondary:hover) {
           color: #fff;

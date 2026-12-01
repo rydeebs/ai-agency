@@ -1,11 +1,27 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MIN_TALK_MS } from "@/lib/intake/pressGesture";
 
 export type VoiceStatus = "idle" | "connecting" | "live" | "ended";
 
 const MAX_SECONDS = 360;
 const HANGUP_AFTER_GOODBYE_MS = 3500;
+/**
+ * WebRTC audio lags the button a little, so keep the mic open briefly after
+ * release before committing the turn, or the last word gets clipped.
+ */
+const RELEASE_TAIL_MS = 300;
+
+/**
+ * Push-to-talk turns server voice activity detection off, so the assistant
+ * never cuts in or replies mid-hold; the client commits each turn on release.
+ * See OpenAI's Realtime VAD guide ("turn_detection": null).
+ */
+const PUSH_TO_TALK_SESSION = {
+  type: "session.update",
+  session: { type: "realtime", audio: { input: { turn_detection: null } } },
+};
 
 interface RealtimeEvent {
   type: string;
@@ -35,6 +51,10 @@ export interface VoiceCallHandlers {
 export function useVoiceCall(handlers: VoiceCallHandlers) {
   const [status, setStatus] = useState<VoiceStatus>("idle");
   const [seconds, setSeconds] = useState(0);
+  /** Push-to-talk mode: the mic is live only while the button is held. */
+  const [pushToTalk, setPushToTalk] = useState(false);
+  /** True while the button is held in push-to-talk mode. */
+  const [talking, setTalking] = useState(false);
   const handlersRef = useRef(handlers);
   useEffect(() => {
     handlersRef.current = handlers;
@@ -50,13 +70,29 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
   const pendingRef = useRef<Record<string, string>>({});
   const notesSentRef = useRef(false);
   const levelRef = useRef<HTMLSpanElement | null>(null);
+  const pttRef = useRef(false);
+  const holdingRef = useRef(false);
+  const talkStartedAtRef = useRef(0);
+  const releaseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const responseActiveRef = useRef(false);
+  const outputPlayingRef = useRef(false);
 
   const send = useCallback((payload: unknown) => {
     const dc = dcRef.current;
     if (dc?.readyState === "open") dc.send(JSON.stringify(payload));
   }, []);
 
+  const setMicEnabled = useCallback((enabled: boolean) => {
+    micRef.current?.getAudioTracks().forEach((t) => {
+      t.enabled = enabled;
+    });
+  }, []);
+
   const teardown = useCallback(() => {
+    if (releaseTimerRef.current) clearTimeout(releaseTimerRef.current);
+    releaseTimerRef.current = null;
+    holdingRef.current = false;
+    responseActiveRef.current = outputPlayingRef.current = false;
     try {
       dcRef.current?.close();
       pcRef.current?.getSenders().forEach((s) => s.track?.stop());
@@ -77,6 +113,9 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
   const hangUp = useCallback(() => {
     const wasLive = Boolean(pcRef.current);
     teardown();
+    pttRef.current = false;
+    setPushToTalk(false);
+    setTalking(false);
     setStatus(wasLive ? "ended" : "idle");
     if (!wasLive) return;
     const h = handlersRef.current;
@@ -145,6 +184,16 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
     (event: RealtimeEvent) => {
       const h = handlersRef.current;
       switch (event.type) {
+        case "response.created":
+          responseActiveRef.current = true;
+          break;
+        case "output_audio_buffer.started":
+          outputPlayingRef.current = true;
+          break;
+        case "output_audio_buffer.stopped":
+        case "output_audio_buffer.cleared":
+          outputPlayingRef.current = false;
+          break;
         case "input_audio_buffer.committed":
           if (event.item_id) pendingRef.current[event.item_id] = h.addTurn("user", "…");
           break;
@@ -163,6 +212,7 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
           if (event.transcript?.trim()) h.addTurn("assistant", event.transcript.trim());
           break;
         case "response.done":
+          responseActiveRef.current = false;
           void runTools(event.response?.output);
           break;
         case "error":
@@ -173,8 +223,10 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
     [runTools],
   );
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (options: { pushToTalk?: boolean } = {}) => {
     if (pcRef.current) return;
+    pttRef.current = Boolean(options.pushToTalk);
+    setPushToTalk(pttRef.current);
     setStatus("connecting");
     setSeconds(0);
     notesSentRef.current = false;
@@ -199,6 +251,8 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
           });
         }
         const mic = micRef.current;
+        // In push-to-talk the mic stays muted unless the button is held.
+        setMicEnabled(!pttRef.current || holdingRef.current);
         pcRef.current?.close();
         const pc = new RTCPeerConnection();
         pcRef.current = pc;
@@ -217,7 +271,12 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
             /* ignore malformed events */
           }
         };
-        dc.onopen = () => send({ type: "response.create" });
+        dc.onopen = () => {
+          if (pttRef.current) send(PUSH_TO_TALK_SESSION);
+          // Skip the spoken greeting if they're already holding to talk;
+          // the assistant replies when they let go.
+          if (!(pttRef.current && holdingRef.current)) send({ type: "response.create" });
+        };
         await pc.setLocalDescription(await pc.createOffer());
         const sdp = await fetch("https://api.openai.com/v1/realtime/calls", {
           method: "POST",
@@ -231,6 +290,11 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
       await pcRef.current.setRemoteDescription({ type: "answer", sdp: answer });
 
       setStatus("live");
+      if (pttRef.current && holdingRef.current) {
+        // They held through the connection: start their turn clean from here.
+        send({ type: "input_audio_buffer.clear" });
+        talkStartedAtRef.current = Date.now();
+      }
       const startedAt = Date.now();
       tickRef.current = setInterval(() => {
         const elapsed = Math.floor((Date.now() - startedAt) / 1000);
@@ -254,6 +318,9 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
       loop();
     } catch (error) {
       teardown();
+      pttRef.current = false;
+      setPushToTalk(false);
+      setTalking(false);
       setStatus("idle");
       const message =
         error instanceof DOMException && error.name === "NotAllowedError"
@@ -263,9 +330,70 @@ export function useVoiceCall(handlers: VoiceCallHandlers) {
             : "Couldn't start the call.";
       h.onNotice(message);
     }
-  }, [hangUp, onEvent, send, teardown]);
+  }, [hangUp, onEvent, send, setMicEnabled, teardown]);
+
+  /** Switch a hands-free call (or one that's connecting) to push-to-talk. */
+  const enterPushToTalk = useCallback(() => {
+    if (pttRef.current) return;
+    pttRef.current = true;
+    setPushToTalk(true);
+    setMicEnabled(holdingRef.current);
+    send(PUSH_TO_TALK_SESSION);
+  }, [send, setMicEnabled]);
+
+  /** Button held in push-to-talk: open the mic and interrupt the assistant. */
+  const beginTalk = useCallback(() => {
+    holdingRef.current = true;
+    setTalking(true);
+    if (releaseTimerRef.current) {
+      // Pressed again inside the release tail: keep the same turn going.
+      clearTimeout(releaseTimerRef.current);
+      releaseTimerRef.current = null;
+      return;
+    }
+    talkStartedAtRef.current = Date.now();
+    if (dcRef.current?.readyState === "open") {
+      if (responseActiveRef.current) send({ type: "response.cancel" });
+      if (outputPlayingRef.current) send({ type: "output_audio_buffer.clear" });
+      send({ type: "input_audio_buffer.clear" });
+    }
+    setMicEnabled(true);
+  }, [send, setMicEnabled]);
+
+  /** Button released in push-to-talk: close the mic and ask for a reply. */
+  const endTalk = useCallback(() => {
+    if (!holdingRef.current) return;
+    holdingRef.current = false;
+    setTalking(false);
+    if (!pttRef.current) return;
+    if (releaseTimerRef.current) clearTimeout(releaseTimerRef.current);
+    releaseTimerRef.current = setTimeout(() => {
+      releaseTimerRef.current = null;
+      setMicEnabled(false);
+      if (dcRef.current?.readyState !== "open") return;
+      if (Date.now() - talkStartedAtRef.current < MIN_TALK_MS + RELEASE_TAIL_MS) {
+        // Too short to be speech (and an empty commit is an API error).
+        send({ type: "input_audio_buffer.clear" });
+        return;
+      }
+      send({ type: "input_audio_buffer.commit" });
+      send({ type: "response.create" });
+    }, RELEASE_TAIL_MS);
+  }, [send, setMicEnabled]);
 
   useEffect(() => () => teardown(), [teardown]);
 
-  return { status, seconds, start, hangUp, levelRef, maxSeconds: MAX_SECONDS };
+  return {
+    status,
+    seconds,
+    start,
+    hangUp,
+    levelRef,
+    maxSeconds: MAX_SECONDS,
+    pushToTalk,
+    talking,
+    enterPushToTalk,
+    beginTalk,
+    endTalk,
+  };
 }
