@@ -27,11 +27,11 @@ export function ContentPage({ eyebrow, title, introduction, breadcrumbs, meta, c
         <div className="relative overflow-hidden rounded-xl bg-cp-dark">
           <div className="grid-bg-dark" />
           <ToolHeader />
-          <header className="relative z-10 mx-auto max-w-[1120px] px-5 pb-16 pt-10 text-white sm:px-8 sm:pb-24 sm:pt-16">
+          <header className="relative z-10 mx-auto max-w-[1120px] px-5 pb-10 pt-6 text-white sm:px-8 sm:pb-16 sm:pt-12">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-white/45">
                 <li>
-                  <Link className="hover:text-white" href="/">
+                  <Link className="-my-3.5 inline-flex min-h-11 items-center hover:text-white" href="/">
                     Home
                   </Link>
                 </li>
@@ -43,7 +43,7 @@ export function ContentPage({ eyebrow, title, introduction, breadcrumbs, meta, c
                         {crumb.name}
                       </span>
                     ) : (
-                      <Link className="hover:text-white" href={crumb.href}>
+                      <Link className="-my-3.5 inline-flex min-h-11 items-center hover:text-white" href={crumb.href}>
                         {crumb.name}
                       </Link>
                     )}
@@ -51,7 +51,7 @@ export function ContentPage({ eyebrow, title, introduction, breadcrumbs, meta, c
                 ))}
               </ol>
             </nav>
-            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-cp-lime">{eyebrow}</p>
+            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-cp-lime">{eyebrow}</p>
             <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[0.98] text-white sm:text-6xl">{title}</h1>
             {introduction ? (
               <p className="mt-6 max-w-2xl text-base leading-7 text-white/65 sm:text-lg">{introduction}</p>
@@ -61,11 +61,11 @@ export function ContentPage({ eyebrow, title, introduction, breadcrumbs, meta, c
         </div>
       </div>
 
-      <article className="legal-content mx-auto max-w-[840px] px-5 py-14 sm:px-8 sm:py-20">{children}</article>
+      <article className="legal-content mx-auto max-w-[840px] px-5 py-10 sm:px-8 sm:py-16">{children}</article>
 
-      <section className="mx-auto max-w-[840px] px-5 pb-20 sm:px-8">
+      <section className="mx-auto max-w-[840px] px-5 pb-12 sm:px-8 sm:pb-16">
         <div className="rounded-2xl bg-cp-dark px-6 py-8 text-white sm:px-10 sm:py-10">
-          <h2 className="text-3xl font-medium leading-tight sm:text-4xl">Start with one workflow.</h2>
+          <h2 className="text-3xl font-medium leading-tight text-white sm:text-4xl">Start with one workflow.</h2>
           <p className="mt-3 max-w-xl text-white/65">
             Tell us where leads, quotes, or handoffs get stuck. We will tell you what we would build first and how we
             would measure it.

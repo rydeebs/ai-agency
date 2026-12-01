@@ -333,7 +333,6 @@ export function HeroSection() {
         @media (max-width: 768px) {
           .hero-section {
             height: auto !important;
-            min-height: 100vh !important;
           }
           .hero-glow {
             width: 300px !important;

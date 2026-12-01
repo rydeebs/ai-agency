@@ -6,8 +6,10 @@ import {
   useState,
   type FormEvent,
   type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
 import { INTAKE_GREETING } from "@/lib/intake/agent";
+import { createPressController, HOLD_THRESHOLD_MS } from "@/lib/intake/pressGesture";
 import { useVoiceCall } from "@/components/intake/useVoiceCall";
 
 const contactEmail = "team@newrevgen.com";
@@ -95,6 +97,81 @@ export function IntakeChat() {
       setTurns((prev) => [...prev, makeTurn("assistant", message)]),
   });
   const onCall = voice.status === "connecting" || voice.status === "live";
+
+  // Mic button: tap starts or ends a hands-free call; press and hold for
+  // 1.5 s switches to push-to-talk (mic live only while held).
+  const voiceRef = useRef(voice);
+  useEffect(() => {
+    voiceRef.current = voice;
+  });
+  const [pressing, setPressing] = useState(false);
+  const lastKeyAtRef = useRef(0);
+  const [press] = useState(() => {
+    const toggleCall = () => {
+      const v = voiceRef.current;
+      if (v.status === "live") v.hangUp();
+      else if (v.status !== "connecting") void v.start();
+    };
+    return {
+      toggleCall,
+      controller: createPressController({
+        onPressStart: () => setPressing(true),
+        onPressEnd: () => setPressing(false),
+        onTap: toggleCall,
+        onHoldStart: () => {
+          const v = voiceRef.current;
+          if (v.status === "idle" || v.status === "ended") {
+            v.beginTalk();
+            void v.start({ pushToTalk: true });
+            return;
+          }
+          if (!v.pushToTalk) v.enterPushToTalk();
+          v.beginTalk();
+        },
+        onHoldEnd: () => voiceRef.current.endTalk(),
+      }),
+    };
+  });
+  // Already in push-to-talk on a call: presses go live at once, no 1.5 s wait.
+  const pressIsImmediate = () => voice.pushToTalk && onCall;
+
+  function onMicPointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    press.controller.down(pressIsImmediate());
+  }
+
+  function onMicKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key !== " " && event.key !== "Enter") return;
+    event.preventDefault();
+    lastKeyAtRef.current = Date.now();
+    if (event.repeat) return;
+    // Enter toggles the call; holding Space works as push-to-talk.
+    if (event.key === "Enter") press.toggleCall();
+    else press.controller.down(pressIsImmediate());
+  }
+
+  function onMicKeyUp(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key !== " ") return;
+    event.preventDefault();
+    lastKeyAtRef.current = Date.now();
+    press.controller.up();
+  }
+
+  const holdPending = pressing && !voice.talking && !pressIsImmediate();
+  const micLabel =
+    voice.status === "connecting"
+      ? voice.pushToTalk
+        ? "Connecting. Keep holding to talk"
+        : "Connecting the call"
+      : voice.status === "live"
+        ? voice.pushToTalk
+          ? voice.talking
+            ? "Listening. Let go to send"
+            : "Hold to talk"
+          : "End the call, or press and hold for push to talk"
+        : "Talk to NewRevGen. Tap for a hands-free call, or press and hold to talk";
 
   const [voiceAvailable, setVoiceAvailable] = useState(false);
   useEffect(() => {
@@ -267,16 +344,36 @@ export function IntakeChat() {
             </div>
 
             {voiceAvailable && (
-              <div className={`voice-panel${onCall ? " is-live" : ""}`}>
+              <div
+                className={`voice-panel${onCall ? " is-live" : ""}${voice.talking ? " is-talking" : ""}`}
+              >
                 <button
                   type="button"
-                  className="voice-mic"
-                  onClick={() => (onCall ? voice.hangUp() : void voice.start())}
-                  disabled={voice.status === "connecting"}
-                  aria-label={onCall ? "End the call" : "Start talking to NewRevGen"}
+                  className={`voice-mic${holdPending ? " is-holding" : ""}${voice.talking ? " is-talking" : ""}`}
+                  style={{ "--hold-ms": `${HOLD_THRESHOLD_MS}ms` } as React.CSSProperties}
+                  onPointerDown={onMicPointerDown}
+                  onPointerUp={() => press.controller.up()}
+                  onPointerCancel={() => press.controller.cancel()}
+                  onPointerLeave={() => press.controller.cancel()}
+                  onLostPointerCapture={() => press.controller.cancel()}
+                  onContextMenu={(e) => e.preventDefault()}
+                  onKeyDown={onMicKeyDown}
+                  onKeyUp={onMicKeyUp}
+                  onBlur={() => press.controller.cancel()}
+                  onClick={(e) => {
+                    // Pointer and keyboard presses are handled above. A click with
+                    // no pointer or key behind it comes from assistive tech.
+                    if (e.detail === 0 && Date.now() - lastKeyAtRef.current > 500) press.toggleCall();
+                  }}
+                  aria-disabled={voice.status === "connecting" && !voice.pushToTalk}
+                  aria-pressed={(voice.status === "live" && !voice.pushToTalk) || voice.talking}
+                  aria-label={micLabel}
                 >
                   <span className="voice-ring" aria-hidden="true" />
                   <span className="voice-ring voice-ring-2" aria-hidden="true" />
+                  <svg className="voice-hold" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="30" pathLength="100" />
+                  </svg>
                   {onCall && voice.status === "live" ? (
                     <span className="voice-level" ref={voice.levelRef} aria-hidden="true" />
                   ) : (
@@ -290,22 +387,44 @@ export function IntakeChat() {
                   {voice.status === "connecting" ? (
                     <>
                       <strong>Connecting…</strong>
-                      <span>Allow your microphone if your browser asks.</span>
+                      <span>
+                        {voice.pushToTalk && voice.talking
+                          ? "Keep holding. Allow your microphone if your browser asks."
+                          : "Allow your microphone if your browser asks."}
+                      </span>
+                    </>
+                  ) : voice.status === "live" && voice.pushToTalk ? (
+                    <>
+                      <span className="voice-mode">Push to talk</span>
+                      <strong>
+                        {voice.talking ? "Listening…" : "Hold to talk"} · {formatClock(voice.seconds)}
+                      </strong>
+                      <span>
+                        {voice.talking
+                          ? "Let go when you're done and we'll answer."
+                          : "Hold the mic while you speak, then let go to hear us back."}
+                      </span>
                     </>
                   ) : voice.status === "live" ? (
                     <>
+                      <span className="voice-mode">Hands-free</span>
                       <strong>We&apos;re listening · {formatClock(voice.seconds)}</strong>
-                      <span>Just talk. We&apos;re taking notes. Tap to hang up.</span>
+                      <span>Just talk. Tap to hang up, or press and hold for push to talk.</span>
+                    </>
+                  ) : holdPending ? (
+                    <>
+                      <strong>Keep holding for push to talk</strong>
+                      <span>Or let go now for a hands-free call.</span>
                     </>
                   ) : (
                     <>
                       <strong>Rather talk it out?</strong>
-                      <span>Tap the mic and tell us what&apos;s going on. We&apos;ll ask a few questions and take notes.</span>
+                      <span>Tap to talk, or press and hold. We&apos;ll ask a few questions and take notes.</span>
                     </>
                   )}
                 </div>
                 {onCall && (
-                  <button type="button" className="voice-end" onClick={() => voice.hangUp()}>
+                  <button type="button" className="voice-end" onClick={() => voice.hangUp()} aria-label="End the call">
                     End
                   </button>
                 )}
@@ -431,7 +550,9 @@ export function IntakeChat() {
                 disabled={(mode === "simple" && saved) || onCall}
                 placeholder={
                   onCall
-                    ? "On a call. Just talk, we're taking notes"
+                    ? voice.pushToTalk
+                      ? "On a call. Hold the mic to talk"
+                      : "On a call. Just talk, we're taking notes"
                     : mode === "simple" && saved
                       ? "Sent. Email us to add anything else"
                       : userTurns.length
@@ -523,18 +644,74 @@ export function IntakeChat() {
           cursor: pointer;
           box-shadow: 0 8px 24px -6px rgba(211, 244, 99, 0.6);
           transition: transform 0.15s ease;
+          /* Press and hold on touch: no scrolling, selection or callout menu. */
+          touch-action: none;
+          user-select: none;
+          -webkit-user-select: none;
+          -webkit-touch-callout: none;
+          -webkit-tap-highlight-color: transparent;
         }
-        .voice-mic:hover:not(:disabled) {
+        .voice-mic[aria-disabled="true"] {
+          cursor: wait;
+        }
+        .voice-mic.is-talking {
+          transform: scale(1.12);
+          box-shadow:
+            0 0 0 6px rgba(211, 244, 99, 0.28),
+            0 8px 28px -4px rgba(211, 244, 99, 0.8);
+        }
+        .voice-mic.is-talking .voice-ring {
+          animation-duration: 1.1s;
+        }
+        .voice-mic .voice-hold {
+          position: absolute;
+          inset: -6px;
+          width: calc(100% + 12px);
+          height: calc(100% + 12px);
+          transform: rotate(-90deg);
+          pointer-events: none;
+          opacity: 0;
+        }
+        .voice-hold circle {
+          fill: none;
+          stroke: #fff;
+          stroke-width: 3;
+          stroke-linecap: round;
+          stroke-dasharray: 100;
+          stroke-dashoffset: 100;
+        }
+        .voice-mic.is-holding .voice-hold {
+          opacity: 1;
+        }
+        .voice-mic.is-holding .voice-hold circle {
+          animation: voice-hold-fill var(--hold-ms) linear forwards;
+        }
+        @keyframes voice-hold-fill {
+          to { stroke-dashoffset: 0; }
+        }
+        .voice-copy .voice-mode {
+          justify-self: start;
+          padding: 2px 8px;
+          border-radius: 999px;
+          background: rgba(211, 244, 99, 0.18);
+          color: #d3f463;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          line-height: 1.5;
+        }
+        .voice-panel.is-talking {
+          border-color: #d3f463;
+        }
+        .voice-mic:hover:not(.is-talking) {
           transform: scale(1.06);
         }
         .voice-mic:focus-visible {
           outline: 3px solid #fff;
           outline-offset: 3px;
         }
-        .voice-mic:disabled {
-          cursor: wait;
-        }
-        .voice-mic svg {
+        .voice-mic > svg:not(.voice-hold) {
           position: relative;
           z-index: 1;
         }
@@ -583,7 +760,8 @@ export function IntakeChat() {
           flex-shrink: 0;
           border: 0;
           border-radius: 999px;
-          padding: 9px 16px;
+          min-height: 44px;
+          padding: 9px 18px;
           background: #ff7d84;
           color: #17181b;
           font-weight: 700;
@@ -688,7 +866,8 @@ export function IntakeChat() {
           border: 1px solid rgba(255, 255, 255, 0.18);
           color: rgba(255, 255, 255, 0.85);
           border-radius: 999px;
-          padding: 8px 14px;
+          min-height: 44px;
+          padding: 10px 14px;
           font-size: 13.5px;
           font-family: var(--font-dm-sans), sans-serif;
           cursor: pointer;
@@ -758,7 +937,7 @@ export function IntakeChat() {
           align-items: flex-end;
           gap: 8px;
           margin: 0 6px;
-          padding: 8px 8px 8px 16px;
+          padding: 6px 6px 6px 16px;
           background: #26272c;
           border-radius: 14px;
           border: 1px solid rgba(255, 255, 255, 0.08);
@@ -780,15 +959,15 @@ export function IntakeChat() {
           color: #fff;
           font-size: 16px;
           line-height: 1.5;
-          padding: 6px 0;
+          padding: 9px 0;
           font-family: var(--font-dm-sans), sans-serif;
         }
         .chat-composer textarea::placeholder {
           color: rgba(255, 255, 255, 0.4);
         }
         .chat-composer button {
-          width: 38px;
-          height: 38px;
+          width: 44px;
+          height: 44px;
           flex-shrink: 0;
           border-radius: 10px;
           border: 0;

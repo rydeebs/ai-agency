@@ -16,7 +16,7 @@ export function PricingSection() {
       
       <div
         style={{
-          padding: 'clamp(64px, 12vw, 128px) clamp(20px, 5vw, 60px)',
+          padding: 'var(--section-y) var(--section-x)',
           maxWidth: '1440px',
           margin: '0 auto',
           position: 'relative',
@@ -232,6 +232,9 @@ export function PricingSection() {
                   fontWeight: 600,
                   color: '#22C55E',
                   textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  minHeight: '44px',
                 }}
               >
                 Discuss a pilot →

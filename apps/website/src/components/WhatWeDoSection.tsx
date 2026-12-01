@@ -35,7 +35,7 @@ export function WhatWeDoSection() {
       
       <div
         style={{
-          padding: 'clamp(64px, 10vw, 100px) clamp(20px, 5vw, 60px)',
+          padding: 'var(--section-y) var(--section-x)',
           maxWidth: '1440px',
           margin: '0 auto',
           position: 'relative',
@@ -154,6 +154,9 @@ export function WhatWeDoSection() {
                     fontFamily: 'var(--font-dm-sans, DM Sans, sans-serif)',
                     textDecoration: 'none',
                     whiteSpace: 'nowrap',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    minHeight: '44px',
                   }}
                 >
                   {link.label} ↗

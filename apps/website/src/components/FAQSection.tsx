@@ -17,7 +17,7 @@ export function FAQSection() {
       
       <div
         style={{
-          padding: 'clamp(64px, 12vw, 128px) clamp(20px, 5vw, 60px)',
+          padding: 'var(--section-y) var(--section-x)',
           maxWidth: '1440px',
           margin: '0 auto',
           position: 'relative',
@@ -89,7 +89,7 @@ export function FAQSection() {
                 key={faq.q}
                 style={{
                   borderBottom: '1px solid #DEDEDE',
-                  padding: 'clamp(16px, 3vw, 24px) 0',
+                  padding: 'clamp(6px, 1.5vw, 14px) 0',
                 }}
               >
                 {/* Question header */}
@@ -106,7 +106,8 @@ export function FAQSection() {
                     width: '100%',
                     background: 'none',
                     border: 'none',
-                    padding: 0,
+                    padding: '10px 0',
+                    minHeight: '44px',
                     textAlign: 'left',
                     gap: '16px',
                   }}

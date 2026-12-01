@@ -143,6 +143,7 @@ export function Footer() {
                 color: '#17181B',
                 borderRadius: '100px',
                 padding: 'clamp(10px, 2vw, 14px) clamp(16px, 3vw, 24px)',
+                minHeight: '44px',
                 fontSize: 'clamp(14px, 2.5vw, 16px)',
                 fontWeight: 700,
                 textDecoration: 'none',
