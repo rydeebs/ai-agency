@@ -1,13 +1,18 @@
+import { midSentence } from "@/lib/text";
 import type { LandingContent } from "@/components/landing/types";
 import { ai101Content } from "@/content/landing/101";
 import { firmsContent } from "@/content/landing/firms";
 import { operationsContent } from "@/content/landing/operations";
+import { homeFaqs } from "@/content/faq";
+import { industries, getIndustry } from "@/content/industries";
+import { resources, getResource } from "@/content/resources";
+import type { Industry, QA, Resource, ResourceBlock } from "@/content/types";
 import {
   assessmentTools,
   getAssessmentTool,
 } from "@/lib/lead-tools/catalog";
 
-const siteUrl = "https://newrevgen.com";
+import { siteUrl } from "@/lib/seo";
 
 const homeMarkdown = `# NewRevGen
 
@@ -38,6 +43,15 @@ NewRevGen designs, deploys, and manages AI systems that connect existing tools, 
 
 NewRevGen starts with a measurable workflow, builds around the client's current operating context, keeps high-impact actions reviewable, and monitors the system after launch. The goal is reliable day-to-day capacity: faster response, fewer handoffs, better data quality, and more consistent execution.
 
+## Industries
+
+${industries.map((industry) => `- [AI for ${midSentence(industry.name)}](${siteUrl}/industries/${industry.slug})`).join("\n")}
+- [Accounting and finance firms](${siteUrl}/firms)
+
+## Frequently asked questions
+
+${homeFaqs.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
+
 ## Contact
 
 Email [team@newrevgen.com](mailto:team@newrevgen.com), [book a call](https://calendar.app.google/fvAx1yvcih4jMp346), or review the [contact page](${siteUrl}/contact).
@@ -46,6 +60,8 @@ Email [team@newrevgen.com](mailto:team@newrevgen.com), [book a call](https://cal
 
 - [About NewRevGen](${siteUrl}/about)
 - [Free assessments and calculators](${siteUrl}/tools)
+- [Industries](${siteUrl}/industries)
+- [Resources and guides](${siteUrl}/resources)
 - [Privacy policy](${siteUrl}/privacy)
 - [Terms of use](${siteUrl}/terms)
 - [Sitemap](${siteUrl}/sitemap.xml)
@@ -221,6 +237,133 @@ Results are directional and based on the answers supplied. They are intended to 
 `;
 }
 
+
+/** Make site-relative Markdown links absolute for agents reading out of context. */
+function absolutizeLinks(text: string): string {
+  return text.replace(/\]\(\//g, `](${siteUrl}/`);
+}
+
+function faqMarkdown(qas: QA[]): string {
+  return qas.map(({ q, a }) => `### ${q}\n\n${absolutizeLinks(a)}`).join("\n\n");
+}
+
+function hrefLabel(href: string): string {
+  const tool = href.startsWith("/tools/") ? getAssessmentTool(href.slice(7)) : undefined;
+  if (tool) return tool.title;
+  if (href === "/tools/website-revenue-audit") return "Three-Point Website Revenue-Funnel Assessment";
+  return href;
+}
+
+function industryMarkdown(industry: Industry): string {
+  const related = industry.relatedResources
+    .map((slug) => getResource(slug))
+    .filter((resource): resource is Resource => Boolean(resource));
+  return `# ${industry.h1}
+
+> ${industry.metaDescription}
+
+${absolutizeLinks(industry.summary)}
+
+## Where the work gets stuck
+
+${list(industry.painPoints.map(absolutizeLinks))}
+
+## Workflows NewRevGen builds for ${industry.name}
+
+${industry.workflows.map((workflow) => `### ${workflow.title}\n\n${absolutizeLinks(workflow.description)}`).join("\n\n")}
+
+## Systems these workflows connect
+
+${list(industry.systems)}
+
+## How an engagement starts
+
+${industry.firstSteps.map((step, index) => `${index + 1}. ${absolutizeLinks(step)}`).join("\n")}
+
+## Frequently asked questions
+
+${faqMarkdown(industry.faqs)}
+
+## Related
+
+${list([
+    ...industry.relatedTools.map((href) => `[${hrefLabel(href)}](${siteUrl}${href})`),
+    ...related.map((resource) => `[${resource.title}](${siteUrl}/resources/${resource.slug})`),
+    `[All service-business systems](${siteUrl}${industry.parent})`,
+  ])}
+
+[Contact NewRevGen](${siteUrl}/contact) to discuss a workflow.
+`;
+}
+
+function blockMarkdown(block: ResourceBlock): string {
+  switch (block.type) {
+    case "h2":
+      return `## ${block.text}`;
+    case "p":
+      return absolutizeLinks(block.text);
+    case "ul":
+      return list(block.items.map(absolutizeLinks));
+    case "ol":
+      return block.items.map((item, index) => `${index + 1}. ${absolutizeLinks(item)}`).join("\n");
+    case "callout":
+      return `> **${block.title}** ${absolutizeLinks(block.text)}`;
+  }
+}
+
+function resourceMarkdown(resource: Resource): string {
+  return `# ${resource.title}
+
+> ${absolutizeLinks(resource.answer)}
+
+Published ${resource.datePublished}. Updated ${resource.dateModified}. By the NewRevGen team.
+
+## Key takeaways
+
+${list(resource.takeaways.map(absolutizeLinks))}
+
+${resource.body.map(blockMarkdown).join("\n\n")}
+
+## Frequently asked questions
+
+${faqMarkdown(resource.faqs)}
+
+## Related
+
+${list([
+    ...resource.relatedTools.map((href) => `[${hrefLabel(href)}](${siteUrl}${href})`),
+    ...resource.relatedIndustries
+      .map((slug) => getIndustry(slug))
+      .filter((industry): industry is Industry => Boolean(industry))
+      .map((industry) => `[AI for ${midSentence(industry.name)}](${siteUrl}/industries/${industry.slug})`),
+  ])}
+`;
+}
+
+function industriesIndexMarkdown(): string {
+  return `# Industries NewRevGen serves
+
+> AI workflow systems for operationally intensive service businesses, built around the tools each trade already uses.
+
+${list([
+    ...industries.map(
+      (industry) => `[AI for ${midSentence(industry.name)}](${siteUrl}/industries/${industry.slug}): ${industry.metaDescription}`,
+    ),
+    `[Contractors and service businesses](${siteUrl}/operations): Revenue systems for field-service teams.`,
+    `[Accounting and finance firms](${siteUrl}/firms): Workflow automation for professional practices.`,
+  ])}
+`;
+}
+
+function resourcesIndexMarkdown(): string {
+  return `# NewRevGen resources
+
+> Answer-first guides for owners and operators deciding where AI and automation should start.
+
+${list(resources.map((resource) => `[${resource.title}](${siteUrl}/resources/${resource.slug}): ${resource.metaDescription}`))}
+`;
+}
+
 const staticPages = new Map<string, string>([
   ["/", homeMarkdown],
   ["/about", aboutMarkdown],
@@ -231,7 +374,20 @@ const staticPages = new Map<string, string>([
   ["/firms", landingPageMarkdown(firmsContent)],
   ["/101", landingPageMarkdown(ai101Content)],
   ["/tools", toolsMarkdown()],
+  ["/industries", industriesIndexMarkdown()],
+  ["/resources", resourcesIndexMarkdown()],
+  ...industries.map((industry): [string, string] => [`/industries/${industry.slug}`, industryMarkdown(industry)]),
+  ...resources.map((resource): [string, string] => [`/resources/${resource.slug}`, resourceMarkdown(resource)]),
 ]);
+
+/** Every Markdown page keyed by canonical path, for llms-full.txt. */
+export function allMarkdownPages(): Array<[string, string]> {
+  return [
+    ...staticPages.entries(),
+    ...assessmentTools.map((tool): [string, string] => [`/tools/${tool.slug}`, assessmentMarkdown(tool.slug) ?? ""]),
+    ["/tools/website-revenue-audit", assessmentMarkdown("website-revenue-audit") ?? ""],
+  ];
+}
 
 export const markdownNotFound = `# 404 — Page not found
 

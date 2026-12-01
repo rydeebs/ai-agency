@@ -109,9 +109,20 @@ export interface TickerContent {
   strip2: string[];
 }
 
+export interface LandingSchema {
+  /** schema.org type describing the offer on this page. */
+  kind: "Service" | "Course";
+  name: string;
+  serviceType: string;
+  audience: string;
+}
+
 export interface LandingContent {
   vertical: Vertical;
   meta: LandingMeta;
+  /** Answer-first paragraph (40-60 words) rendered under the hero and quoted by answer engines. */
+  summary: string;
+  schema: LandingSchema;
   hero: HeroContent;
   statement: StatementContent;
   whatWeDo: WhatWeDoContent;

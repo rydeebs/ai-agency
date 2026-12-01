@@ -1,32 +1,16 @@
 import type { Metadata } from "next";
 import { LandingPageTemplate } from "@/components/landing/LandingPageTemplate";
 import { firmsContent } from "@/content/landing/firms";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: firmsContent.meta.title,
   description: firmsContent.meta.description,
-  alternates: {
-    canonical: firmsContent.meta.canonical,
-  },
-  openGraph: {
-    title: firmsContent.meta.ogTitle ?? firmsContent.meta.title,
-    description:
-      firmsContent.meta.ogDescription ?? firmsContent.meta.description,
-    url: firmsContent.meta.canonical,
-    siteName: "NewRevGen",
-    type: "website",
-    ...(firmsContent.meta.ogImage && {
-      images: [{ url: firmsContent.meta.ogImage }],
-    }),
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: firmsContent.meta.ogTitle ?? firmsContent.meta.title,
-    description:
-      firmsContent.meta.ogDescription ?? firmsContent.meta.description,
-    ...(firmsContent.meta.ogImage && { images: [firmsContent.meta.ogImage] }),
-  },
-};
+  path: "/firms",
+  image: { url: "/firms/opengraph-image", alt: firmsContent.meta.title },
+  ogTitle: firmsContent.meta.ogTitle,
+  ogDescription: firmsContent.meta.ogDescription,
+});
 
 export default function FirmsPage() {
   return <LandingPageTemplate content={firmsContent} />;

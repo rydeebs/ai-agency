@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | NewRevGen",
+export const metadata: Metadata = buildMetadata({
+  title: "Privacy Policy",
   description: "How NewRevGen collects, uses, and protects information submitted through its website and revenue operations tools.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

@@ -3,13 +3,21 @@ import type { LandingContent } from "@/components/landing/types";
 export const ai101Content: LandingContent = {
   vertical: "101",
   meta: {
-    title: "AI 101 — Get Fluent in AI From Zero | NewRevGen",
+    title: "AI 101: Get Fluent in AI From Zero",
     description:
       "Go from AI-curious to AI-confident. Structured Level 1 → Level 3 program covering ChatGPT, Claude, Gemini, and image generation tools. No technical background required.",
     canonical: "https://newrevgen.com/101",
     ogTitle: "AI 101 — From Zero to Fluent in Three Levels",
     ogDescription:
       "ChatGPT, Claude, Gemini, and AI image tools — explained plainly, taught practically. Built for professionals who don't want to be left behind.",
+  },
+  summary:
+    "AI 101 from NewRevGen is a practical, three-level program that takes non-technical professionals from their first prompt to confident daily use of tools like ChatGPT, Claude, and Gemini. Level 1 covers everyday work, Level 2 reusable workflows, and Level 3 automation, with an emphasis on safe handling of work data.",
+  schema: {
+    kind: "Course",
+    name: "AI 101: Get Fluent in AI From Zero",
+    serviceType: "AI literacy training",
+    audience: "Non-technical professionals and business teams",
   },
   hero: {
     headlineLines: ["AI is here.", "We'll get you"],
@@ -27,7 +35,7 @@ export const ai101Content: LandingContent = {
     stats: [
       { number: "3", label: "skill levels (L1 → L3)" },
       { number: "12+", label: "tools covered" },
-      { number: "6 Weeks", label: "to confident daily use" },
+      { number: "3 Levels", label: "from first prompt to automation" },
     ],
   },
   statement: {
@@ -174,7 +182,7 @@ export const ai101Content: LandingContent = {
       },
       {
         q: "How long does it take to feel confident?",
-        a: "Most learners hit Level 1 confidence (using AI daily for real work) in 1–2 weeks. Level 2 (building reusable workflows) takes about a month. Level 3 (advanced automation) is typically 6–8 weeks of consistent practice.",
+        a: "It depends on how often you practice. Level 1 is about using AI for real daily work, Level 2 is building reusable workflows, and Level 3 is advanced automation. Each level builds on the one before, so you can stop wherever the value is for your role.",
       },
       {
         q: "Will my work data be safe?",

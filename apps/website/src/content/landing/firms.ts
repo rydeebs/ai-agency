@@ -3,13 +3,21 @@ import type { LandingContent } from "@/components/landing/types";
 export const firmsContent: LandingContent = {
   vertical: "firms",
   meta: {
-    title: "AI for Accounting & Finance Firms | NewRevGen",
+    title: "AI for Accounting & Finance Firms",
     description:
       "Adopt AI inside your existing practice — without replatforming. We embed with accounting and finance firms to free billable hours, lift margin, and modernize legacy workflows.",
     canonical: "https://newrevgen.com/firms",
     ogTitle: "AI for Firms Still Running on Legacy Workflows",
     ogDescription:
       "Reconciliation, close, audit prep, advisory deliverables — automated inside the systems you already use. Built for firms, by people who've worked inside them.",
+  },
+  summary:
+    "NewRevGen helps accounting and finance firms adopt AI inside their existing practice without replatforming. We find the manual, repeatable work that eats billable hours, such as intake, document chasing, reconciliation prep, and client communication, then build controlled automations in your current tools with review steps and audit trails.",
+  schema: {
+    kind: "Service",
+    name: "AI workflow automation for accounting and finance firms",
+    serviceType: "AI adoption and workflow automation for professional practices",
+    audience: "Accounting, bookkeeping, and finance firm partners",
   },
   hero: {
     headlineLines: ["AI for firms", "still running on"],
@@ -25,9 +33,9 @@ export const firmsContent: LandingContent = {
       "Advisory deliverable templates",
     ],
     stats: [
-      { number: "30%+", label: "billable hours recovered" },
-      { number: "2x", label: "engagements per partner" },
-      { number: "8 Weeks", label: "to first ROI" },
+      { number: "No", label: "replatforming required" },
+      { number: "Your Stack", label: "tools and controls stay in place" },
+      { number: "1 Workflow", label: "first, measured before we expand" },
     ],
   },
   statement: {
@@ -166,7 +174,7 @@ export const firmsContent: LandingContent = {
     items: [
       {
         q: "How do you handle client data and confidentiality?",
-        a: "We work inside your environment — your tooling, your controls, your data. We don't pull client data out to public models. For sensitive workflows we use private deployments with full audit trails. We sign your standard NDAs and BAAs.",
+        a: "We work inside your environment — your tooling, your controls, your data. We don't pull client data out to public models. For sensitive workflows we use private deployments with full audit trails. We work under your confidentiality terms and review data-handling requirements with you before any build starts.",
       },
       {
         q: "Will this disrupt our busy season?",
@@ -178,7 +186,7 @@ export const firmsContent: LandingContent = {
       },
       {
         q: "What kind of ROI should we expect?",
-        a: "Firms typically recover 25–40% of staff hours on the workflows we touch within the first 90 days. That translates to either margin lift or capacity to take on new clients without hiring. We tie milestones to measurable outcomes.",
+        a: "It depends on the workflow, so we measure it instead of promising a number. Before building, we baseline the hours and turnaround time a workflow takes today, then track the same measures after launch. Recovered time can go to margin or to capacity for new clients without hiring.",
       },
       {
         q: "What does the engagement look like week-to-week?",

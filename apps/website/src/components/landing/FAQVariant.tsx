@@ -97,8 +97,10 @@ export function FAQVariant({ content, helperHref = "#contact" }: Props) {
                   padding: "clamp(16px, 3vw, 24px) 0",
                 }}
               >
+                <h3 style={{ margin: 0, fontSize: "inherit", fontWeight: "inherit" }}>
                 <button
                   type="button"
+                  aria-expanded={openIndex === index}
                   onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
                   style={{
                     display: "flex",
@@ -141,6 +143,7 @@ export function FAQVariant({ content, helperHref = "#contact" }: Props) {
                     {openIndex === index ? "−" : "+"}
                   </span>
                 </button>
+                </h3>
 
                 <div
                   style={{

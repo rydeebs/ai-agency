@@ -24,6 +24,12 @@ export function ToolHeader() {
       </Link>
 
       <nav aria-label="Tool navigation" className="hidden items-center gap-7 md:flex">
+        <Link className="text-sm text-white/65 transition hover:text-white" href="/industries">
+          Industries
+        </Link>
+        <Link className="text-sm text-white/65 transition hover:text-white" href="/resources">
+          Resources
+        </Link>
         <Link className="text-sm text-white/65 transition hover:text-white" href="/tools">
           All tools
         </Link>
@@ -55,6 +61,12 @@ export function ToolHeader() {
           aria-label="Mobile tool navigation"
           className="absolute left-5 right-5 top-[72px] flex flex-col gap-1 rounded-xl border border-white/10 bg-cp-dark p-3 shadow-2xl md:hidden"
         >
+          <Link className="rounded-lg px-4 py-3 text-white" href="/industries" onClick={() => setOpen(false)}>
+            Industries
+          </Link>
+          <Link className="rounded-lg px-4 py-3 text-white" href="/resources" onClick={() => setOpen(false)}>
+            Resources
+          </Link>
           <Link className="rounded-lg px-4 py-3 text-white" href="/tools" onClick={() => setOpen(false)}>
             All tools
           </Link>

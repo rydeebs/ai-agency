@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ToolHeader } from "@/components/tools/ToolHeader";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | NewRevGen",
+  title: "Page Not Found",
+  robots: { index: false, follow: true },
   description:
     "The requested NewRevGen page does not exist. Use the site map or agent guidance to find the right page.",
 };

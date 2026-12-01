@@ -1,0 +1,62 @@
+import { midSentence } from "@/lib/text";
+import { industries } from "./industries";
+import { resources } from "./resources";
+
+export type RouteSection = "primary" | "industries" | "resources" | "tools" | "policies";
+
+export interface SiteRoute {
+  path: string;
+  /** Short human label used in llms.txt and hub lists. */
+  label: string;
+  /** One-line description for llms.txt. */
+  summary: string;
+  section: RouteSection;
+  /** ISO date of the last meaningful content change. */
+  lastModified: string;
+  priority: number;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+}
+
+/** Bump when the page copy meaningfully changes. */
+const SEO_RELEASE = "2026-12-01";
+
+const staticRoutes: SiteRoute[] = [
+  { path: "/", label: "Homepage", summary: "Company overview, best-fit problems, capabilities, approach, FAQ, and contact options.", section: "primary", lastModified: SEO_RELEASE, priority: 1, changeFrequency: "monthly" },
+  { path: "/operations", label: "Contractors and service businesses", summary: "Revenue and workflow systems for contractors and field-service businesses: missed calls, estimate follow-up, routing, and tool cleanup.", section: "primary", lastModified: SEO_RELEASE, priority: 0.9, changeFrequency: "monthly" },
+  { path: "/firms", label: "Accounting and finance firms", summary: "Workflow automation for accounting and finance practices without replatforming.", section: "primary", lastModified: SEO_RELEASE, priority: 0.8, changeFrequency: "monthly" },
+  { path: "/101", label: "AI 101", summary: "Practical AI literacy and training for non-technical professionals.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
+  { path: "/about", label: "About", summary: "Company identity, who NewRevGen serves, operating principles, and leadership.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "yearly" },
+  { path: "/contact", label: "Contact", summary: "How to start a conversation and what information to provide.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "yearly" },
+  { path: "/industries", label: "Industries", summary: "Index of the service industries NewRevGen builds AI workflows for.", section: "industries", lastModified: SEO_RELEASE, priority: 0.8, changeFrequency: "monthly" },
+  { path: "/resources", label: "Resources", summary: "Answer-first guides on missed calls, estimate follow-up, AI pilots, integrations, and succession readiness.", section: "resources", lastModified: SEO_RELEASE, priority: 0.8, changeFrequency: "weekly" },
+  { path: "/tools", label: "Tool directory", summary: "Index of free assessments and calculators.", section: "tools", lastModified: SEO_RELEASE, priority: 0.8, changeFrequency: "monthly" },
+  { path: "/tools/revenue-leak-scorecard", label: "Booked-Revenue Leak Scorecard", summary: "Score the process from inbound lead to booked job.", section: "tools", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
+  { path: "/tools/missed-call-calculator", label: "Missed-Call Revenue Calculator", summary: "Model revenue potentially exposed by missed qualified calls.", section: "tools", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
+  { path: "/tools/estimate-follow-up-gap", label: "Estimate Follow-Up Gap Check", summary: "Evaluate follow-up maturity and open-estimate opportunity.", section: "tools", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
+  { path: "/tools/seller-independence-check", label: "Seller Independence Check", summary: "Evaluate owner dependence and process transferability.", section: "tools", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
+  { path: "/tools/website-revenue-audit", label: "Website Revenue-Funnel Assessment", summary: "Review a public business page for lead-capture signals.", section: "tools", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
+  { path: "/privacy", label: "Privacy policy", summary: "Information collection, use, retention, and visitor choices.", section: "policies", lastModified: "2026-09-08", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/terms", label: "Terms of use", summary: "Terms for the website and free tools.", section: "policies", lastModified: "2026-09-08", priority: 0.3, changeFrequency: "yearly" },
+];
+
+export const siteRoutes: SiteRoute[] = [
+  ...staticRoutes,
+  ...industries.map((industry) => ({
+    path: `/industries/${industry.slug}`,
+    label: `AI for ${midSentence(industry.name)}`,
+    summary: industry.metaDescription,
+    section: "industries" as const,
+    lastModified: SEO_RELEASE,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+  })),
+  ...resources.map((resource) => ({
+    path: `/resources/${resource.slug}`,
+    label: resource.title,
+    summary: resource.metaDescription,
+    section: "resources" as const,
+    lastModified: resource.dateModified,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+  })),
+];

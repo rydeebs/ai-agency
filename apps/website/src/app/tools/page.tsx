@@ -3,19 +3,36 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ToolPageFrame } from "@/components/tools/ToolPageFrame";
 import { toolDirectory as tools } from "@/components/tools/toolDirectory";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbNode, buildMetadata, graph, itemListNode, webPageNode } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Free Business AI Assessments | NewRevGen",
-  description:
-    "Use practical assessments and calculators to uncover revenue leaks, operational opportunities, owner dependence, and digital conversion gaps.",
-  alternates: { canonical: "/tools" },
-};
+const toolsTitle = "Free Business AI Assessments and Calculators";
+const toolsDescription =
+  "Use free assessments and calculators to uncover revenue leaks, missed-call costs, estimate follow-up gaps, owner dependence, and website conversion gaps.";
+
+export const metadata: Metadata = buildMetadata({
+  title: toolsTitle,
+  description: toolsDescription,
+  path: "/tools",
+});
+
+const toolsJsonLd = graph(
+  webPageNode({
+    path: "/tools",
+    name: toolsTitle,
+    description: toolsDescription,
+    type: "CollectionPage",
+    extra: { mainEntity: itemListNode(tools.map((tool) => ({ name: tool.title, path: tool.href }))) },
+  }),
+  breadcrumbNode([{ name: "Free assessments", path: "/tools" }]),
+);
 
 
 
 export default function ToolsPage() {
   return (
     <ToolPageFrame>
+      <JsonLd data={toolsJsonLd} />
       <section className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-20 pt-14 text-white sm:px-8 sm:pb-28 sm:pt-20 lg:px-10">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cp-lime">Free assessments and calculators</p>
         <h1 className="mt-5 max-w-4xl text-5xl font-medium leading-[0.94] text-white sm:text-7xl">
@@ -25,7 +42,8 @@ export default function ToolsPage() {
           Practical, directional tools for revenue, digital conversion, and business transferability. Use them to find a measurable place to start—not a promise of effortless results.
         </p>
 
-        <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
+        <h2 className="mt-14 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">Choose an assessment</h2>
+        <div className="mt-5 divide-y divide-white/10 border-y border-white/10">
           {tools.map((tool, index) => {
             const Icon = tool.icon;
             return (
@@ -51,7 +69,7 @@ export default function ToolsPage() {
         </div>
 
         <div className="mt-12 max-w-2xl border-l-2 border-cp-lime pl-5">
-          <p className="font-semibold text-white">Business AI Opportunity Benchmark</p>
+          <h2 className="font-semibold text-white">Business AI Opportunity Benchmark</h2>
           <p className="mt-1 text-sm leading-6 text-white/55">
             In development. We’re collecting only permissioned, de-identified assessment metrics and will publish useful comparisons after the sample is large enough.
           </p>

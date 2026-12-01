@@ -1,33 +1,17 @@
 import type { Metadata } from "next";
 import { LandingPageTemplate } from "@/components/landing/LandingPageTemplate";
 import { ai101Content } from "@/content/landing/101";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: ai101Content.meta.title,
   description: ai101Content.meta.description,
-  alternates: {
-    canonical: ai101Content.meta.canonical,
-  },
-  openGraph: {
-    title: ai101Content.meta.ogTitle ?? ai101Content.meta.title,
-    description:
-      ai101Content.meta.ogDescription ?? ai101Content.meta.description,
-    url: ai101Content.meta.canonical,
-    siteName: "NewRevGen",
-    type: "website",
-    ...(ai101Content.meta.ogImage && {
-      images: [{ url: ai101Content.meta.ogImage }],
-    }),
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: ai101Content.meta.ogTitle ?? ai101Content.meta.title,
-    description:
-      ai101Content.meta.ogDescription ?? ai101Content.meta.description,
-    ...(ai101Content.meta.ogImage && { images: [ai101Content.meta.ogImage] }),
-  },
-};
+  path: "/101",
+  image: { url: "/101/opengraph-image", alt: ai101Content.meta.title },
+  ogTitle: ai101Content.meta.ogTitle,
+  ogDescription: ai101Content.meta.ogDescription,
+});
 
-export default function OneOhOnePage() {
+export default function AI101Page() {
   return <LandingPageTemplate content={ai101Content} />;
 }

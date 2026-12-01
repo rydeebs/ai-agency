@@ -20,7 +20,7 @@ export function HeadlineRotator({ words, holdMs = 1800 }: HeadlineRotatorProps) 
 
   return (
     <>
-      <span className="headline-rotator" aria-hidden="true">
+      <span className="headline-rotator" aria-hidden="true" data-nosnippet="">
         <span
           className="headline-rotator-track"
           style={{ transform: `translateY(-${index * ROW_EM}em)`, transition }}

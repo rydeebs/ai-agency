@@ -3,13 +3,21 @@ import type { LandingContent } from "@/components/landing/types";
 export const operationsContent: LandingContent = {
   vertical: "operations",
   meta: {
-    title: "AI Revenue Systems for Contractors & Service Businesses | NewRevGen",
+    title: "AI Revenue Systems for Contractors & Service Businesses",
     description:
       "Recover missed calls, follow up on estimates, book more jobs, and cut wasted software spend with AI systems built for contractors and service businesses.",
     canonical: "https://newrevgen.com/operations",
     ogTitle: "Stop Losing Jobs After the Lead Comes In.",
     ogDescription:
       "AI revenue systems built around how contractors actually operate: calls, estimates, dispatch, crews, reviews, and follow-up.",
+  },
+  summary:
+    "NewRevGen builds AI revenue systems for contractors and field-service businesses: missed-call text-back, instant lead response, estimate follow-up, AI-assisted call routing, and cleaner tools and reporting. We start with one measurable workflow inside the CRM and phone system you already use, and keep a person in charge of anything customer-facing or consequential.",
+  schema: {
+    kind: "Service",
+    name: "AI revenue systems for contractors and service businesses",
+    serviceType: "AI workflow automation for field-service businesses",
+    audience: "Contractors and field-service business owners",
   },
   hero: {
     headlineLines: ["More booked", "jobs for"],
@@ -19,7 +27,7 @@ export const operationsContent: LandingContent = {
     subheadline:
       "We build and implement practical AI systems for construction and service industry companies that miss calls, lose estimates, and waste money on tools that do not talk to each other.",
     primaryCta: { label: "Get a free revenue leak assessment ↗", href: "#contact" },
-    secondaryCta: { label: "Book a 20-min call", href: "#contact" },
+    secondaryCta: { label: "Book a 20-min call ↗", href: "https://calendar.app.google/fvAx1yvcih4jMp346" },
     features: [
       "Missed-call text-back",
       "Estimate follow-up automation",
@@ -28,7 +36,7 @@ export const operationsContent: LandingContent = {
     ],
     stats: [
       { number: "24/7", label: "lead capture and follow-up" },
-      { number: "30 Days", label: "to first booked-job wins" },
+      { number: "1 Workflow", label: "first, measured before we expand" },
       { number: "1 Stack", label: "cleaner tools and reporting" },
     ],
   },
@@ -177,7 +185,7 @@ export const operationsContent: LandingContent = {
       },
       {
         q: "How fast can we see results?",
-        a: "Missed-call, instant-response, and estimate follow-up workflows can usually go live inside 2-3 weeks. CRM cleanup, outbound, reporting, and tool consolidation take longer, but we like starting with one workflow that proves the revenue case quickly.",
+        a: "Missed-call, instant-response, and estimate follow-up workflows can often go live in 2-4 weeks once access and scope are confirmed. CRM cleanup, outbound, reporting, and tool consolidation take longer, but we like starting with one workflow that proves the revenue case quickly.",
       },
       {
         q: "Will this replace my office staff?",
