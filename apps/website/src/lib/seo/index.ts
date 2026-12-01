@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { QA } from "@/content/types";
+import { growthServiceLines } from "@/content/capabilities";
 
 export const siteUrl = "https://newrevgen.com";
 export const siteName = "NewRevGen";
@@ -114,6 +115,7 @@ export const serviceLines = [
   "Internal knowledge search and AI assistants",
   "Reporting, dashboards, alerts, and operational metrics",
   "Systems integration across email, CRM, spreadsheets, calendars, and accounting",
+  ...growthServiceLines,
   "Ongoing optimization based on measurable outcomes",
 ];
 
@@ -124,7 +126,7 @@ export function organizationNode(): JsonLdNode {
     name: siteName,
     alternateName: ["New Rev Gen", "NewRevGen AI"],
     description:
-      "NewRevGen is an AI automation agency that designs, deploys, and manages practical AI systems and workflow automation for operationally intensive service businesses and growing teams.",
+      "NewRevGen is an AI automation agency that designs, deploys, and manages practical AI systems and workflow automation for operationally intensive service businesses and growing teams, including marketing data systems, ad optimization, creative production, and custom builds.",
     url: `${siteUrl}/`,
     logo: {
       "@type": "ImageObject",
@@ -157,6 +159,12 @@ export function organizationNode(): JsonLdNode {
       "AI receptionists",
       "CRM automation",
       "Business process improvement",
+      "Marketing data pipelines",
+      "Data warehousing",
+      "Meta and social ad optimization",
+      "Marketing video and image production",
+      "Drone footage editing",
+      "Custom software development",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

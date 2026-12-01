@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { StatementSection } from "@/components/StatementSection";
 import { WhatWeDoSection } from "@/components/WhatWeDoSection";
 import { StickyCardsSection } from "@/components/StickyCardsSection";
+import { GrowthCapabilitiesSection } from "@/components/GrowthCapabilitiesSection";
 import { TickerStrips } from "@/components/TickerStrips";
 import { PricingSection } from "@/components/PricingSection";
 import { FoundersSection } from "@/components/FoundersSection";
@@ -15,7 +16,7 @@ import { Footer } from "@/components/Footer";
 
 const homeTitle = "NewRevGen | Practical AI Systems for Service Businesses";
 const homeDescription =
-  "NewRevGen designs, deploys, and manages practical AI agents, automations, and integrations that help service businesses answer leads faster, follow up, and cut admin work.";
+  "NewRevGen builds practical AI agents, automations, marketing data systems, ad optimization, video and image creative, and custom software for service businesses and growing teams.";
 
 export const metadata: Metadata = buildMetadata({
   title: homeTitle,
@@ -41,6 +42,7 @@ export default function Home() {
         <StatementSection />
         <WhatWeDoSection />
         <StickyCardsSection />
+        <GrowthCapabilitiesSection />
         <TickerStrips />
         <PricingSection />
         <FoundersSection />

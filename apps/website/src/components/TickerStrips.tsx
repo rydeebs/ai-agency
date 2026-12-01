@@ -9,6 +9,10 @@ const strip1Items: string[] = [
   'Knowledge Intelligence',
   'Document Automation',
   'Decision Support',
+  'Marketing Data Pipelines',
+  'Ad Optimization',
+  'Video & Image Production',
+  'Custom Builds',
   'Security & Governance',
   'Managed Deployment',
 ];

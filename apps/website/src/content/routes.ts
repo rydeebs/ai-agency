@@ -22,7 +22,7 @@ export interface SiteRoute {
 const SEO_RELEASE = "2026-12-01";
 
 const staticRoutes: SiteRoute[] = [
-  { path: "/", label: "Homepage", summary: "Company overview, best-fit problems, capabilities, approach, FAQ, and contact options.", section: "primary", lastModified: SEO_RELEASE, priority: 1, changeFrequency: "monthly" },
+  { path: "/", label: "Homepage", summary: "Company overview, best-fit problems, capabilities (operations, marketing data, ad optimization, creative, and custom builds), approach, FAQ, and contact options.", section: "primary", lastModified: SEO_RELEASE, priority: 1, changeFrequency: "monthly" },
   { path: "/operations", label: "Contractors and service businesses", summary: "Revenue and workflow systems for contractors and field-service businesses: missed calls, estimate follow-up, routing, and tool cleanup.", section: "primary", lastModified: SEO_RELEASE, priority: 0.9, changeFrequency: "monthly" },
   { path: "/firms", label: "Accounting and finance firms", summary: "Workflow automation for accounting and finance practices without replatforming.", section: "primary", lastModified: SEO_RELEASE, priority: 0.8, changeFrequency: "monthly" },
   { path: "/101", label: "AI 101", summary: "Practical AI literacy and training for non-technical professionals.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
