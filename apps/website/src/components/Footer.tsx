@@ -19,7 +19,7 @@ const footerColumns: Array<{ heading: string; links: Array<{ label: string; href
       { label: 'HVAC', href: '/industries/hvac' },
       { label: 'Plumbing', href: '/industries/plumbing' },
       { label: 'Propane & Fuel', href: '/industries/propane-fuel-delivery' },
-      { label: 'Accounting Firms', href: '/firms' },
+      { label: 'Paving', href: '/industries/paving' },
       { label: 'All Industries', href: '/industries' },
     ],
   },

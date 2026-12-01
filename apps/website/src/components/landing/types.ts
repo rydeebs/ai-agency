@@ -94,6 +94,15 @@ export interface CTAContent {
   videoSrc?: string;
   /** Optional override for the dark overlay opacity (0-1, default 0.4) */
   overlayOpacity?: number;
+  /**
+   * "background" (default): full-bleed video behind centered text.
+   * "split": video on the right fading into black, text on the left.
+   */
+  layout?: "background" | "split";
+  /** Poster frame shown before playback and to reduced-motion visitors */
+  posterSrc?: string;
+  /** Where the button goes; overrides the ctaHref prop when set */
+  ctaHref?: string;
 }
 
 export interface LeadFormContent {

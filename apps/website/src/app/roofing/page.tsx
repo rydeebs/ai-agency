@@ -100,7 +100,7 @@ export default function RoofingHubPage() {
 
       <RelatedLinks links={hub.tools} heading="Free calculators for roofers" />
       <div className="pt-16 sm:pt-24">
-        <CTAVariant content={hub.cta} ctaHref="/contact" />
+        <CTAVariant content={hub.cta} />
       </div>
       <Footer />
     </main>

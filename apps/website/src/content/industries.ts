@@ -590,6 +590,86 @@ export const industries: Industry[] = [
     relatedResources: ["what-to-automate-first", "connect-crm-dispatch-accounting", "what-a-practical-ai-pilot-looks-like"],
     parent: "/operations",
   },
+  {
+    slug: "paving",
+    name: "Paving and sealcoating companies",
+    metaTitle: "AI for Paving and Sealcoating Companies",
+    metaDescription:
+      "How AI helps paving and sealcoating companies answer estimate requests, follow up on bids, reschedule around weather, and bring back repeat sealcoat customers.",
+    eyebrow: "Industries / Paving & sealcoating",
+    h1: "Answer every estimate request, follow up on every bid, and keep crews booked through the season.",
+    summary:
+      "NewRevGen helps paving and sealcoating companies use AI to capture estimate requests during the busy season, follow up on open bids, reschedule jobs when weather moves the calendar, and remind past customers when their lot or driveway is due for sealcoating. It runs on the tools you already use, and your team approves pricing and customer messages.",
+    painPoints: [
+      "Estimate requests pile up in voicemail and web forms while the owner is out measuring jobs.",
+      "Bids for driveways, parking lots, and commercial work go out with no steady follow-up.",
+      "Rain delays mean calling every affected customer and reshuffling crews by hand.",
+      "Past sealcoating and striping customers are never reminded when they are due again.",
+      "Property manager and HOA contacts, site notes, and photos are scattered across texts and email.",
+    ],
+    workflows: [
+      {
+        title: "Estimate request intake",
+        description:
+          "Calls, texts, and web forms are answered right away, the job address, surface type, and rough size are collected, and a site visit is proposed so the request does not sit until the evening.",
+      },
+      {
+        title: "Bid follow-up",
+        description:
+          "Every open bid gets a follow-up schedule you set, with replies flagged for a person, so commercial and residential quotes stop going quiet after the first send.",
+      },
+      {
+        title: "Weather rescheduling",
+        description:
+          "When a job has to move for rain or temperature, affected customers are told the new plan after your team confirms it, instead of the office calling each one.",
+      },
+      {
+        title: "Repeat sealcoating and striping reminders",
+        description:
+          "Past customers are reminded on the cycle you choose that their driveway or lot is due for sealcoating, crack filling, or restriping, and replies come back to the office as leads.",
+      },
+      {
+        title: "Commercial account organization",
+        description:
+          "Property manager and HOA contacts, site photos, past work, and open bids are kept together by property, so anyone in the office can answer a question without the owner.",
+      },
+    ],
+    systems: [
+      "Estimating or field-service CRM (such as Jobber or Housecall Pro)",
+      "Phone system and business texting",
+      "Website contact forms",
+      "Accounting software",
+      "Spreadsheets for bids and past customers",
+      "Photo storage for site visits",
+    ],
+    firstSteps: [
+      "Review how estimate requests, bids, and weather delays are handled today.",
+      "Choose one workflow, often estimate request intake or bid follow-up.",
+      "Build it on your current tools, with your team approving prices and customer messages.",
+      "Measure what changes, then add the next workflow.",
+    ],
+    faqs: [
+      {
+        q: "Can AI answer estimate requests for a paving company?",
+        a: "Yes. An AI receptionist or text assistant can answer calls and web forms, collect the address, surface type, and rough size of the job, and offer a time for a site visit. Pricing stays with your estimator, who reviews the site before a number goes out.",
+      },
+      {
+        q: "How should a paving company follow up on bids?",
+        a: "Give every open bid a follow-up schedule and let the system send the reminders, with any reply routed to a person. Commercial bids often need more touches over a longer window than driveways, so the schedule can differ by job type. See [how to follow up on open estimates](/resources/follow-up-on-open-estimates).",
+      },
+      {
+        q: "Can AI help reschedule paving jobs around weather?",
+        a: "It can handle the messages. When your team decides a job has to move, the system notifies each affected customer with the new plan and collects confirmations, so the office is not stuck making every call on a rain day. The decision about when to pave stays with you.",
+      },
+      {
+        q: "Can AI bring back past sealcoating customers?",
+        a: "Yes. Past jobs can be pulled from your records and customers reminded on the cycle you set that they are due for sealcoating, crack filling, or restriping. Replies come back to the office as new leads, and your team approves the wording before anything goes out.",
+      },
+    ],
+    relatedTools: ["/tools/estimate-follow-up-gap", "/tools/missed-call-calculator", "/tools/revenue-leak-scorecard"],
+    relatedResources: ["follow-up-on-open-estimates", "stop-losing-revenue-from-missed-calls", "what-to-automate-first"],
+    parent: "/operations",
+  },
 ];
 
 export function getIndustry(slug: string): Industry | undefined {

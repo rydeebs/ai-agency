@@ -42,6 +42,7 @@ const publicPages = [
   "/industries/septic-excavation-well-drilling",
   "/industries/restoration",
   "/industries/waste-moving-logistics",
+  "/industries/paving",
   "/resources",
   "/resources/stop-losing-revenue-from-missed-calls",
   "/resources/follow-up-on-open-estimates",
@@ -484,9 +485,11 @@ test("roofing service pages have unique metadata and Service, FAQPage, and bread
     assert.ok(nodes.some((node) => node["@type"] === "BreadcrumbList"));
     assert.match(html, /href="\/contact"/, `${pathname} links to contact`);
     assert.doesNotMatch(text, /[\u2013\u2014]/, `${pathname} copy has no en or em dashes`);
+    assertAssessmentLinksOpenScorecard(html, pathname);
   }
 
   const hub = await (await fetch(`${baseUrl}/roofing`, { headers: { Accept: "text/html" } })).text();
+  assertAssessmentLinksOpenScorecard(hub, "/roofing");
   for (const pathname of roofingServicePages) {
     assert.match(hub, new RegExp(`href="${pathname}"`), `/roofing links to ${pathname}`);
   }
@@ -524,3 +527,17 @@ test("operations page declares Service and FAQPage JSON-LD", async () => {
   assert.ok(types.includes("Service"));
   assert.ok(types.includes("FAQPage"));
 });
+
+function assertAssessmentLinksOpenScorecard(html, pathname) {
+  const anchors = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter(([, , inner]) =>
+    /\bassessment\b/i.test(inner.replace(/<[^>]+>/g, "")),
+  );
+  assert.ok(anchors.length > 0, `${pathname} has an assessment link`);
+  for (const [, attributes, inner] of anchors) {
+    assert.match(
+      attributes,
+      /href="\/tools\/revenue-leak-scorecard"/,
+      `${pathname} assessment link "${inner.replace(/<[^>]+>/g, "").trim()}" opens the scorecard`,
+    );
+  }
+}
