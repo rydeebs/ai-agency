@@ -27,7 +27,7 @@ export const industries: Industry[] = [
       {
         title: "After-hours call intake and triage",
         description:
-          "An AI receptionist answers after hours, collects the address, equipment, and symptoms, and separates no-heat or no-cool emergencies from routine requests. Emergencies go to the on-call tech; routine requests land in the CRM for the morning.",
+          "An AI receptionist answers after hours, collects the address, equipment, and symptoms, and separates no-heat or no-cool emergencies from routine requests. Emergencies go to the on-call tech; routine requests land in the CRM for the morning. See how our [HVAC answering service](/industries/hvac/answering-service) handles triage and on-call paging.",
       },
       {
         title: "Missed-call text-back",
