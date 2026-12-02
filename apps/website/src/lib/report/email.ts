@@ -29,7 +29,7 @@ export function buildVisitorEmail(model: ReportModel, options: { hasAttachment: 
   const toolName = model.eyebrow.charAt(0).toLowerCase() + model.eyebrow.slice(1);
   const subject = `${model.company}: your NewRevGen ${model.toolSlug === "website-revenue-audit" ? "website assessment" : "assessment"} report`;
   const attachmentLine = options.hasAttachment
-    ? "Your full report is attached as a PDF, with charts, your inputs, the top findings, and a recommended first workflow."
+    ? "Your full report is attached as a PDF, with charts, your inputs, the top findings, and a build plan: what you can fix on your own this week and what we would build for you."
     : "Your full results are below.";
   const findingsText = options.hasAttachment
     ? ""
@@ -81,7 +81,7 @@ export function buildVisitorEmail(model: ReportModel, options: { hasAttachment: 
 <p style="margin:0;font-size:13px;line-height:20px;color:${colors.dark};">${escapeHtml(result.preview.context)}</p>
 </td></tr></table>
 ${findingsHtml}
-<p style="margin:0 0 22px;font-size:15px;line-height:24px;color:${colors.text};">If you want help reading it, we can walk through the report with you and check the assumptions against your real numbers.</p>
+<p style="margin:0 0 22px;font-size:15px;line-height:24px;color:${colors.text};">If you want help with the build plan, we can walk through it with you, check the assumptions against your real numbers, and tell you which build is worth doing first.</p>
 <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:${colors.dark};border-radius:8px;">
 <a href="${bookingUrl}" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:${colors.white};text-decoration:none;">Book a walkthrough</a>
 </td></tr></table>

@@ -1,5 +1,6 @@
 import { getAssessmentTool } from "@/lib/lead-tools/catalog";
 import type { ToolAnswers, ToolResult, ToolSlug } from "@/lib/lead-tools/types";
+import { buildPlanFor, type BuildPlan } from "./buildPlan";
 
 /** Everything the PDF and the result email need, already formatted for print. */
 export interface ReportModel {
@@ -10,6 +11,7 @@ export interface ReportModel {
   preparedOn: string;
   inputs: Array<{ label: string; value: string }>;
   result: ToolResult;
+  buildPlan: BuildPlan;
 }
 
 export const websiteAuditMeta = {
@@ -76,6 +78,7 @@ export function buildReportModel(args: {
     preparedOn: preparedOnLabel(args.generatedAt ?? new Date()),
     inputs: formatInputs(args.toolSlug, args.answers, args.websiteUrl),
     result: args.result,
+    buildPlan: buildPlanFor(args.toolSlug, args.answers, args.result),
   };
 }
 

@@ -3,6 +3,7 @@ import { bookingUrl } from "@/lib/lead-tools/calculators";
 import type { ResultBarChart } from "@/lib/lead-tools/types";
 import { BarChart, Gauge, RangeChart, StatusMark } from "./charts";
 import type { ReportModel } from "./model";
+import type { BuildRecommendation } from "./buildPlan";
 import { reportDisclaimer } from "./disclaimer";
 import { colors, fonts } from "./theme";
 
@@ -135,14 +136,14 @@ const styles = StyleSheet.create({
   },
   firstMoveLabel: { fontSize: 7.5, fontWeight: 700, letterSpacing: 1.4, textTransform: "uppercase", color: colors.dark },
   firstMoveText: { fontSize: 10.5, lineHeight: 1.45, color: colors.dark, marginTop: 3, fontWeight: 500 },
-  card: { backgroundColor: colors.panel, borderRadius: 12, padding: 18, marginBottom: 14 },
-  cardHeader: { marginBottom: 12 },
+  card: { backgroundColor: colors.panel, borderRadius: 12, padding: 15, marginBottom: 10 },
+  cardHeader: { marginBottom: 10 },
   caption: { fontSize: 8.5, color: colors.textMuted, marginTop: 3, lineHeight: 1.35 },
   gaugeRow: { flexDirection: "row", justifyContent: "space-around", backgroundColor: colors.dark, borderRadius: 12, paddingVertical: 18, marginBottom: 14 },
   signalRow: { flexDirection: "row", alignItems: "center", paddingVertical: 6, borderBottomWidth: 0.6, borderBottomColor: colors.line },
   signalLabel: { flex: 1, fontSize: 10, color: colors.ink, marginLeft: 9 },
   signalState: { fontSize: 8, fontWeight: 700, letterSpacing: 0.8, textTransform: "uppercase" },
-  finding: { flexDirection: "row", paddingVertical: 10, borderBottomWidth: 0.6, borderBottomColor: colors.line },
+  finding: { flexDirection: "row", paddingVertical: 8, borderBottomWidth: 0.6, borderBottomColor: colors.line },
   findingIndex: {
     width: 26,
     height: 26,
@@ -159,13 +160,13 @@ const styles = StyleSheet.create({
   findingTitleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   pill: { fontSize: 7, fontWeight: 700, letterSpacing: 0.8, textTransform: "uppercase", color: colors.dark, borderRadius: 8, paddingVertical: 2.5, paddingHorizontal: 7 },
   findingText: { fontSize: 9.5, lineHeight: 1.45, color: colors.text, marginTop: 4 },
-  inputRow: { flexDirection: "row", paddingVertical: 4, paddingHorizontal: 10 },
+  inputRow: { flexDirection: "row", paddingVertical: 3, paddingHorizontal: 10 },
   inputLabel: { flex: 1, fontSize: 8, lineHeight: 1.35, color: colors.text, paddingRight: 12 },
   inputValue: { width: 200, fontSize: 8, lineHeight: 1.35, fontWeight: 700, color: colors.ink, textAlign: "right" },
-  cta: { backgroundColor: colors.dark, borderRadius: 14, padding: 22, marginTop: 4 },
-  ctaTitle: { fontFamily: fonts.heading, fontWeight: 600, fontSize: 26, lineHeight: 1.02, color: colors.white, marginTop: 14, maxWidth: 380 },
-  ctaText: { fontSize: 10, lineHeight: 1.5, color: "#C8CAD0", marginTop: 10, maxWidth: 400 },
-  ctaRow: { flexDirection: "row", alignItems: "center", marginTop: 18 },
+  cta: { backgroundColor: colors.dark, borderRadius: 14, paddingVertical: 16, paddingHorizontal: 20, marginTop: 4 },
+  ctaTitle: { fontFamily: fonts.heading, fontWeight: 600, fontSize: 22, lineHeight: 1.02, color: colors.white, marginTop: 10, maxWidth: 380 },
+  ctaText: { fontSize: 9.5, lineHeight: 1.45, color: "#C8CAD0", marginTop: 7, maxWidth: 470 },
+  ctaRow: { flexDirection: "row", alignItems: "center", marginTop: 12 },
   ctaButton: {
     backgroundColor: colors.lime,
     color: colors.dark,
@@ -177,7 +178,36 @@ const styles = StyleSheet.create({
     textDecoration: "none",
   },
   ctaLink: { color: colors.white, fontSize: 9.5, textDecoration: "none", marginLeft: 16 },
-  disclaimer: { fontSize: 7.5, lineHeight: 1.45, color: colors.textMuted, marginTop: 14 },
+  planIntro: { fontSize: 9.5, lineHeight: 1.45, color: colors.text, marginBottom: 10, maxWidth: 480 },
+  planCard: { borderWidth: 0.8, borderColor: colors.line, borderRadius: 12, padding: 11, marginBottom: 8 },
+  planHead: { flexDirection: "row", alignItems: "center" },
+  planTitle: { flex: 1, fontFamily: fonts.heading, fontWeight: 700, fontSize: 15, lineHeight: 1.1, color: colors.ink, paddingRight: 8 },
+  offerPill: {
+    fontSize: 6.5,
+    fontWeight: 700,
+    letterSpacing: 0.8,
+    textTransform: "uppercase",
+    color: colors.purpleInk,
+    backgroundColor: colors.lavenderTint,
+    borderRadius: 8,
+    paddingVertical: 2.5,
+    paddingHorizontal: 7,
+  },
+  planWhy: { fontSize: 8.3, lineHeight: 1.4, color: colors.text, marginTop: 5 },
+  planCols: { flexDirection: "row", marginTop: 7 },
+  planDiy: { flex: 1, backgroundColor: colors.panel, borderRadius: 8, padding: 9, marginRight: 7 },
+  planBuild: { flex: 1.6, backgroundColor: colors.dark, borderRadius: 8, padding: 9 },
+  planColLabel: { fontSize: 6.5, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase", color: colors.text },
+  planColText: { fontSize: 8.2, lineHeight: 1.4, color: colors.ink, marginTop: 3 },
+  planWorksWith: { fontSize: 7.5, lineHeight: 1.35, color: "#9A9CA3", marginTop: 6 },
+  stepsRow: { flexDirection: "row", alignItems: "stretch", marginTop: 2, marginHorizontal: -4 },
+  step: { flex: 1, paddingHorizontal: 4, flexDirection: "column" },
+  stepInner: { backgroundColor: colors.panel, borderRadius: 8, padding: 9, flexGrow: 1 },
+  stepIndex: { fontFamily: fonts.heading, fontWeight: 700, fontSize: 16, color: colors.purpleInk },
+  stepTitle: { fontSize: 8.5, fontWeight: 700, color: colors.ink, marginTop: 2, lineHeight: 1.3 },
+  stepText: { fontSize: 7.5, lineHeight: 1.4, color: colors.text, marginTop: 3 },
+  alsoAvailable: { fontSize: 8.3, lineHeight: 1.4, color: colors.text, marginTop: 8 },
+  disclaimer: { fontSize: 7.5, lineHeight: 1.4, color: colors.textMuted, marginTop: 10 },
   footerRule: {
     position: "absolute",
     bottom: 40,
@@ -216,6 +246,32 @@ function Footer({ model }: { model: ReportModel }) {
         newrevgen.com
       </Text>
     </>
+  );
+}
+
+function PlanCard({ item, index }: { item: BuildRecommendation; index: number }) {
+  return (
+    <View style={styles.planCard} wrap={false}>
+      <View style={styles.planHead}>
+        <Text style={[styles.findingIndex, { width: 22, height: 22, borderRadius: 11, fontSize: 12, paddingTop: 2.5, marginRight: 10 }]}>
+          {index + 1}
+        </Text>
+        <Text style={styles.planTitle}>{item.build}</Text>
+        <Text style={styles.offerPill}>{item.offer}</Text>
+      </View>
+      <Text style={styles.planWhy}>{item.why}</Text>
+      <View style={styles.planCols}>
+        <View style={styles.planDiy}>
+          <Text style={styles.planColLabel}>Do this week</Text>
+          <Text style={styles.planColText}>{item.doNow}</Text>
+        </View>
+        <View style={styles.planBuild}>
+          <Text style={[styles.planColLabel, { color: colors.lime }]}>What NewRevGen builds</Text>
+          <Text style={[styles.planColText, { color: colors.white }]}>{item.weBuild}</Text>
+          <Text style={styles.planWorksWith}>Works with: {item.worksWith}</Text>
+        </View>
+      </View>
+    </View>
   );
 }
 
@@ -371,7 +427,7 @@ export function AssessmentReport({ model, logoSrc }: { model: ReportModel; logoS
           </View>
         ) : null}
 
-        <View style={{ marginTop: 10 }}>
+        <View style={{ marginTop: 6 }}>
           <Text style={styles.sectionLabel}>Top findings</Text>
           <Text style={styles.h2}>What deserves attention</Text>
           {result.findings.map((finding, index) => {
@@ -393,14 +449,42 @@ export function AssessmentReport({ model, logoSrc }: { model: ReportModel; logoS
           })}
         </View>
 
-        <View style={{ marginTop: 22 }} wrap={false}>
+        <View style={{ marginTop: 18 }} wrap={false}>
+          <Text style={styles.sectionLabel}>Your build plan</Text>
+          <Text style={styles.h2}>How to close these gaps</Text>
+          <Text style={styles.planIntro}>{model.buildPlan.intro}</Text>
+          {model.buildPlan.recommendations.slice(0, 1).map((item) => (
+            <PlanCard key={item.build} item={item} index={0} />
+          ))}
+        </View>
+        {model.buildPlan.recommendations.slice(1).map((item, offset) => (
+          <PlanCard key={item.build} item={item} index={offset + 1} />
+        ))}
+
+        <View style={{ marginTop: 12 }} wrap={false}>
+          <Text style={styles.sectionLabel}>Working with NewRevGen</Text>
+          <View style={styles.stepsRow}>
+            {model.buildPlan.steps.map((step, index) => (
+              <View key={step.title} style={styles.step}>
+                <View style={styles.stepInner}>
+                  <Text style={styles.stepIndex}>{`0${index + 1}`}</Text>
+                  <Text style={styles.stepTitle}>{step.title}</Text>
+                  <Text style={styles.stepText}>{step.text}</Text>
+                </View>
+              </View>
+            ))}
+          </View>
+          <Text style={styles.alsoAvailable}>{model.buildPlan.alsoAvailable}</Text>
+        </View>
+
+        <View style={{ marginTop: 12 }} wrap={false}>
           <View style={styles.cta}>
             {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt prop */}
             <Image src={logoSrc} style={{ width: 110, height: 19.5 }} />
-            <Text style={styles.ctaTitle}>Want a second set of eyes on this?</Text>
+            <Text style={styles.ctaTitle}>Want us to build the first one?</Text>
             <Text style={styles.ctaText}>
-              Book a walkthrough and we will go through this report with you, check the assumptions against your real
-              numbers, and tell you plainly whether there is a practical place to start.
+              Book a walkthrough and we will go through this plan with you, check the assumptions against your real
+              numbers, and tell you plainly which build is worth doing first, or whether you can handle it yourself.
             </Text>
             <View style={styles.ctaRow}>
               <Link src={bookingUrl} style={styles.ctaButton}>
@@ -417,10 +501,10 @@ export function AssessmentReport({ model, logoSrc }: { model: ReportModel; logoS
         </View>
 
         {model.inputs.length > 0 ? (
-          <View style={{ marginTop: 26 }}>
+          <View style={{ marginTop: 14 }}>
             <View wrap={false}>
               <Text style={styles.sectionLabel}>What you told us</Text>
-              <Text style={styles.h2}>Your inputs</Text>
+              <Text style={[styles.h3, { marginBottom: 6 }]}>Your inputs</Text>
             </View>
             {model.inputs.map((input, index) => (
               <View

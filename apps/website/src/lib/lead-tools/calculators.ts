@@ -14,6 +14,9 @@ const numberValue = (answers: ToolAnswers, key: string): number => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
+/** Whole-number display with thousands separators: 1,250. */
+const count = (value: number): string => Math.round(value).toLocaleString("en-US");
+
 const ratioValue = (answers: ToolAnswers, key: string): number =>
   Math.min(1, Math.max(0, numberValue(answers, key)));
 
@@ -198,7 +201,7 @@ function calculateMissedCalls(answers: ToolAnswers): ToolResult {
     preview: {
       label: "Monthly revenue potentially exposed",
       value: range(low, high),
-      context: `${Math.round(calls * missed)} estimated missed calls per month`,
+      context: `${count(calls * missed)} estimated missed calls per month`,
     },
     headline: `${range(low, high)} in monthly revenue may be exposed.`,
     summary:
@@ -309,7 +312,7 @@ function calculateEstimateGap(answers: ToolAnswers): ToolResult {
     },
     {
       title: "Aged estimate load",
-      description: `${Math.round(agedTotal)} estimates are at least seven days old; ${Math.round(open30)} have been open for 30 days or more.`,
+      description: `${count(agedTotal)} estimates are at least seven days old; ${count(open30)} have been open for 30 days or more.`,
       status: backlogRatio <= 0.5 ? "pass" : "warning",
     },
   ];
@@ -319,7 +322,7 @@ function calculateEstimateGap(answers: ToolAnswers): ToolResult {
     preview: {
       label: "Follow-up maturity score",
       value: `${score}/100`,
-      context: `${Math.round(agedTotal)} estimates are at least 7 days old`,
+      context: `${count(agedTotal)} estimates are at least 7 days old`,
     },
     headline: `${range(low, high)} may be worth testing in your current estimate pipeline.`,
     summary:
@@ -345,9 +348,9 @@ function calculateEstimateGap(answers: ToolAnswers): ToolResult {
           scale: "count",
           caption: "Older estimates are discounted in the model because fewer of them are still viable.",
           bars: [
-            { label: "Open 7 to 13 days", value: open7, max: Math.max(1, open7, open14, open30), display: `${Math.round(open7)}` },
-            { label: "Open 14 to 29 days", value: open14, max: Math.max(1, open7, open14, open30), display: `${Math.round(open14)}` },
-            { label: "Open 30 days or more", value: open30, max: Math.max(1, open7, open14, open30), display: `${Math.round(open30)}` },
+            { label: "Open 7 to 13 days", value: open7, max: Math.max(1, open7, open14, open30), display: count(open7) },
+            { label: "Open 14 to 29 days", value: open14, max: Math.max(1, open7, open14, open30), display: count(open14) },
+            { label: "Open 30 days or more", value: open30, max: Math.max(1, open7, open14, open30), display: count(open30) },
           ],
         },
       ],
