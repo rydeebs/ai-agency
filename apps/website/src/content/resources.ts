@@ -76,7 +76,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "Where NewRevGen fits" },
       {
         type: "p",
-        text: "Missed-call text-back is often the first workflow we build because it is narrow and easy to measure. We set it up on the phone system and CRM you already use, keep your team in control of anything consequential, and report on booked jobs, not activity. If you want to see where calls are slipping first, start with the [Revenue Leak Scorecard](/tools/revenue-leak-scorecard) or [reach out](/contact).",
+        text: "[Missed-call text-back](/missed-call-text-back) is often the first workflow we build because it is narrow and easy to measure. We set it up on the phone system and CRM you already use, keep your team in control of anything consequential, and report on booked jobs, not activity. If you want to see where calls are slipping first, start with the [Revenue Leak Scorecard](/tools/revenue-leak-scorecard) or [reach out](/contact).",
       },
     ],
     faqs: [
