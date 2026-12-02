@@ -1,6 +1,7 @@
 import { midSentence } from "@/lib/text";
 import { industries } from "./industries";
 import { roofingHubContent, roofingServicePages } from "./landing/roofing";
+import { tradeAnsweringServicePages } from "./landing/trades";
 import { resources } from "./resources";
 
 export type RouteSection = "primary" | "roofing" | "industries" | "resources" | "tools" | "policies";
@@ -66,9 +67,25 @@ const roofingRoutes: SiteRoute[] = [
   ),
 ];
 
+/** Trade answering-service pages, first shipped 2026-12-02. */
+const TRADE_ANSWERING_RELEASE = "2026-12-02";
+
+const tradeAnsweringRoutes: SiteRoute[] = tradeAnsweringServicePages.map(
+  (page): SiteRoute => ({
+    path: page.path,
+    label: `${page.parent.label} ${page.breadcrumbLabel.toLowerCase()}`,
+    summary: page.meta.description,
+    section: "industries",
+    lastModified: TRADE_ANSWERING_RELEASE,
+    priority: 0.8,
+    changeFrequency: "monthly",
+  }),
+);
+
 export const siteRoutes: SiteRoute[] = [
   ...staticRoutes,
   ...roofingRoutes,
+  ...tradeAnsweringRoutes,
   ...industries.map((industry) => ({
     path: `/industries/${industry.slug}`,
     label: `AI for ${midSentence(industry.name)}`,
