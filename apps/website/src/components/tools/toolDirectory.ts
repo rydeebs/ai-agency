@@ -23,7 +23,7 @@ export const toolDirectory: ToolDirectoryEntry[] = [
     title: "Booked-Revenue Leak Scorecard",
     shortTitle: "Revenue Leak Scorecard",
     description: "Score the complete system from inbound lead to booked job and identify your three largest leaks.",
-    meta: "12 questions · Main assessment",
+    meta: "11 questions · Main assessment",
     icon: Gauge,
   },
   {

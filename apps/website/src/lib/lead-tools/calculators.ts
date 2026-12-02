@@ -102,7 +102,9 @@ function calculateRevenueLeak(answers: ToolAnswers): ToolResult {
   const averageJobValue = numberValue(answers, "averageJobValue");
   const captureGap = 1 - ratioValue(answers, "missedCallHandling");
   const speedGap = 1 - ratioValue(answers, "responseTime");
-  const openEstimateValue = numberValue(answers, "openEstimateValue");
+  // Open pipeline value is derived from answers the visitor already gave,
+  // so they do not have to look up a total in their CRM.
+  const openEstimateValue = numberValue(answers, "openEstimateCount") * averageJobValue;
   const followUpGap = 1 - ratioValue(answers, "followUpCadence");
   const captureOpportunity =
     monthlyLeads * averageJobValue * (captureGap * 0.035 + speedGap * 0.015);

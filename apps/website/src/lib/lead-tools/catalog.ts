@@ -70,16 +70,6 @@ export const assessmentTools: ToolDefinition[] = [
         placeholder: "28",
       },
       {
-        id: "openEstimateValue",
-        label: "What is the approximate total value of those open estimates?",
-        type: "number",
-        min: 0,
-        max: 1000000000,
-        step: 100,
-        prefix: "$",
-        placeholder: "185,000",
-      },
-      {
         id: "followUpCadence",
         label: "How many proactive follow-ups does each estimate normally receive?",
         type: "select",

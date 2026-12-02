@@ -21,7 +21,6 @@ const submissions = {
     averageJobValue: 4500,
     responseTime: "0.4",
     openEstimateCount: 28,
-    openEstimateValue: 185000,
     followUpCadence: "0.35",
     crmCompleteness: "0.6",
     afterHoursCoverage: "0",
