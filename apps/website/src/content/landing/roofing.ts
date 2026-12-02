@@ -338,7 +338,11 @@ export const missedCallRecoveryContent: ServicePageContent = {
     relatedLinks.estimates,
     relatedLinks.ai,
     relatedLinks.hub,
-    relatedLinks.operations,
+    {
+      href: "/missed-call-text-back",
+      label: "Missed-call text-back for all trades",
+      description: "How text-back works for HVAC, plumbing, electrical, and other service businesses.",
+    },
   ],
   faq: roofingFaq([
     {

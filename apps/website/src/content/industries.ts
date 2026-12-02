@@ -32,7 +32,7 @@ export const industries: Industry[] = [
       {
         title: "Missed-call text-back",
         description:
-          "When the office cannot pick up during a peak day, the caller gets a text right away asking what they need, and the reply is logged against the customer record.",
+          "When the office cannot pick up during a peak day, the caller gets a text right away asking what they need, and the reply is logged against the customer record. More on how [missed-call text-back](/missed-call-text-back) works.",
       },
       {
         title: "Replacement estimate follow-up",
@@ -120,7 +120,7 @@ export const industries: Industry[] = [
       {
         title: "Missed-call text-back",
         description:
-          "Callers who reach voicemail get a text asking what is going on, and their answers are attached to the job record for the office.",
+          "Callers who reach voicemail get a text asking what is going on, and their answers are attached to the job record for the office. More on how [missed-call text-back](/missed-call-text-back) works.",
       },
       {
         title: "Structured intake to the CRM",
