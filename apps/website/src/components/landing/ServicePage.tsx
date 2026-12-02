@@ -3,6 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Footer } from "../Footer";
 import { JsonLd } from "../JsonLd";
 import { webPageNode } from "@/lib/seo";
+import { RichText } from "../content/RichText";
 import { CTAVariant } from "./CTAVariant";
 import { FAQVariant } from "./FAQVariant";
 import { ServicePageHeader } from "./ServicePageHeader";
@@ -55,7 +56,9 @@ export function ServicePage({ content }: ServicePageProps) {
           {content.quickAnswers.map((item) => (
             <div key={item.q} className="rounded-2xl bg-white p-6 sm:p-8">
               <h3 className="font-sans text-lg font-semibold leading-snug text-cp-dark">{item.q}</h3>
-              <p className="mt-3 leading-7 text-cp-text">{item.a}</p>
+              <p className="mt-3 leading-7 text-cp-text">
+                <RichText text={item.a} linkClassName="text-cp-dark underline underline-offset-[3px]" />
+              </p>
             </div>
           ))}
         </div>
@@ -81,23 +84,33 @@ function SectionBlock({ section }: { section: ContentSection }) {
     <>
       <h2>{section.heading}</h2>
       {section.paragraphs.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+        <p key={paragraph}>
+          <RichText text={paragraph} />
+        </p>
       ))}
       {section.bullets ? (
         <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-cp-text">
           {section.bullets.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
+            <li key={bullet}>
+              <RichText text={bullet} />
+            </li>
           ))}
         </ul>
       ) : null}
       {section.steps ? (
         <ol className="mt-4 list-decimal space-y-3 pl-6 leading-7 text-cp-text">
           {section.steps.map((step) => (
-            <li key={step}>{step}</li>
+            <li key={step}>
+              <RichText text={step} />
+            </li>
           ))}
         </ol>
       ) : null}
-      {section.closing ? <p>{section.closing}</p> : null}
+      {section.closing ? (
+        <p>
+          <RichText text={section.closing} />
+        </p>
+      ) : null}
     </>
   );
 }
@@ -122,7 +135,12 @@ export function SetupGrid({ setup }: { setup: ServicePageContent["setup"] }) {
                   <Check aria-hidden="true" className="size-4" />
                 </span>
                 <h3 className="mt-4 font-sans text-lg font-semibold text-white">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-white/60">{item.text}</p>
+                <p className="mt-2 text-sm leading-6 text-white/60">
+                  <RichText
+                    text={item.text}
+                    linkClassName="text-white/85 underline underline-offset-[3px] hover:text-cp-lime"
+                  />
+                </p>
               </li>
             ))}
           </ul>

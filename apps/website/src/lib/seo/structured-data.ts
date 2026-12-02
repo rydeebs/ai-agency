@@ -1,6 +1,6 @@
 import type { QuestionAnswer } from "@/components/landing/types";
 
-import { absoluteUrl, organizationId } from ".";
+import { absoluteUrl, organizationId, plainText } from ".";
 
 export { absoluteUrl, organizationId, siteUrl } from ".";
 
@@ -47,8 +47,8 @@ export function faqPageNode(path: string, items: QuestionAnswer[]): JsonLdNode {
     url: absoluteUrl(path),
     mainEntity: items.map(({ q, a }) => ({
       "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
+      name: plainText(q),
+      acceptedAnswer: { "@type": "Answer", text: plainText(a) },
     })),
   };
 }

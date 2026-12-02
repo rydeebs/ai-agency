@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 const linkPattern = /\[([^\]]+)\]\(([^)]+)\)/g;
 
 /** Renders text with inline Markdown links ([label](href)) as Next links. */
-export function RichText({ text }: { text: string }): ReactNode {
+export function RichText({ text, linkClassName }: { text: string; linkClassName?: string }): ReactNode {
   const parts: ReactNode[] = [];
   let lastIndex = 0;
   for (const match of text.matchAll(linkPattern)) {
@@ -13,11 +13,11 @@ export function RichText({ text }: { text: string }): ReactNode {
     if (index > lastIndex) parts.push(text.slice(lastIndex, index));
     parts.push(
       href.startsWith("/") ? (
-        <Link key={`${href}-${index}`} href={href}>
+        <Link key={`${href}-${index}`} href={href} className={linkClassName}>
           {label}
         </Link>
       ) : (
-        <a key={`${href}-${index}`} href={href} rel="noreferrer" target="_blank">
+        <a key={`${href}-${index}`} href={href} className={linkClassName} rel="noreferrer" target="_blank">
           {label}
         </a>
       ),

@@ -216,12 +216,12 @@ function servicePageMarkdown(content: ServicePageContent): string {
     .map((section) =>
       [
         `## ${section.heading}`,
-        ...section.paragraphs,
-        section.bullets ? list(section.bullets) : "",
+        ...section.paragraphs.map(absolutizeLinks),
+        section.bullets ? list(section.bullets.map(absolutizeLinks)) : "",
         section.steps
-          ? section.steps.map((step, index) => `${index + 1}. ${step}`).join("\n")
+          ? section.steps.map((step, index) => `${index + 1}. ${absolutizeLinks(step)}`).join("\n")
           : "",
-        section.closing ?? "",
+        section.closing ? absolutizeLinks(section.closing) : "",
       ]
         .filter(Boolean)
         .join("\n\n"),
@@ -236,7 +236,7 @@ ${content.intro}
 
 ## Short answers
 
-${content.quickAnswers.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
+${content.quickAnswers.map(({ q, a }) => `### ${q}\n\n${absolutizeLinks(a)}`).join("\n\n")}
 
 ${sections}
 
@@ -244,13 +244,13 @@ ${sections}
 
 ${content.setup.intro}
 
-${list(content.setup.items.map((item) => `**${item.title}:** ${item.text}`))}
+${list(content.setup.items.map((item) => `**${item.title}:** ${absolutizeLinks(item.text)}`))}
 
 ${content.setup.approvalNote}
 
 ## Frequently asked questions
 
-${content.faq.items.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")}
+${content.faq.items.map(({ q, a }) => `### ${q}\n\n${absolutizeLinks(a)}`).join("\n\n")}
 
 ## Related pages
 
@@ -272,7 +272,7 @@ ${hub.intro}
 
 ## ${hub.quickAnswer.q}
 
-${hub.quickAnswer.a}
+${absolutizeLinks(hub.quickAnswer.a)}
 
 ## Roofing pages
 
@@ -348,7 +348,7 @@ Results are directional and based on the answers supplied. They are intended to 
 ${guide ? `
 ## ${guide.heading}
 
-${guide.paragraphs.join("\n\n")}
+${guide.paragraphs.map(absolutizeLinks).join("\n\n")}
 
 ## Frequently asked questions
 

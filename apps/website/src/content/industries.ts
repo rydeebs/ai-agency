@@ -18,7 +18,7 @@ export const industries: Industry[] = [
       "NewRevGen helps HVAC contractors use AI to answer and route after-hours calls, follow up on open replacement estimates, and keep maintenance agreement renewals on schedule. The systems work inside your existing field-service CRM and phone system, so your office spends less time chasing callbacks and more time booking work during heat waves and cold snaps.",
     painPoints: [
       "Calls stack up during heat waves and cold snaps, and some callers hang up and try the next company.",
-      "After-hours calls go to voicemail or an answering service that cannot tell a no-heat emergency from a tune-up request.",
+      "After-hours calls go to voicemail or an [answering service](/answering-service-for-contractors) that cannot tell a no-heat emergency from a tune-up request.",
       "Replacement estimates go out and then sit with no consistent follow-up.",
       "Maintenance agreement renewals and seasonal tune-up reminders depend on someone remembering to pull a list.",
       "Customer history is split between the CRM, the phone system, and technician notes.",
@@ -167,7 +167,7 @@ export const industries: Industry[] = [
       },
       {
         q: "How do plumbers use AI for estimate follow-up?",
-        a: "AI can track open estimates in your CRM and send reminders on a set schedule until the customer accepts, declines, or asks a question. Early on, your team approves each message before it goes out, and replies are routed back to the right person.",
+        a: "AI can track [open estimates](/resources/follow-up-on-open-estimates) in your CRM and send reminders on a set schedule until the customer accepts, declines, or asks a question. Early on, your team approves each message before it goes out, and replies are routed back to the right person.",
       },
     ],
     relatedTools: ["/tools/missed-call-calculator", "/tools/estimate-follow-up-gap", "/tools/revenue-leak-scorecard"],
@@ -437,7 +437,7 @@ export const industries: Industry[] = [
     summary:
       "NewRevGen helps restoration companies use AI to answer emergency calls around the clock, capture loss details and insurance information at intake, and organize documentation and adjuster communication for each job. The workflows run on your existing job management and phone systems, so project managers spend less time assembling files and chasing status updates.",
     painPoints: [
-      "Water and fire losses happen at all hours, and a missed call usually goes to a competitor.",
+      "Water and fire losses happen at all hours, and a [missed call](/missed-call-text-back) usually goes to a competitor.",
       "Intake details like cause of loss, affected areas, and carrier information are collected inconsistently.",
       "Photos, moisture readings, and notes are spread across phones, apps, and email.",
       "Adjuster requests and status questions pile up in project managers' inboxes.",

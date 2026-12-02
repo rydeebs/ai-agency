@@ -200,7 +200,7 @@ export const resources: Resource[] = [
       "How to choose your first AI automation: pick one measurable workflow close to revenue, such as missed-call response or estimate follow-up, then expand.",
     category: "Automation basics",
     answer:
-      "A small service business should automate the workflow that is closest to revenue, happens often, follows clear rules, and can be measured, which for most contractors means missed-call response or estimate follow-up. Start with one narrow workflow on the tools you already use, keep a person approving anything consequential, and expand only after it proves useful.",
+      "A small service business should automate the workflow that is closest to revenue, happens often, follows clear rules, and can be measured, which for most contractors means missed-call response or [estimate follow-up](/estimate-follow-up). Start with one narrow workflow on the tools you already use, keep a person approving anything consequential, and expand only after it proves useful.",
     takeaways: [
       "Pick one workflow, not a company-wide AI rollout.",
       "Score candidates on revenue impact, frequency, clear rules, and measurability.",
