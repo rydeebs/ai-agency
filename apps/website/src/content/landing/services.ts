@@ -386,3 +386,204 @@ export const contractorAnsweringServiceContent: ServicePageContent = {
     audience: "Owner-led contractors and home service businesses",
   },
 };
+
+export const contractorEstimateFollowUpContent: ServicePageContent = {
+  path: "/estimate-follow-up",
+  meta: {
+    title: "Estimate Follow-Up Automation for Contractors | NewRevGen",
+    description:
+      "How contractors can follow up on every open estimate without more office staff: clear statuses, scheduled texts and emails, reply alerts, and owner approval.",
+  },
+  breadcrumbLabel: "Estimate follow-up",
+  parent: servicesParent,
+  eyebrow: "Contractors · Estimates",
+  h1: "Estimate follow-up for contractors and home service companies",
+  intro:
+    "Estimate follow-up is the process of checking back with a customer after you send a quote until they sign, decline, or ask you to wait. NewRevGen sets up quote follow-up automation in the CRM or field-service software you already use, so every open estimate gets attention without the owner having to remember each one.",
+  quickAnswers: [
+    {
+      q: "What is estimate follow-up software for contractors?",
+      a: "It is any system that tracks each open quote and reminds the customer and your team on a schedule. For most contractors that is the CRM or field-service software they already pay for, such as Jobber, Housecall Pro, or ServiceTitan, set up with clear estimate statuses, automated messages, and alerts when a customer replies.",
+    },
+    {
+      q: "What can quote follow-up automation do?",
+      a: "It can send check-in texts and emails after a quote goes out, answer the questions customers usually ask, pause the moment a customer replies, alert the right person to call, and ask for a close reason when a quote is won or lost.",
+    },
+    {
+      q: "How soon should a contractor follow up on an estimate?",
+      a: "Confirm the estimate arrived soon after you send it, then follow up again within a few days with something useful. The exact timing depends on the trade and the size of the job, but every quote should follow the same schedule.",
+    },
+    {
+      q: "Do I need new software to automate estimate follow-up?",
+      a: "Usually not. Most field-service CRMs can run follow-up once statuses, owners, and messages are set up. We use what your current system does well and explain the tradeoffs before suggesting anything new.",
+    },
+  ],
+  sections: [
+    {
+      heading: "Why contractor estimates go quiet",
+      paragraphs: [
+        "The estimator sends the quote and moves on to the next site visit. The office assumes the estimator will follow up, and the estimator assumes the office will. Meanwhile the customer is comparing bids, waiting on financing or an insurance answer, or simply busy. Without a set process, the quote sits until the customer hires someone else or forgets.",
+      ],
+    },
+    {
+      heading: "What estimate follow-up looks like by trade",
+      paragraphs: [
+        "The process is the same across trades. What changes is how long customers take to decide and what they ask before they sign.",
+      ],
+      bullets: [
+        "HVAC: system replacement quotes often wait on financing, rebates, or a second opinion, so follow-up should answer those questions.",
+        "Plumbing: water heater, repipe, and sewer line quotes can be urgent one week and forgotten the next, so the first follow-up should come quickly.",
+        "Roofing: estimates can wait on an insurance decision, so those go to a slower check-in list.",
+        "Electrical: panel upgrades, EV chargers, and generators often depend on permits and utility approval, so updates on those steps keep the job moving.",
+        "Remodeling and larger projects: decisions take weeks, so a longer schedule with fewer, more useful touches works better.",
+      ],
+    },
+    {
+      heading: "Set up your CRM so every quote has a status",
+      paragraphs: [
+        "Automation only works when every estimate has a clear status, an owner, and a next follow-up date. Each status can then start the right next step on its own, such as a text, an email, or a task for the estimator.",
+      ],
+      bullets: [
+        "Estimate sent",
+        "Follow-up in progress",
+        "Customer replied",
+        "Waiting on financing, insurance, or permits",
+        "Won",
+        "Lost, with a reason",
+        "On hold, with a check-in date",
+      ],
+    },
+    {
+      heading: "A follow-up schedule you can adapt",
+      paragraphs: [
+        "Fit the timing to your trade and season. What matters is that every quote gets the same steady attention.",
+      ],
+      steps: [
+        "When the estimate is sent: confirm it arrived and offer to walk through it.",
+        "A few days later: answer the questions customers usually ask, such as timeline, options, warranty, and financing if you offer it.",
+        "About a week later: ask directly whether they have decided and what would help them decide.",
+        "After that: move quiet quotes to a slower check-in list, and stop as soon as the customer asks you to.",
+      ],
+    },
+    {
+      heading: "What stays with a person",
+      paragraphs: [
+        "Routine reminders are safe to automate. Price changes, revised scopes, discounts, and large or commercial quotes are not. Those go to a person as a task or a draft to review, and the automated sequence stops the moment a customer replies.",
+      ],
+    },
+    {
+      heading: "Reopening old unsigned estimates",
+      paragraphs: [
+        "Most contractors have a backlog of quotes that were never marked won or lost. Those customers already asked for a price, so a short, honest check-in can find people who still need the work. We clean the list, remove anyone who declined or asked not to be contacted, and you review the list and the message before anything goes out.",
+      ],
+    },
+  ],
+  setup: {
+    heading: "What NewRevGen sets up for estimate follow-up",
+    intro:
+      "We set up follow-up around how your company already sells, in the CRM you already pay for when it allows it.",
+    items: [
+      {
+        title: "Estimate statuses and owners",
+        text: "Clear stages for every quote, each with an owner and a next follow-up date.",
+      },
+      {
+        title: "Scheduled follow-up",
+        text: "Texts and emails on a schedule you approve, sent from your own number and email, with stop rules built in.",
+      },
+      {
+        title: "Reply alerts",
+        text: "Your team is alerted when a customer replies, asks a question, or is ready to book.",
+      },
+      {
+        title: "Close-reason tracking",
+        text: "A required reason when a quote is won or lost, so you can see why jobs close or do not.",
+      },
+      {
+        title: "Old-estimate reactivation",
+        text: "A cleaned list of old unsigned quotes, reviewed by you before any message is sent.",
+      },
+      {
+        title: "Weekly open-estimate report",
+        text: "One view of every open quote, its age, its value, and its next step.",
+      },
+    ],
+    approvalNote:
+      "You approve the follow-up messages and the schedule. Bulk reactivation messages go out only after you review the list.",
+  },
+  related: [
+    {
+      href: "/tools/estimate-follow-up-gap",
+      label: "Estimate Follow-Up Gap Check",
+      description: "See how much value is sitting in open estimates and how consistent follow-up is.",
+    },
+    {
+      href: "/resources/follow-up-on-open-estimates",
+      label: "Follow up on open estimates without more staff",
+      description: "The step-by-step guide to statuses, owners, sequences, and a weekly review.",
+    },
+    {
+      href: "/roofing/estimate-follow-up",
+      label: "Estimate follow-up for roofers",
+      description: "A roofing version, including estimates waiting on insurance.",
+    },
+    {
+      href: "/industries/hvac",
+      label: "AI for HVAC companies",
+      description: "After-hours calls, open-estimate follow-up, and maintenance agreement renewals.",
+    },
+    {
+      href: "/industries/electrical",
+      label: "AI for electrical contractors",
+      description: "Estimate follow-up, permit tracking, and customer updates for electricians.",
+    },
+    {
+      href: "/answering-service-for-contractors",
+      label: "Answering service for contractors",
+      description: "Call answering and emergency routing for the calls that start every estimate.",
+    },
+  ],
+  faq: {
+    eyebrow: "FAQ",
+    headline: "Questions contractors ask about estimate follow-up.",
+    helperText: "Want to talk it through with a person?",
+    helperLinkLabel: "Contact NewRevGen",
+    items: [
+      {
+        q: "How many times should a contractor follow up on an estimate?",
+        a: "Keep following up until the customer signs, declines, or asks you to stop, and make each message useful. A set schedule matters more than an exact count, because no quote then depends on someone remembering it.",
+      },
+      {
+        q: "Should estimate follow-up be by text, email, or phone?",
+        a: "Use a mix. Email works for the quote and its details, texts work for quick check-ins, and a phone call is best once the customer shows interest. The system handles the routine texts and emails and tells your team when to call.",
+      },
+      {
+        q: "Can I automate estimate follow-up in Jobber, Housecall Pro, or ServiceTitan?",
+        a: "Many field-service platforms include some follow-up features, and often they can run most of it. Whether they cover your process depends on how you track statuses and owners, so we start by mapping how quotes move today and use the built-in features before adding anything.",
+      },
+      {
+        q: "Will automated follow-up annoy customers?",
+        a: "Not if it is spaced out, relevant, and easy to stop. Every message should answer a question or ask a clear one, and anyone who asks to stop is removed right away.",
+      },
+      {
+        q: "How do I know if my follow-up gap is costing me jobs?",
+        a: "Count your open estimates and their total value. The free Estimate Follow-Up Gap Check walks through that math with your own numbers and scores how consistent your current follow-up is.",
+      },
+    ],
+  },
+  cta: {
+    headlineLine1: "See what your open",
+    headlineLine2: "estimates are worth.",
+    description:
+      "Answer a few questions about how many estimates you send, your average estimate value, and how you follow up today. In about 2 minutes, the free check estimates the value sitting in open estimates and shows where your follow-up process has gaps.",
+    ctaLabel: "Run the free gap check",
+    ctaHref: "/tools/estimate-follow-up-gap",
+  },
+  service: {
+    name: "Estimate follow-up for contractors",
+    serviceType: "Estimate and quote follow-up automation",
+    description:
+      "NewRevGen sets up estimate follow-up for contractors and home service companies in their existing CRM, including estimate statuses and owners, scheduled texts and emails with stop rules, reply alerts, close-reason tracking, old-estimate reactivation, and a weekly open-estimate report, with owner approval of every message.",
+    audience: "Owner-led contractors and home service businesses",
+  },
+};

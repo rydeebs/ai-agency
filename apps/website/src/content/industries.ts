@@ -251,7 +251,7 @@ export const industries: Industry[] = [
       },
       {
         q: "What should an electrical contractor automate first?",
-        a: "Start with whatever stalls most often between quote and payment. For many electrical shops that is estimate follow-up or tracking permits and inspections. The [estimate follow-up gap tool](/tools/estimate-follow-up-gap) can help you see how many quotes are going quiet.",
+        a: "Start with whatever stalls most often between quote and payment. For many electrical shops that is [estimate follow-up](/estimate-follow-up) or tracking permits and inspections. The [estimate follow-up gap tool](/tools/estimate-follow-up-gap) can help you see how many quotes are going quiet.",
       },
     ],
     relatedTools: ["/tools/estimate-follow-up-gap", "/tools/revenue-leak-scorecard", "/tools/website-revenue-audit"],

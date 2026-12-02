@@ -170,7 +170,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "Where NewRevGen fits" },
       {
         type: "p",
-        text: "We build estimate follow-up inside the CRM you already run, with statuses, owners, sequences, and a weekly report the owner can read in a few minutes. Your team stays in charge of pricing and customer conversations. If you want to talk it through, [get in touch](/contact).",
+        text: "We build estimate follow-up inside the CRM you already run, with statuses, owners, sequences, and a weekly report the owner can read in a few minutes. Your team stays in charge of pricing and customer conversations. Our [estimate follow-up for contractors](/estimate-follow-up) page shows what that setup includes. If you want to talk it through, [get in touch](/contact).",
       },
     ],
     faqs: [

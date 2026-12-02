@@ -104,6 +104,11 @@ const toolGuides: Record<string, ToolGuide> = {
     ],
     related: [
       {
+        href: "/estimate-follow-up",
+        label: "Estimate follow-up for contractors",
+        description: "How contractors in any trade can follow up on every open quote.",
+      },
+      {
         href: "/roofing/estimate-follow-up",
         label: "Estimate follow-up for roofers",
         description: "How to follow up on roofing estimates that did not close.",
