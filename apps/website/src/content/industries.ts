@@ -115,7 +115,7 @@ export const industries: Industry[] = [
       {
         title: "Emergency vs scheduled call triage",
         description:
-          "An AI receptionist asks the right questions (active leak, no water, sewage backup, shutoff located) and routes true emergencies to the on-call plumber while booking routine work into open slots.",
+          "An AI receptionist asks the right questions (active leak, no water, sewage backup, shutoff located) and routes true emergencies to the on-call plumber while booking routine work into open slots. See how our [plumbing answering service](/industries/plumbing/answering-service) handles it.",
       },
       {
         title: "Missed-call text-back",

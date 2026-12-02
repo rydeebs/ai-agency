@@ -174,7 +174,11 @@ export const hvacAnsweringServiceContent: ServicePageContent = {
     relatedLinks.receptionistVsService,
     relatedLinks.missedCalls,
     relatedLinks.scorecard,
-    relatedLinks.operations,
+    {
+      href: "/industries/plumbing/answering-service",
+      label: "Plumbing answering service",
+      description: "Call answering and emergency triage for plumbing companies.",
+    },
   ],
   faq: tradesFaq("Questions HVAC owners ask us.", [
     {
@@ -208,7 +212,164 @@ export const hvacAnsweringServiceContent: ServicePageContent = {
   },
 };
 
-export const tradeAnsweringServicePages: ServicePageContent[] = [hvacAnsweringServiceContent];
+export const plumbingAnsweringServiceContent: ServicePageContent = {
+  path: "/industries/plumbing/answering-service",
+  meta: {
+    title: "Plumbing Answering Service with AI Call Triage | NewRevGen",
+    description:
+      "How a plumbing answering service should sort active leaks and backups from routine work, what to ask every caller, and what NewRevGen sets up.",
+  },
+  breadcrumbLabel: "Answering service",
+  parent: { path: "/industries/plumbing", label: "Plumbing" },
+  eyebrow: "Plumbing · Call answering",
+  h1: "Plumbing answering service that sorts emergencies from routine calls",
+  intro:
+    "A plumbing answering service picks up when your office cannot, such as after hours, on weekends, and when every plumber is under a sink. NewRevGen sets up AI call answering on your current number that asks whether water is still running, routes burst pipes and sewage backups to your on-call plumber, books routine work, and logs every call in your field-service CRM.",
+  quickAnswers: [
+    {
+      q: "What does a plumbing answering service do?",
+      a: "It answers the calls your team cannot take, collects the address and what is happening, and follows your rules for what comes next. Active leaks, burst pipes, sewage backups, and no water go to the on-call plumber. Dripping faucets, running toilets, and estimate requests are logged or booked for the office. Every call lands in your CRM with a next step.",
+    },
+    {
+      q: "Is an AI answering service worth it for a plumbing company?",
+      a: "It is worth it when you are losing calls you would have booked. Pull a month of call logs, count the calls nobody answered, estimate how many were new jobs, and apply your booking rate and average ticket. Our free Missed-Call Revenue Calculator runs that math with your own numbers, so you can compare it with what the service would cost.",
+    },
+    {
+      q: "AI receptionist or a live answering service for plumbers?",
+      a: "A live service puts a person on the phone, usually reading your script and billing by the minute or call. An AI receptionist answers every call at once, asks the same triage questions every time, and writes the answers straight into your CRM. Many plumbing companies use AI after hours and for overflow, with a handoff to a person when a caller asks for one.",
+    },
+    {
+      q: "What should a plumbing answering service ask a caller?",
+      a: "Whether water is still running and where, whether they have found and closed the main shutoff, whether it is one fixture or several, whether sewage is involved, the address and access details, and whether they own the property or need a landlord's approval. Those answers decide whether the call is an emergency.",
+    },
+  ],
+  sections: [
+    {
+      heading: "Why plumbing calls need triage",
+      paragraphs: [
+        "Plumbing calls range from a dripping faucet to water coming through a ceiling. Both can arrive at 9 p.m. on the same line. An answering service that only takes a message treats them the same, so either your on-call plumber gets woken up for a running toilet or a burst pipe waits until morning and the customer calls someone else.",
+        "Good triage asks a few plain questions and acts on the answers the same way on every call, including the busy Monday after a holiday weekend.",
+      ],
+    },
+    {
+      heading: "What to ask on every plumbing call",
+      paragraphs: [
+        "These answers let your on-call plumber or the morning dispatcher act without calling back to ask again.",
+      ],
+      bullets: [
+        "Name, callback number, and the service address, plus gate codes, pets, or other access notes.",
+        "Is water still running right now, and where is it going: ceiling, floor, basement, or outside?",
+        "Have they found the main water shutoff, and is it closed?",
+        "One fixture or several? Several drains backing up at once often points to the main line.",
+        "Is sewage involved?",
+        "For a water heater, is it gas or electric, and is it leaking or not heating?",
+        "Do they own the property, or does a landlord or property manager need to approve the work?",
+      ],
+    },
+    {
+      heading: "How emergencies should reach your on-call plumber",
+      paragraphs: ["You set the rules once, and the system follows them on every call. A common setup:"],
+      steps: [
+        "Safety first. A caller who smells gas near a water heater is told to leave and call the gas utility or 911, and the call is flagged for your on-call plumber.",
+        "Water still running that the caller cannot stop is talked through finding the main shutoff, if they can reach it safely, while the on-call plumber is paged.",
+        "Sewage backups, burst pipes, and no water to the property page the on-call plumber with the address and answers.",
+        "Routine requests such as slow drains, dripping faucets, running toilets, and estimates are logged or booked into open slots for the office.",
+        "If the on-call plumber does not acknowledge the page in the time you choose, it goes to the backup and then the owner, and the caller gets a text saying what happens next.",
+      ],
+    },
+    {
+      heading: "AI, a live service, or both?",
+      paragraphs: [
+        "A live service suits callers who want a person every time and a steady call volume. An AI receptionist suits surges and after-hours calls, because it never puts a caller on hold and asks the same triage questions every time.",
+        "Many plumbing companies use both. AI answers overflow and after-hours calls, and any caller who asks for a person gets one. Either way, the answers should land in your CRM so dispatch is not working from a voicemail.",
+      ],
+    },
+  ],
+  setup: {
+    heading: "What NewRevGen sets up for plumbing calls",
+    intro:
+      "We build on the phone number and field-service CRM you already use, then test the whole path from a ringing phone to a booked job or a paged plumber.",
+    items: [
+      {
+        title: "AI call answering on your number",
+        text: "Answers after-hours and overflow calls, asks the triage questions above, and sounds like your company.",
+      },
+      {
+        title: "Emergency triage rules",
+        text: "Your definition of an emergency, written into the call flow, with gas safety and shutoff guidance first.",
+      },
+      {
+        title: "On-call paging and escalation",
+        text: "Emergencies page the on-call plumber, and unacknowledged pages move to a backup and then the owner.",
+      },
+      {
+        title: "Missed-call text-back",
+        text: "Anyone who hangs up before reaching anyone gets a text right away asking what is going on.",
+      },
+      {
+        title: "CRM logging",
+        text: "Every call, transcript, and reply is logged against the customer in Jobber, Housecall Pro, ServiceTitan, or the CRM you run.",
+      },
+      {
+        title: "Morning call report",
+        text: "One list of overnight calls, what each caller needed, and which ones still need a callback.",
+      },
+    ],
+    approvalNote:
+      "You approve the call script, the emergency rules, and every automated text before anything goes live, and you can change them at any time.",
+  },
+  related: [
+    relatedLinks.missedCallTool,
+    {
+      href: "/industries/plumbing",
+      label: "AI for plumbing companies",
+      description: "Emergency triage, structured intake, estimate follow-up, and review requests.",
+    },
+    {
+      href: "/industries/hvac/answering-service",
+      label: "HVAC answering service",
+      description: "Call answering and on-call paging for heating and cooling companies.",
+    },
+    relatedLinks.receptionistVsService,
+    relatedLinks.missedCalls,
+    relatedLinks.scorecard,
+  ],
+  faq: tradesFaq("Questions plumbing owners ask us.", [
+    {
+      q: "Can it book jobs straight into Jobber or Housecall Pro?",
+      a: "Yes, when your CRM allows outside bookings or job requests. If it does not, each call is logged as a lead with every answer attached, so your office can book it in one step.",
+    },
+    {
+      q: "Do I need a new phone number?",
+      a: "Usually not. Calls can forward to the AI receptionist when nobody answers or after hours, so customers keep calling the number they know. If your phone system cannot do that, we explain the options before changing anything.",
+    },
+    {
+      q: "Will it quote prices to callers?",
+      a: "Only what you tell it to. Many plumbing companies have it share a service call fee or say that a plumber will confirm pricing on site, and leave job pricing to the team.",
+    },
+    {
+      q: "What happens if a caller wants a person?",
+      a: "It hands off to wherever you choose: the on-call plumber for emergencies, a message for the office, or a live answering service if you keep one.",
+    },
+    {
+      q: "How do I know it is working?",
+      a: "You get a simple view of calls answered, emergencies paged, callbacks completed, and jobs booked from after-hours calls, pulled from your phone system and CRM.",
+    },
+  ]),
+  cta: tradesCta,
+  service: {
+    name: "Plumbing answering service",
+    serviceType: "AI call answering and triage for plumbing companies",
+    description:
+      "NewRevGen sets up AI call answering for plumbing companies on their existing number, including after-hours and overflow call intake, emergency triage and on-call paging, missed-call text-back, and logging in their field-service CRM, with owner approval of scripts and rules.",
+    audience: "Owner-led plumbing companies",
+  },
+};
+
+export const tradeAnsweringServicePages: ServicePageContent[] = [
+  hvacAnsweringServiceContent,
+  plumbingAnsweringServiceContent,
+];
 
 export function getTradeAnsweringServicePage(industrySlug: string) {
   return tradeAnsweringServicePages.find(
