@@ -172,25 +172,7 @@ function QuestionInput({
   onChange: (value: AnswerValue) => void;
 }) {
   if (question.type === "number") {
-    return (
-      <label className="mt-8 flex max-w-md items-center overflow-hidden rounded-xl border border-black/15 bg-white focus-within:border-cp-dark focus-within:ring-2 focus-within:ring-cp-lime">
-        {question.prefix ? <span className="pl-5 text-xl font-semibold text-cp-text">{question.prefix}</span> : null}
-        <input
-          autoFocus
-          required
-          inputMode="decimal"
-          type="number"
-          min={question.min}
-          max={question.max}
-          step={question.step}
-          value={typeof value === "number" ? value : ""}
-          placeholder={question.placeholder}
-          onChange={(event) => onChange(event.target.value === "" ? "" : Number(event.target.value))}
-          className="h-16 min-w-0 flex-1 bg-transparent px-4 font-heading text-3xl font-semibold text-cp-dark outline-none placeholder:text-black/20"
-        />
-        {question.suffix ? <span className="pr-5 text-sm font-semibold text-cp-text">{question.suffix}</span> : null}
-      </label>
-    );
+    return <NumberInput key={question.id} question={question} value={value} onChange={onChange} />;
   }
 
   if (question.type === "boolean") {
@@ -233,6 +215,67 @@ function QuestionInput({
           {value === option.value ? <Check aria-hidden="true" className="size-5 text-cp-lime" /> : null}
         </button>
       ))}
+    </div>
+  );
+}
+
+const groupedNumber = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+
+/** Turns what the visitor typed into "185,000", keeping a trailing decimal point while they type. */
+function formatTyped(raw: string, allowDecimal: boolean): string {
+  const cleaned = raw.replace(allowDecimal ? /[^\d.]/g : /\D/g, "");
+  const [whole = "", ...rest] = cleaned.split(".");
+  const fraction = rest.join("").slice(0, 2);
+  const wholeText = whole === "" ? (cleaned.startsWith(".") ? "0" : "") : groupedNumber.format(Number(whole));
+  if (!allowDecimal || !cleaned.includes(".")) return wholeText;
+  return `${wholeText}.${fraction}`;
+}
+
+function NumberInput({
+  question,
+  value,
+  onChange,
+}: {
+  question: ToolQuestion;
+  value: AnswerValue | undefined;
+  onChange: (value: AnswerValue) => void;
+}) {
+  const allowDecimal = (question.step ?? 1) < 1;
+  const [text, setText] = useState(typeof value === "number" ? groupedNumber.format(value) : "");
+  const numeric = typeof value === "number" ? value : null;
+  const outOfRange =
+    numeric !== null &&
+    ((question.min !== undefined && numeric < question.min) || (question.max !== undefined && numeric > question.max));
+  const rangeMessage =
+    question.max !== undefined
+      ? `Enter a number from ${groupedNumber.format(question.min ?? 0)} to ${groupedNumber.format(question.max)}.`
+      : `Enter a number of at least ${groupedNumber.format(question.min ?? 0)}.`;
+
+  return (
+    <div className="mt-8 max-w-md">
+      <label className="flex items-center overflow-hidden rounded-xl border border-black/15 bg-white focus-within:border-cp-dark focus-within:ring-2 focus-within:ring-cp-lime">
+        {question.prefix ? <span className="pl-5 text-xl font-semibold text-cp-text">{question.prefix}</span> : null}
+        <input
+          autoFocus
+          required
+          type="text"
+          inputMode={allowDecimal ? "decimal" : "numeric"}
+          autoComplete="off"
+          aria-invalid={outOfRange || undefined}
+          value={text}
+          placeholder={question.placeholder}
+          ref={(element) => element?.setCustomValidity(outOfRange ? rangeMessage : "")}
+          onChange={(event) => {
+            const next = formatTyped(event.target.value, allowDecimal);
+            setText(next);
+            const parsed = Number(next.replace(/,/g, ""));
+            onChange(next === "" || !Number.isFinite(parsed) ? "" : parsed);
+          }}
+          className="h-16 min-w-0 flex-1 bg-transparent px-4 font-heading text-3xl font-semibold text-cp-dark outline-none placeholder:text-black/20"
+        />
+        {question.suffix ? <span className="pr-5 text-sm font-semibold text-cp-text">{question.suffix}</span> : null}
+      </label>
+      {outOfRange ? <p className="mt-2 text-sm text-red-700">{rangeMessage}</p> : null}
     </div>
   );
 }
