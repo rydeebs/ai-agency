@@ -339,7 +339,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "What are the honest tradeoffs?" },
       {
         type: "p",
-        text: "AI receptionists can misunderstand accents, background noise, or unusual requests, and they only know what you set them up to know. They need testing, a clear script, and limits on what they can promise. Live answering services can be inconsistent from agent to agent, often work from a generic script, and may simply take a message rather than book the job. Both cost money, and pricing models differ, so compare on your actual call volume.",
+        text: "AI receptionists can misunderstand accents, background noise, or unusual requests, and they only know what you set them up to know. They need testing, a clear script, and limits on what they can promise. Live answering services can be inconsistent from agent to agent, often work from a generic script, and may simply take a message rather than book the job. Both cost money, and pricing models differ, so compare on your actual call volume. Our guide to [what an AI receptionist costs](/resources/ai-receptionist-cost) covers how pricing works and what to ask.",
       },
       { type: "p", text: "There is also the handoff to consider. With either option, someone on your team still needs to act on what was captured. Ask how the call summary reaches you: does it land as a structured record in your CRM or field-service software with the caller's details and request, or as an email or text someone has to retype? The cleaner that handoff, the more value you get from whichever option answers the phone." },
       {
@@ -395,6 +395,111 @@ export const resources: Resource[] = [
     dateModified: "2026-12-01",
     relatedTools: ["/tools/missed-call-calculator", "/tools/revenue-leak-scorecard"],
     relatedIndustries: ["plumbing", "hvac", "electrical", "restoration", "propane-fuel-delivery"],
+  },
+  {
+    slug: "ai-receptionist-cost",
+    title: "How much does an AI receptionist cost for a home-service company?",
+    metaTitle: "AI Receptionist Cost and Pricing: What Drives the Price",
+    metaDescription:
+      "What an AI receptionist costs a contractor depends on call volume, call length, setup, and integrations. How pricing works, what to ask vendors, and when it pays off.",
+    category: "Automation basics",
+    answer:
+      "What an AI receptionist costs depends mostly on how many calls it answers, how long those calls run, and how much setup it needs to fit your business. Most providers charge a recurring fee tied to usage, such as minutes or calls, and some add a setup fee for scripts, phone routing, and CRM connections. Whether it is worth it comes down to comparing that cost with the booked jobs you lose today from calls nobody answers.",
+    takeaways: [
+      "Usage drives the bill: call volume, minutes per call, and how many calls come after hours.",
+      "Setup and integrations, such as booking into your CRM and paging an on-call tech, often cost more than the answering itself.",
+      "Read the fine print on overage, transferred-call minutes, and text messages before comparing advertised rates.",
+      "Count the time your team spends reviewing calls and updating the script; it is part of the cost.",
+      "Judge it against missed calls you can measure in your own call log.",
+    ],
+    body: [
+      { type: "h2", text: "How is AI receptionist pricing usually structured?" },
+      {
+        type: "p",
+        text: "Pricing models differ by provider, so compare them on your own call logs. The common structures are below, and many providers combine more than one.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Per minute, where you pay for the time the AI spends on calls, so long calls cost more.",
+          "Per call, where each answered call has a set price whatever its length.",
+          "A monthly plan with a fixed fee that includes a number of minutes or calls, and overage charged above it.",
+          "A one-time setup fee to write the script, connect your phone number, and set up integrations.",
+          "Extra charges for add-ons such as CRM booking, call transfers, text messages, extra phone numbers, or more than one language.",
+        ],
+      },
+      { type: "h2", text: "What drives the cost up or down?" },
+      {
+        type: "ul",
+        items: [
+          "How many calls a month it answers, and whether it takes every call or only after-hours and overflow.",
+          "How long calls run. Intake that asks a few questions costs less than long troubleshooting conversations.",
+          "How many call types it handles. One trade with a few call types is simpler to set up than several trades with different emergency rules.",
+          "Which systems it connects to. Logging calls is simpler than booking jobs directly into ServiceTitan, Jobber, or Housecall Pro.",
+          "How it escalates. Transferring calls, paging an on-call tech, and backup paging add setup and sometimes per-minute charges.",
+          "Who oversees it. Someone needs to review calls, fix answers that went wrong, and update the script as your services change.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Compare the total cost",
+        text: "A low rate per minute can still cost more once overage, transferred minutes, text messages, and setup are added. Ask each provider to price your last month of calls, with your real volume and call lengths.",
+      },
+      { type: "h2", text: "What should you ask a provider before you buy?" },
+      {
+        type: "ol",
+        items: [
+          "Which of these are billed: minutes, calls, texts, transfers, or phone numbers?",
+          "What happens when we go over the plan, and what does overage cost?",
+          "Is there a setup fee, and what does it include?",
+          "Can it book into our CRM, or only send us a message?",
+          "How does it hand off emergencies, and are transferred minutes billed?",
+          "Is there a contract term, and what does it cost to cancel?",
+          "Who updates the script when our services, hours, or service area change?",
+        ],
+      },
+      { type: "h2", text: "How does it compare to the alternatives?" },
+      {
+        type: "p",
+        text: "The useful comparison is against what you do today. A live answering service brings human judgment but is often priced on usage too and may only take messages. Hiring a receptionist adds a salary, benefits, and coverage gaps for lunch, sick days, and nights. Voicemail costs nothing up front, but every caller who hangs up and calls the next company is a job you paid to attract and did not get. Our [AI receptionist vs. answering service](/resources/ai-receptionist-vs-answering-service) guide covers when each one fits.",
+      },
+      { type: "h2", text: "Is an AI receptionist worth it?" },
+      {
+        type: "p",
+        text: "It is worth it when the jobs it saves are worth more than it costs. Start with your own numbers. Count how many calls go unanswered each month, how many of those callers would normally book, and what an average job is worth. The [Missed-Call Revenue Calculator](/tools/missed-call-calculator) walks through that math with your figures and shows a range rather than a single promise.",
+      },
+      {
+        type: "p",
+        text: "It is usually not worth it when you already answer almost every call, or when your real problem is what happens after the call, such as messages that sit until morning or callbacks nobody owns. In that case, fix the handoff first. [Missed-call recovery](/resources/stop-losing-revenue-from-missed-calls) and [missed-call text-back](/missed-call-text-back) are often a cheaper first step.",
+      },
+      { type: "h2", text: "Where NewRevGen fits" },
+      {
+        type: "p",
+        text: "We do not sell a receptionist product with a rate card. We set up call answering on your existing number, write the intake and emergency rules with you, connect it to your CRM, and test the whole path before it goes live. Pricing is scoped after a call because it depends on your call volume, trades, and systems. Our [answering service for contractors](/answering-service-for-contractors) page shows what that setup includes, or [get in touch](/contact) to talk through your numbers.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is an AI receptionist cheaper than a human receptionist?",
+        a: "Often, for after-hours and overflow calls, because you pay for usage instead of a full shift. A person in the office still does work an AI receptionist does not, so many companies use AI to cover the gaps rather than replace the role.",
+      },
+      {
+        q: "Are there hidden costs with an AI receptionist?",
+        a: "The common ones are overage above the plan, billed minutes on transferred calls, text message charges, setup fees, and the staff time to review calls and keep the script current. Ask for all of them in writing before you compare.",
+      },
+      {
+        q: "Can I try an AI receptionist on only some of my calls?",
+        a: "Yes, and it is a good way to start. Many companies begin with after-hours calls or overflow during busy hours, measure the results for a few weeks, then decide whether to expand.",
+      },
+      {
+        q: "Why don't you list a price?",
+        a: "Because the cost depends on your call volume, the trades you cover, and the systems it connects to. We would rather price your actual setup than quote a number that does not fit it.",
+      },
+    ],
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    relatedTools: ["/tools/missed-call-calculator", "/tools/revenue-leak-scorecard"],
+    relatedIndustries: ["hvac", "plumbing", "electrical", "restoration"],
   },
   {
     slug: "connect-crm-dispatch-accounting",
