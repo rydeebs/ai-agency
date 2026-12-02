@@ -1,7 +1,7 @@
 import { midSentence } from "@/lib/text";
 import { industries } from "./industries";
 import { roofingHubContent, roofingServicePages } from "./landing/roofing";
-import { missedCallTextBackContent } from "./landing/services";
+import { contractorAnsweringServiceContent, missedCallTextBackContent } from "./landing/services";
 import { tradeAnsweringServicePages } from "./landing/trades";
 import { resources } from "./resources";
 
@@ -28,6 +28,7 @@ const staticRoutes: SiteRoute[] = [
   { path: "/operations", label: "Contractors and service businesses", summary: "Revenue and workflow systems for contractors and field-service businesses: missed calls, estimate follow-up, routing, and tool cleanup.", section: "primary", lastModified: SEO_RELEASE, priority: 0.9, changeFrequency: "monthly" },
   { path: "/firms", label: "Accounting and finance firms", summary: "Workflow automation for accounting and finance practices without replatforming.", section: "primary", lastModified: SEO_RELEASE, priority: 0.8, changeFrequency: "monthly" },
   { path: missedCallTextBackContent.path, label: "Missed-call text-back", summary: missedCallTextBackContent.meta.description, section: "primary", lastModified: "2026-12-02", priority: 0.9, changeFrequency: "monthly" },
+  { path: contractorAnsweringServiceContent.path, label: "Answering service for contractors", summary: contractorAnsweringServiceContent.meta.description, section: "primary", lastModified: "2026-12-02", priority: 0.9, changeFrequency: "monthly" },
   { path: "/101", label: "AI 101", summary: "Practical AI literacy and training for non-technical professionals.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", label: "About", summary: "Company identity, who NewRevGen serves, operating principles, and leadership.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "yearly" },
   { path: "/contact", label: "Contact", summary: "How to start a conversation and what information to provide.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "yearly" },

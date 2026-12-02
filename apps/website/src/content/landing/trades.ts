@@ -50,6 +50,11 @@ const relatedLinks = {
     label: "Stop losing revenue from missed calls",
     description: "A practical guide to finding and fixing missed-call leaks.",
   },
+  contractorHub: {
+    href: "/answering-service-for-contractors",
+    label: "Answering service for contractors",
+    description: "How call answering works across trades, from roofing to electrical.",
+  },
   operations: {
     href: "/operations",
     label: "Contractors and service businesses",
@@ -173,7 +178,7 @@ export const hvacAnsweringServiceContent: ServicePageContent = {
     },
     relatedLinks.receptionistVsService,
     relatedLinks.missedCalls,
-    relatedLinks.scorecard,
+    relatedLinks.contractorHub,
     {
       href: "/industries/plumbing/answering-service",
       label: "Plumbing answering service",
@@ -332,7 +337,7 @@ export const plumbingAnsweringServiceContent: ServicePageContent = {
     },
     relatedLinks.receptionistVsService,
     relatedLinks.missedCalls,
-    relatedLinks.scorecard,
+    relatedLinks.contractorHub,
   ],
   faq: tradesFaq("Questions plumbing owners ask us.", [
     {
