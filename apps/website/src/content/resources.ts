@@ -370,7 +370,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "Where NewRevGen fits" },
       {
         type: "p",
-        text: "We help companies map their call types, set escalation rules, and connect whichever option they choose to the CRM and dispatch tools they already use. We are not tied to one approach, and sometimes the right answer is improving the handoff you already have. [Reach out](/contact) if you want a second opinion.",
+        text: "We help companies map their call types, set escalation rules, and connect whichever option they choose to the CRM and dispatch tools they already use. Our [answering service for contractors](/answering-service-for-contractors) page shows what that setup includes. We are not tied to one approach, and sometimes the right answer is improving the handoff you already have. [Reach out](/contact) if you want a second opinion.",
       },
     ],
     faqs: [
