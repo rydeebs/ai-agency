@@ -63,7 +63,8 @@ export default function AboutPage() {
 
         <h2>Who we serve</h2>
         <p>
-          Our primary focus is operationally intensive service businesses:
+          Our primary focus is operationally intensive{" "}
+          <Link href="/operations">service businesses</Link>:
           contractors, field-service teams, energy and fuel suppliers,
           construction companies, repair businesses, logistics operators, and
           similar companies where calls, email, estimates, dispatch systems,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { RichText } from "../content/RichText";
 import type { FAQContent } from "./types";
 
 interface Props {
@@ -162,7 +163,7 @@ export function FAQVariant({ content, helperHref = "#contact" }: Props) {
                       margin: 0,
                     }}
                   >
-                    {faq.a}
+                    <RichText text={faq.a} linkClassName="text-[#17181B] underline underline-offset-[3px]" />
                   </p>
                 </div>
               </div>

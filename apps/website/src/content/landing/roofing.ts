@@ -102,7 +102,7 @@ export const aiForRoofingContent: ServicePageContent = {
     },
     {
       q: "Who builds AI systems for small roofing contractors that miss calls and slow-follow estimates?",
-      a: "NewRevGen does. We are an AI automation agency that works with owner-led contractors, including roofing companies. We start with one leak, usually missed calls or estimate follow-up, set it up on your current tools, and measure whether it helps book more work before adding anything else.",
+      a: "NewRevGen does. We are an AI automation agency that works with owner-led contractors, including [roofing companies](/roofing). We start with one leak, usually missed calls or estimate follow-up, set it up on your current tools, and measure whether it helps book more work before adding anything else.",
     },
   ],
   sections: [
@@ -160,7 +160,7 @@ export const aiForRoofingContent: ServicePageContent = {
       },
       {
         title: "AI receptionist",
-        text: "After-hours and on-the-job call answering that collects details, flags urgent leaks, and books or routes the call.",
+        text: "After-hours and on-the-job [call answering](/answering-service-for-contractors) that collects details, flags urgent leaks, and books or routes the call.",
       },
       {
         title: "Instant lead response",
@@ -294,7 +294,7 @@ export const missedCallRecoveryContent: ServicePageContent = {
     {
       heading: "Missed-call text-back or an AI receptionist?",
       paragraphs: [
-        "Text-back is the simplest starting point. It reacts after a call is missed. An AI receptionist answers the call itself, collects details by voice, and can book a time.",
+        "Text-back is the simplest starting point. It reacts after a call is missed. An [AI receptionist](/resources/ai-receptionist-cost) answers the call itself, collects details by voice, and can book a time.",
         "A practical path is to start with text-back, make sure callbacks happen reliably, then add an AI receptionist for after-hours calls or busy stretches once the follow-up process is working.",
       ],
     },
@@ -512,7 +512,7 @@ export const estimateFollowUpContent: ServicePageContent = {
     },
     {
       q: "What should a contractor look for in a CRM follow-up system for estimate leads?",
-      a: "Look for clear estimate stages, follow-up that runs on a schedule without someone starting it by hand, alerts when a customer replies, a record of why jobs were lost, and a simple view of every open estimate with its next step.",
+      a: "Look for clear estimate stages, follow-up that runs on a schedule without someone starting it by hand, alerts when a customer replies, a record of why jobs were lost, and a simple view of every [open estimate](/estimate-follow-up) with its next step.",
     },
     {
       q: "Do I need a new CRM?",
@@ -578,7 +578,7 @@ export const stormLeadResponseContent: ServicePageContent = {
         "Triage. Active leaks and safety concerns go to the top. Routine inspection requests go into a scheduling queue.",
         "Schedule by area. Group inspections by neighborhood to reduce drive time between stops.",
         "Keep homeowners updated. Send honest status messages when timing changes, so they do not have to call to ask.",
-        "Follow up on every estimate. Storm estimates feed into the same estimate follow-up process as the rest of your work.",
+        "Follow up on every estimate. Storm estimates feed into the same [estimate follow-up](/estimate-follow-up) process as the rest of your work.",
       ],
     },
     {
@@ -691,7 +691,7 @@ export const roofingHubContent = {
     "NewRevGen helps owner-led roofing contractors answer more calls, respond to leads faster, and follow up on every estimate, using AI and automation built on the tools they already use. Start with the problem closest to booked work.",
   quickAnswer: {
     q: "What does NewRevGen do for roofing companies?",
-    a: "NewRevGen sets up practical AI and automation for roofing contractors: missed-call text-back and AI call answering, instant replies to web and Google leads, estimate follow-up, and storm surge intake. We start with one workflow, build it on your current phone system and CRM, and measure it before expanding. We also build ad data pipelines, produce before and after and drone video, and build custom tools when a roofer needs something specific.",
+    a: "NewRevGen sets up practical AI and automation for roofing contractors: [missed-call text-back](/missed-call-text-back) and AI [call answering](/answering-service-for-contractors), instant replies to web and Google leads, estimate follow-up, and storm surge intake. We start with one workflow, build it on your current phone system and CRM, and measure it before expanding. We also build ad data pipelines, produce before and after and drone video, and build custom tools when a roofer needs something specific.",
   },
   pages: roofingServicePages.map((page) => ({
     href: page.path,

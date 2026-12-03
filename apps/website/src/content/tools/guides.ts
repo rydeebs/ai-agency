@@ -26,7 +26,7 @@ const toolGuides: Record<string, ToolGuide> = {
     paragraphs: [
       "This calculator models a range of revenue that may be exposed when qualified calls go unanswered. It is built for contractors and service businesses that book work by phone, including roofing, HVAC, plumbing, electrical, and remodeling companies.",
       "It multiplies your monthly call volume by the share of calls you miss, keeps only the calls that are real sales opportunities, applies your normal booking rate, and values the result with your average job value and gross margin range. The output is a directional range based only on the numbers you enter. It is not a promise of recovered revenue.",
-      "If the range is meaningful, the usual first fix is missed-call text-back: an automatic text to every caller you could not answer, with a callback assigned to a specific person on your team.",
+      "If the range is meaningful, the usual first fix is [missed-call text-back](/missed-call-text-back): an automatic text to every caller you could not answer, with a callback assigned to a specific person on your team.",
     ],
     inputs: [
       "Inbound calls per month",

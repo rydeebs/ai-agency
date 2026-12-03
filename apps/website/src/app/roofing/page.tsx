@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { CTAVariant } from "@/components/landing/CTAVariant";
+import { RichText } from "@/components/content/RichText";
 import { RelatedLinks } from "@/components/landing/ServicePage";
 import { ServicePageHeader } from "@/components/landing/ServicePageHeader";
 import { roofingHubContent as hub } from "@/content/landing/roofing";
@@ -54,7 +55,9 @@ export default function RoofingHubPage() {
           <h2 className="font-sans text-xl font-semibold leading-snug text-cp-dark">
             {hub.quickAnswer.q}
           </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-cp-text">{hub.quickAnswer.a}</p>
+          <p className="mt-3 max-w-3xl leading-7 text-cp-text">
+            <RichText text={hub.quickAnswer.a} linkClassName="text-cp-dark underline underline-offset-[3px]" />
+          </p>
         </div>
       </section>
 

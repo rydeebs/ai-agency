@@ -116,7 +116,7 @@ export const missedCallTextBackContent: ServicePageContent = {
     {
       heading: "Text-back or an AI receptionist?",
       paragraphs: [
-        "Text-back reacts after a call is missed. An AI receptionist answers the call itself, asks your questions by voice, and can book a time or page the on-call tech. Text-back is quicker to set up and easy to measure, so many contractors start there.",
+        "Text-back reacts after a call is missed. An [AI receptionist answers](/resources/ai-receptionist-vs-answering-service) the call itself, asks your questions by voice, and can book a time or page the on-call tech. Text-back is quicker to set up and easy to measure, so many contractors start there.",
         "Once callbacks happen reliably, adding live answering for after-hours or peak-season calls is a natural next step. The contractor answering service page linked below shows how that works.",
       ],
     },
@@ -284,7 +284,7 @@ export const contractorAnsweringServiceContent: ServicePageContent = {
     {
       heading: "Answering service or missed-call text-back?",
       paragraphs: [
-        "Missed-call text-back sends a text after a call goes unanswered. An answering service picks up the call itself. Text-back is quicker to set up and a good first step. Answering is better when callers need to be triaged on the spot, such as after-hours emergencies, or when calls arrive in surges.",
+        "[Missed-call text-back](/resources/stop-losing-revenue-from-missed-calls) sends a text after a call goes unanswered. An answering service picks up the call itself. Text-back is quicker to set up and a good first step. Answering is better when callers need to be triaged on the spot, such as after-hours emergencies, or when calls arrive in surges.",
         "Many contractors run both: AI answers after hours and overflow, and anyone who hangs up before reaching it gets a text.",
       ],
     },
