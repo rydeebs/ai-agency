@@ -2,6 +2,7 @@ import { midSentence } from "@/lib/text";
 import { industries } from "./industries";
 import { roofingHubContent, roofingServicePages } from "./landing/roofing";
 import { contractorAnsweringServiceContent, contractorEstimateFollowUpContent, missedCallTextBackContent } from "./landing/services";
+import { serviceLinePages } from "./landing/service-lines";
 import { tradeAnsweringServicePages } from "./landing/trades";
 import { resources } from "./resources";
 
@@ -30,6 +31,7 @@ const staticRoutes: SiteRoute[] = [
   { path: missedCallTextBackContent.path, label: "Missed-call text-back", summary: missedCallTextBackContent.meta.description, section: "primary", lastModified: "2026-12-02", priority: 0.9, changeFrequency: "monthly" },
   { path: contractorAnsweringServiceContent.path, label: "Answering service for contractors", summary: contractorAnsweringServiceContent.meta.description, section: "primary", lastModified: "2026-12-02", priority: 0.9, changeFrequency: "monthly" },
   { path: contractorEstimateFollowUpContent.path, label: "Estimate follow-up for contractors", summary: contractorEstimateFollowUpContent.meta.description, section: "primary", lastModified: "2026-12-02", priority: 0.9, changeFrequency: "monthly" },
+  ...serviceLinePages.map((page): SiteRoute => ({ path: page.path, label: page.service.name, summary: page.meta.description, section: "primary", lastModified: "2026-12-02", priority: 0.9, changeFrequency: "monthly" })),
   { path: "/101", label: "AI 101", summary: "Practical AI literacy and training for non-technical professionals.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", label: "About", summary: "Company identity, who NewRevGen serves, operating principles, and leadership.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "yearly" },
   { path: "/contact", label: "Contact", summary: "How to start a conversation and what information to provide.", section: "primary", lastModified: SEO_RELEASE, priority: 0.7, changeFrequency: "yearly" },
