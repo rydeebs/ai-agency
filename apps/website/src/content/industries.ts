@@ -20,7 +20,7 @@ export const industries: Industry[] = [
       "Calls stack up during heat waves and cold snaps, and some callers hang up and try the next company.",
       "After-hours calls go to voicemail or an answering service that cannot tell a no-heat emergency from a tune-up request.",
       "Replacement estimates go out and then sit with no consistent follow-up.",
-      "Maintenance agreement renewals and seasonal tune-up reminders depend on someone remembering to pull a list.",
+      "Maintenance agreement renewals and [seasonal tune-up reminders](/automated-texts-and-emails) depend on someone remembering to pull a list.",
       "Customer history is split between the CRM, the phone system, and technician notes.",
     ],
     workflows: [
@@ -363,7 +363,7 @@ export const industries: Industry[] = [
       {
         title: "Recurring pump-out reminders",
         description:
-          "Customers due for service are pulled from your records and sent reminders to book, and the office sees who has not responded instead of building the list by hand.",
+          "Customers due for service are pulled from your records and [sent reminders to book](/automated-texts-and-emails), and the office sees who has not responded instead of building the list by hand.",
       },
       {
         title: "Emergency call triage",
@@ -551,7 +551,7 @@ export const industries: Industry[] = [
       {
         title: "Order to billing handoff",
         description:
-          "Completed jobs are passed to accounting with the right details attached, so invoices are not rebuilt from notes. Record changes are reviewed before they post.",
+          "Completed jobs are [passed to accounting](/data-entry-automation) with the right details attached, so invoices are not rebuilt from notes. Record changes are reviewed before they post.",
       },
     ],
     systems: [
@@ -626,7 +626,7 @@ export const industries: Industry[] = [
       {
         title: "Repeat sealcoating and striping reminders",
         description:
-          "Past customers are reminded on the cycle you choose that their driveway or lot is due for sealcoating, crack filling, or restriping, and replies come back to the office as leads.",
+          "[Past customers are reminded](/outbound-automation) on the cycle you choose that their driveway or lot is due for sealcoating, crack filling, or restriping, and replies come back to the office as leads.",
       },
       {
         title: "Commercial account organization",

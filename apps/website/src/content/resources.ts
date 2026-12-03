@@ -45,7 +45,7 @@ export const resources: Resource[] = [
           "Route the conversation to a named person by time of day and call type, for example emergencies to the on-call tech and estimate requests to the office.",
           "Create a callback task in your CRM or field-service software with the caller's number, any reply they sent, and a due time.",
           "Log the outcome on each missed call: reached, booked, not a fit, or no response.",
-          "Review a weekly report of missed calls, response time, and booked jobs so the owner can see whether the system is working.",
+          "Review a [weekly report](/custom-reporting) of missed calls, response time, and booked jobs so the owner can see whether the system is working.",
         ],
       },
       {
@@ -526,7 +526,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "What does the manual handoff look like?" },
       {
         type: "p",
-        text: "A common pattern: a lead lands in HubSpot, Pipedrive, or GoHighLevel. When it books, the office retypes the customer and job into the dispatch board. After the job, someone copies line items into the accounting system to create an invoice, then marks the CRM deal as won. Every retype is a chance for a typo, a missed job, or an invoice that never goes out.",
+        text: "A common pattern: a lead lands in HubSpot, Pipedrive, or GoHighLevel. When it books, the office [retypes the customer and job](/data-entry-automation) into the dispatch board. After the job, someone copies line items into the accounting system to create an invoice, then marks the CRM deal as won. Every retype is a chance for a typo, a missed job, or an invoice that never goes out.",
       },
       { type: "h2", text: "How do you connect your systems step by step?" },
       {
@@ -564,7 +564,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "When is replatforming the right call?" },
       {
         type: "p",
-        text: "If a core tool cannot export data, has no integration options, or no longer fits how you operate, a move may be worth it. Even then, map the handoffs first so the new platform is configured around your real process.",
+        text: "If a core tool cannot export data, has no integration options, or no longer fits how you operate, a move or a [custom build](/custom-software) may be worth it. Even then, map the handoffs first so the new platform is configured around your real process.",
       },
       { type: "h2", text: "Which businesses run into this most?" },
       {
