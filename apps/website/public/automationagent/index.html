@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Field-to-CRM Agent · NewRevGen</title>
+<meta name="description" content="An AI field assistant for project managers: door conversations become CRM leads, intro emails go out on a YES, and texted photos become inspection reports.">
+<meta name="theme-color" content="#08101F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="/automationagent/assets/frames/f003.jpg">
+<style>
+/* Concept: the opening scroll re-roofs a real house while the story moves from the door to the report.
+   Navy and brand blue, with OSB decking amber as the single warm accent. Display: Archivo; data: JetBrains Mono. */
+:root{
+  --night:#08101F; --night-2:#0E1830; --night-3:#16233F; --rule:#22325A;
+  --paper:#EEF1F6; --paper-2:#FFFFFF; --ink:#0B1426; --ink-2:#4A5772; --line:#D5DCE8;
+  --brand:#2F57D0; --brand-hi:#5B7FE6; --brand-soft:#9DB2EE;
+  --deck:#E2A256;
+  --on-dark:#E9EEF8; --on-dark-2:#9AA8C6;
+  --good:#3FBF84; --warn:#E5B04A; --bad:#E2675C;
+  --display:"Archivo","Arial Black",Impact,sans-serif;
+  --body:"Public Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gutter:max(20px,env(safe-area-inset-left,0px));
+  --gutter-r:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--on-dark);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,video,canvas{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0;font-family:var(--display);font-stretch:125%;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(34px,6vw,76px);font-weight:900;line-height:.92}
+h3{font-size:18px;font-weight:800;line-height:1.15;font-stretch:112%}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--deck);outline-offset:3px}
+.in{max-width:1180px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+.label{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--deck)}
+.sub{font-size:clamp(18px,2.1vw,22px);line-height:1.45;color:var(--on-dark-2);max-width:46ch}
+.light{background:var(--paper);color:var(--ink)}
+.light .sub{color:var(--ink-2)}
+.light .label{color:var(--brand)}
+.band{padding-block:clamp(88px,13vw,160px)}
+.head{display:grid;gap:18px;margin-bottom:clamp(40px,6vw,72px)}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* reveal on enter */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(var(--night),rgba(8,16,31,0));pointer-events:none}
+.bar .in{display:flex;justify-content:space-between;align-items:center;height:56px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-2)}
+.bar b{color:var(--on-dark);font-weight:500}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--deck);z-index:60}
+
+/* HERO: looping video behind the headline */
+.hero{position:relative}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.stage canvas,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%);
+  mask-composite:intersect}
+.stage video{transition:opacity .6s ease;z-index:0}
+.stage canvas{z-index:0}
+@media (max-aspect-ratio:1/1){.stage video{object-position:62% 50%}}
+@media (min-width:900px){
+  .stage canvas,.stage video{left:36%;width:64%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
+  .stage .shade{background:linear-gradient(0deg,rgba(8,16,31,.75) 0%,rgba(8,16,31,0) 22%)}
+  .beat>*{max-width:min(620px,52vw)}
+  .beat .endstats{max-width:min(560px,52vw)}
+}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,16,31,.92) 0%,rgba(8,16,31,.6) 38%,rgba(8,16,31,.05) 70%),linear-gradient(0deg,rgba(8,16,31,.85) 0%,rgba(8,16,31,0) 34%)}
+.beats{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.beat{grid-area:1/1;min-width:0;max-width:1180px;width:100%;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r);opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.beat.on{opacity:1;transform:none}
+.beat h1{font-size:clamp(42px,5.6vw,86px);font-weight:900;line-height:.88;max-width:11ch}
+.beat .big{font:900 clamp(36px,4.6vw,70px)/.92 var(--display);font-stretch:125%;text-transform:uppercase;max-width:12ch;text-wrap:balance}
+.beat .big em{font-style:normal;color:var(--deck)}
+.beat .sub{margin-top:22px;max-width:min(34ch,100%)}
+.hud{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom,0px))}
+.hud .in{display:flex;gap:8px 22px;flex-wrap:wrap;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(233,238,248,.45)}
+.hud span{display:flex;align-items:center;gap:8px;transition:color .3s}
+.hud span::before{content:"";width:8px;height:8px;border:1px solid currentColor;transform:rotate(45deg)}
+.hud span.on{color:var(--on-dark)}
+.hud span.on::before{background:var(--deck);border-color:var(--deck)}
+.hud span.done{color:rgba(233,238,248,.7)}
+.hud span.done::before{background:currentColor}
+
+.beat .label{margin-bottom:18px;display:block}
+.scrollcue{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-2)}
+.scrollcue i{width:1px;height:38px;background:linear-gradient(var(--deck),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.endstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:24px;max-width:820px;background:rgba(157,178,238,.18);border:1px solid rgba(157,178,238,.18)}
+.endstats div{background:rgba(8,16,31,.78);backdrop-filter:blur(6px);padding:12px 14px;display:grid;gap:2px;align-content:start}
+.endstats b{font:900 24px/1 var(--display);font-stretch:118%;color:var(--deck)}
+.endstats span{font-size:12.5px;line-height:1.35;color:var(--on-dark-2)}
+
+/* THE FRICTION */
+.quotes{display:grid;gap:clamp(64px,10vw,120px)}
+.q{display:grid;gap:22px}
+.q blockquote{margin:0;font:900 clamp(34px,6.4vw,84px)/.95 var(--display);font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em;max-width:16ch}
+.q blockquote .w{opacity:.14;transition:opacity .25s}
+.q blockquote .w.on{opacity:1}
+.q .who{justify-self:start;display:inline-flex;align-items:center;gap:10px;font:700 clamp(14px,1.4vw,17px)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brand);border:2px solid var(--brand);border-radius:999px;padding:10px 18px}
+.q .who::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.q .who.goal{background:var(--brand);color:#fff}
+.q .what{font-size:clamp(18px,1.8vw,21px);color:var(--ink-2);max-width:50ch}
+.q.right{justify-items:end;text-align:right}
+.q.right .who{justify-self:end}
+
+/* PHONE STORY */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center}
+#how{overflow-x:clip}
+.phone{position:relative;width:min(340px,82vw,calc((100svh - 110px) / 2.07));aspect-ratio:9/18.6;background:#03060C;border-radius:46px;padding:12px;box-shadow:0 40px 120px rgba(47,87,208,.28),0 0 0 1px #1C2A4C inset}
+.scr{height:100%;border-radius:36px;background:#F6F8FC;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#03060C;z-index:3}
+.scr .top{padding:46px 14px 10px;text-align:center;border-bottom:1px solid #E1E6EF;background:#fff}
+.scr .top .av{width:40px;height:40px;border-radius:50%;margin:0 auto 4px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 12px var(--display);font-stretch:118%}
+.scr .top b{font:600 13px var(--body)}
+.scr .top small{display:block;font:400 10.5px var(--mono);color:#6B7790}
+.msgs{flex:1;min-height:0;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
+.m{flex:none;max-width:86%;padding:8px 11px;border-radius:17px;font-size:12.5px;line-height:1.36;white-space:pre-line}
+.m.in{align-self:flex-start;background:#E5E9F1;border-bottom-left-radius:6px}
+.m.out{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px;font-weight:700}
+.m.sys{align-self:center;background:none;font:400 10.5px var(--mono);color:#6B7790;padding:0}
+.m b{font-weight:700}
+.m.ph{background:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:68%}
+.m.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
+.m[data-at]{display:none}
+.m[data-at].show{display:block;animation:pop .35s ease both}
+.m.ph[data-at].show{display:grid}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.toast{position:absolute;left:10px;right:10px;top:44px;z-index:2;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 12px 32px rgba(11,20,38,.18);display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;font-size:12.5px;opacity:0;transform:translateY(-14px);transition:opacity .35s,transform .35s}
+.toast .ax{width:30px;height:30px;border-radius:8px;background:#E2675C;color:#fff;display:grid;place-items:center}
+.toast .ax i{width:10px;height:10px;border-radius:50%;background:#fff}
+.toast b{display:block;font-size:12px}
+.toast small{color:#6B7790}
+.toast.vis{opacity:1;transform:none}
+/* floating cards beside the phone */
+.fl{position:absolute;z-index:4;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;transition:opacity .45s,transform .45s;pointer-events:none}
+.fl.vis{opacity:1}
+.mail{left:-30%;bottom:13%;width:88%;padding:14px;font-size:12.5px;line-height:1.45;transform:translateX(-30px) rotate(-3deg)}
+.mail.vis{transform:rotate(-3deg)}
+.mail .from{font:400 10.5px var(--mono);color:#6B7790;margin-bottom:6px}
+.mail b{display:block;font-size:13.5px;margin-bottom:6px}
+.mail .f{background:#E4EAFB;color:var(--brand);border-radius:3px;padding:0 3px;font-weight:600}
+.mail .cta{display:inline-block;margin-top:8px;background:var(--brand);color:#fff;font-weight:700;font-size:11.5px;padding:5px 10px;border-radius:6px}
+.feed{right:-44%;top:16%;width:84%;padding:12px 14px;font-size:12px;transform:translateX(30px) rotate(2.5deg)}
+.feed.vis{transform:rotate(2.5deg)}
+.feed .h{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.feed div{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.feed div::before{content:"✓";color:var(--good);font-weight:700}
+.rep{left:-34%;bottom:9%;width:90%;padding:14px;font-size:11.5px;line-height:1.4;transform:translateX(-30px) rotate(-2.5deg)}
+.rep.vis{transform:rotate(-2.5deg)}
+.rep .rh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--brand);padding-bottom:6px;margin-bottom:8px}
+.rep .rh b{font:800 12.5px var(--display);font-stretch:112%;text-transform:uppercase}
+.rep .rh small{font:400 9.5px var(--mono);color:#6B7790}
+.rep .ri{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:center;padding:4px 0}
+.rep .ri img{width:54px;height:40px;object-fit:cover;border-radius:5px}
+.rep .rs{margin-top:6px;font-weight:700;color:var(--brand)}
+.steps{display:grid;padding-block:30vh}
+.step{min-height:78vh;display:grid;align-content:center;gap:16px;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}
+.step .n{font:500 12px var(--mono);letter-spacing:.14em;color:var(--deck)}
+.step h3{font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:.95;font-stretch:125%}
+.step p{color:var(--on-dark-2);max-width:40ch;font-size:18px}
+.chip{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;font:500 12px var(--mono);color:var(--on-dark-2)}
+.flow6{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--rule);counter-reset:f}
+.flow6 li{counter-increment:f;display:grid;gap:4px;align-content:start;padding:18px 14px 0 0;font-size:14px;color:var(--on-dark-2)}
+.flow6 li::before{content:"0" counter(f);font:500 11px var(--mono);letter-spacing:.12em;color:var(--deck)}
+.flow6 b{font:800 16px/1.15 var(--display);font-stretch:118%;text-transform:uppercase;color:var(--on-dark)}
+@media (max-width:860px){
+  /* phones: no pinning; the phone shows the finished flow, then the steps read as a list */
+  .story{grid-template-columns:minmax(0,1fr)}
+  .pin{position:relative;height:auto;padding-block:16px 56px}
+  .phone{width:min(270px,66vw);border-radius:36px;padding:10px}
+  .scr{border-radius:28px}
+  .fl{display:none}
+  .steps{padding-block:0 40px}
+  .step{min-height:0;opacity:1;padding-block:22px;border-top:1px solid var(--rule)}
+  .flow6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow6 li{padding-bottom:12px}
+}
+@media (max-width:600px){
+  h1,h2,.beat .big,.q blockquote,.step h3,.close h2{font-stretch:108%}
+  .beat h1{font-size:clamp(38px,11.5vw,60px)}
+  .beat .big{font-size:clamp(32px,10vw,52px)}
+  .bar .in span:last-child{display:none}
+}
+
+/* PHOTOS TO REPORT */
+.n2l{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:stretch}
+.n2l .card{background:var(--paper-2);border:2px solid var(--line);padding:22px;display:grid;gap:12px;align-content:start;min-width:0}
+.n2l .k{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.n2l .bub{background:#E6EAF2;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.n2l .bub.me{background:var(--brand);color:#fff;border-radius:18px 18px 4px 18px;justify-self:end;font-weight:700}
+.n2l dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;font-size:14px}
+.n2l dt{color:var(--ink-2);font:500 11px/1.9 var(--mono)}.n2l dd{margin:0;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.n2l ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.n2l li{padding-left:22px;position:relative}.n2l li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:800}
+.n2l li b{color:var(--ink)}
+.n2l .arr{align-self:center;font:800 22px var(--display);color:var(--brand)}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;justify-self:end;width:86%}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.filed{font:500 11.5px var(--mono);color:#1F7A52;background:#E2F5EC;padding:8px 10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.mini b{font:800 13px var(--display);font-stretch:112%;text-transform:uppercase;color:var(--ink)}
+.mini .bar2{height:6px;border-radius:3px;background:var(--line)}.mini .bar2.s{width:70%}.mini .bar2.t{width:45%}
+.mini .ph2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mini .ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.n2l-note{margin-top:22px;font-size:14.5px;color:var(--ink-2)}
+@media (max-width:900px){.n2l{grid-template-columns:minmax(0,1fr)}.n2l .arr{justify-self:center;transform:rotate(90deg)}}
+
+/* AFTER THE INTRO: timeline */
+.days{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:44px}
+.track{position:absolute;left:0;right:0;top:14px;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--brand),var(--deck));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.day{display:grid;gap:8px;align-content:start}
+.day .d{font:900 clamp(30px,4vw,48px)/1 var(--display);font-stretch:125%}
+.day .d small{font-size:.38em;font-stretch:100%;color:var(--on-dark-2);margin-left:6px}
+.day p{color:var(--on-dark-2);font-size:15.5px}
+.day .ping{position:absolute;top:6px;width:20px;height:20px;border-radius:50%;background:var(--night);border:3px solid var(--brand)}
+.day.hot .ping{border-color:var(--deck)}
+.daysnote{margin-top:34px;color:var(--on-dark-2);font-size:15px}
+@media (max-width:760px){.days{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:34px}.track{left:8px;right:auto;top:0;bottom:0;width:4px;height:auto}.track i{transform-origin:50% 0;transform:scaleY(var(--p,0))}.day{position:relative}.day .ping{left:-34px;top:4px}}
+@media (min-width:761px){.day .ping{left:0}.day{position:relative;padding-top:24px}}
+
+/* CONNECTIONS */
+.net{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1.05fr) 90px minmax(0,1fr);align-items:center}
+.nd{border:1px solid var(--rule);background:var(--night-2);border-radius:14px;padding:22px;display:grid;gap:14px}
+.nd .t{display:flex;align-items:center;gap:12px}
+.nd .bx{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:var(--night-3);color:var(--brand-soft)}
+.nd dl{margin:0;display:grid;gap:10px;font-size:14.5px}
+.nd dt{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2)}
+.nd dd{margin:2px 0 0}
+.nd .set{justify-self:start;font:500 11px var(--mono);padding:5px 10px;border-radius:999px;background:rgba(63,191,132,.12);color:var(--good)}
+.core{background:linear-gradient(160deg,var(--brand),#1E3C9C);border-color:transparent;box-shadow:0 30px 90px rgba(47,87,208,.35)}
+.core .bx{background:rgba(255,255,255,.16);color:#fff}
+.core dt{color:rgba(255,255,255,.7)}
+.stack{display:grid;gap:18px}
+.wire{position:relative;height:100%;min-height:60px;display:grid;place-items:center}
+.wire::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--deck) 0 10px,transparent 10px 18px);background-size:18px 2px;animation:flow 1s linear infinite;opacity:.9}
+@keyframes flow{to{background-position:18px 0}}
+.wire span{position:relative;background:var(--night);padding:4px 8px;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-2);border:1px solid var(--rule);border-radius:999px;white-space:nowrap}
+@media (max-width:980px){.net{grid-template-columns:minmax(0,1fr)}.wire{min-height:64px}.wire::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--deck) 0 10px,transparent 10px 18px);background-size:2px 18px;animation:flowv 1s linear infinite}@keyframes flowv{to{background-position:0 18px}}}
+/* CRM list */
+.crms{margin-top:clamp(56px,8vw,96px);display:grid;gap:22px}
+.crms h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;font-stretch:125%}
+.crmgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.crmgrid li{background:var(--night-2);padding:20px 14px;display:grid;gap:4px;text-align:center;align-content:center;min-height:92px}
+.crmgrid b{font:800 15px var(--display);font-stretch:112%;text-transform:uppercase;color:var(--on-dark)}
+.crmgrid span{font:400 11px var(--mono);color:var(--on-dark-2)}
+.crmgrid li.any{background:var(--night-3)}
+.crmgrid li.any b{color:var(--deck)}
+.crmnote{font-size:15px;color:var(--on-dark-2);max-width:70ch}
+@media (max-width:980px){.crmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.crmgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* SCORECARD */
+.sc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.board{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper-2)}
+.board .bh{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.board .bh em{font-style:normal;color:#A87612}
+.pr{display:grid;grid-template-columns:110px minmax(0,1fr) 54px 64px;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14.5px;font-variant-numeric:tabular-nums}
+.pr:last-child{border-bottom:0}
+.pr.h{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding-block:10px}
+.pr .meter{height:10px;border-radius:5px;background:var(--paper);overflow:hidden}
+.pr .meter i{display:block;height:100%;width:var(--v);background:linear-gradient(90deg,var(--brand),var(--brand-hi));border-radius:5px;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pr .meter i.lo{background:linear-gradient(90deg,#B0742A,var(--deck))}
+.on .pr .meter i{transform:scaleX(1)}
+.avail{display:grid;gap:0;border-top:1px solid var(--line)}
+.av{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tagp{font:500 10.5px var(--mono);letter-spacing:.06em;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.tagp.now{background:rgba(63,191,132,.16);color:#1F7A52}
+.tagp.later{background:rgba(229,176,74,.2);color:#8A5E0E}
+@media (max-width:900px){.sc{grid-template-columns:minmax(0,1fr)}.pr{grid-template-columns:84px minmax(0,1fr) 46px 54px;gap:10px}}
+
+/* GUARDRAILS */
+.rails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.rail{background:var(--night-2);padding:26px;display:grid;gap:10px;align-content:start}
+.rail .ico{width:30px;height:30px;color:var(--brand-soft)}
+.rail b{font:800 17px var(--display);font-stretch:112%;text-transform:uppercase}
+.rail span{color:var(--on-dark-2);font-size:15px}
+@media (max-width:860px){.rails{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rails{grid-template-columns:minmax(0,1fr)}}
+
+/* PILOT */
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.wk{padding:26px 22px 26px 0;display:grid;gap:10px;align-content:start;border-right:1px solid var(--line);min-width:0}
+.wk+.wk{padding-left:22px}
+.wk:last-child{border-right:0}
+.wk .w{font:900 clamp(30px,3.4vw,46px)/.95 var(--display);font-stretch:112%;color:var(--brand);overflow-wrap:anywhere}
+.wk .w small{display:block;font:500 11px var(--mono);letter-spacing:.12em;color:#A87612;margin-bottom:8px}
+.wk p{color:var(--ink-2);font-size:15px}
+@media (max-width:860px){.weeks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wk:nth-child(2){border-right:0}.wk:nth-child(3){padding-left:0}.wk{border-bottom:1px solid var(--line)}}
+@media (max-width:480px){.weeks{grid-template-columns:minmax(0,1fr)}.wk,.wk+.wk{padding-left:0;border-right:0}}
+.goals{margin-top:56px;display:grid;border-top:2px solid var(--ink)}
+.gr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.gr b{display:block;font:800 17px/1.2 var(--display);font-stretch:112%;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.gr.gh{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px 0}
+@media (max-width:700px){.gr{grid-template-columns:minmax(0,1fr);gap:6px}.gr.gh{display:none}}
+.price{margin-top:40px;display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:var(--ink-2);max-width:72ch}
+.price b{color:#1F7A52;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border:1px solid rgba(31,122,82,.4);border-radius:999px;white-space:nowrap}
+
+/* ROADMAP */
+.courses{display:grid;gap:0;padding-bottom:6vh}
+.course{position:sticky;top:calc(80px + var(--i) * 26px);
+  background:var(--night-2);border:1px solid var(--rule);border-radius:18px;box-shadow:0 -18px 40px rgba(0,0,0,.25);padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-bottom:22vh;min-height:260px}
+.course:last-child{margin-bottom:0}
+.course .no{font:900 clamp(56px,9vw,120px)/.8 var(--display);font-stretch:125%;color:var(--brand-soft)}
+.course.now{background:var(--brand);border-color:var(--brand)}
+.course.now .no{color:var(--deck)}
+.course .bd{display:grid;gap:14px;align-content:start}
+.course .tg{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--deck)}
+.course h3{font-size:clamp(24px,3.2vw,40px);line-height:.95;font-weight:900;font-stretch:125%}
+.course p{font-size:16.5px;color:var(--on-dark-2);max-width:56ch}
+.course.now p{color:rgba(255,255,255,.85)}
+@media (max-width:640px){.course{grid-template-columns:minmax(0,1fr);top:calc(64px + var(--i) * 14px);margin-bottom:12vh}.course .no{font-size:52px}}
+
+/* ASKS */
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.ask h3{font-size:22px;padding-bottom:14px;border-bottom:2px solid var(--brand);margin-bottom:6px}
+.ask ul{list-style:none;margin:0;padding:0}
+.ask li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
+.ask li::before{content:"";position:absolute;left:0;top:17px;width:18px;height:18px;border:2px solid var(--brand);border-radius:5px}
+.ask li span{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
+@media (max-width:900px){.asks{grid-template-columns:minmax(0,1fr)}}
+
+/* CLOSE */
+.close{background:var(--brand);color:#fff;position:relative;overflow:hidden}
+.close::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:80%;background:linear-gradient(153.4deg,transparent 49.6%,rgba(8,16,31,.18) 50%);pointer-events:none}
+.close h2{font-size:clamp(40px,8vw,112px)}
+.close .label{color:#fff;opacity:.8}
+.nx{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:n;position:relative}
+.nx li{counter-increment:n;display:grid;gap:10px;font-size:16px;align-content:start;padding-top:18px;border-top:2px solid rgba(255,255,255,.45)}
+.nx li::before{content:"0" counter(n);font:900 34px/1 var(--display);font-stretch:125%}
+@media (max-width:860px){.nx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.nx{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font:400 12px var(--mono);color:var(--on-dark-2)}
+
+/* CTA buttons + popup form */
+.cta{justify-self:start;display:inline-flex;align-items:center;gap:10px;font:800 15px var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:.02em;padding:15px 24px;border-radius:999px;border:0;background:var(--deck);color:var(--night);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(226,162,86,.3)}
+.cta:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.cta.big{font-size:17px;padding:18px 30px}
+.step .cta{margin-top:8px}
+.crms .cta{margin-top:4px}
+.closecta{position:relative;margin-top:56px}
+@media (max-width:760px){.lead{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:min(620px,calc(100vw - 24px));color:var(--on-dark)}
+.lead::backdrop{background:rgba(5,9,18,.82);backdrop-filter:blur(6px)}
+.lead[open]{animation:lin .25s cubic-bezier(.2,.7,.2,1)}
+@keyframes lin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lf{position:relative;background:var(--night-2);border:1px solid var(--rule);border-radius:18px;padding:clamp(22px,4vw,36px);max-height:calc(100svh - 32px);overflow:auto}
+.lf-body,.lf-done{display:grid;gap:16px}
+.lf [hidden]{display:none}
+.lf h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;font-stretch:125%}
+.lf-sub{color:var(--on-dark-2);font-size:16px}
+.lf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lf-grid label{display:grid;gap:6px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--on-dark-2)}
+.lf-grid label em{font-style:normal;text-transform:none;letter-spacing:0;opacity:.7}
+.lf-grid .wide{grid-column:1/-1}
+.lf-grid input,.lf-grid select,.lf-grid textarea{font:400 16px var(--body);color:var(--on-dark);background:var(--night);border:1px solid var(--rule);border-radius:10px;padding:11px 12px;width:100%;text-transform:none;letter-spacing:0}
+.lf-grid textarea{resize:vertical}
+.lf-grid input:focus,.lf-grid select:focus,.lf-grid textarea:focus{outline:2px solid var(--brand-hi);outline-offset:0;border-color:transparent}
+.lf-grid [aria-invalid="true"]{border-color:var(--bad)}
+.lf-grid .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lf-err{color:var(--bad);font-size:14.5px}
+.lf-fine{font-size:12.5px;color:var(--on-dark-2);opacity:.8}
+.lx{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--on-dark-2);font-size:16px;cursor:pointer}
+html.lead-open{overflow:hidden}
+@media (max-width:560px){.lf-grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.lead[open]{animation:none}.cta:hover{transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .hero{height:auto}.stage{position:relative;height:auto;min-height:100svh}
+  .beat{position:relative;opacity:1;transform:none;padding-block:12px}.beats{position:relative;padding-block:120px 140px;display:grid;gap:40px}.beat:not(.b0):not(.b4){display:none}
+  .q blockquote .w{opacity:1}
+  .scrollcue i,.wire::before{animation:none}
+  .m[data-at].show{animation:none}
+  .pr .meter i{transform:none}
+  .course{position:relative;top:auto;margin-bottom:24px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="bar"><div class="in"><span><b>NewRevGen</b> · Field-to-CRM agent</span></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 5 14.5L4 12a1.5 1.5 0 0 1 2.6-1.5L8 13"/></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol>
+</svg>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="stage">
+    <video id="heroVid" src="/automationagent/assets/hero.mp4" poster="/automationagent/assets/frames/f003.jpg" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="shade"></div>
+    <div class="beats">
+      <div class="beat b0 on">
+        <h1>First to follow up. Every time.</h1>
+        <p class="sub">An AI field assistant that turns a PM's conversation at the door into a CRM lead, a sent intro email, and an inspection report. All by text.</p>
+      </div>
+    </div>
+    <div class="hud" aria-hidden="true"><div class="in" id="hud">
+      <span data-from="0">Door knock</span><span data-from="0.12">Lead saved</span><span data-from="0.32">Intro sent</span><span data-from="0.58">Photos filed</span><span data-from="0.76">Report out</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- THE PROBLEM AND THE GOAL -->
+<section class="light band" id="friction">
+  <div class="in quotes">
+    <div class="q">
+      <span class="who">The problem</span>
+      <blockquote class="words">Project managers are too busy for admin. Leads slip through the cracks.</blockquote>
+      <p class="what rv">Project managers spend the day knocking doors, running inspections, and meeting homeowners. CRM entry, intro emails, photo uploads, and reports get pushed to tonight, or never. Every delay is a lead that goes cold, or goes to whoever followed up first.</p></div>
+    <div class="q right">
+      <span class="who goal">The goal</span>
+      <blockquote class="words">The PM says yes or no. Everything else gets done.</blockquote>
+      <p class="what rv">We automate the admin from end to end: entering the lead, sending the intro email, following up, filing photos, and building the report. The PM's only job is to answer a text with yes or no. The agent does the rest.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="band" id="how">
+  <div class="in head"><span class="label">How it works</span><h2>Talk. Text.<br>Say yes.</h2><p class="sub">The PM works from their phone the way they already do. The agent handles the CRM, the email, and the paperwork, and checks with the PM before anything is saved or sent.</p></div>
+  <div class="in">
+    <ol class="flow6 rv">
+      <li><b>Record</b><span>The door conversation</span></li>
+      <li><b>Confirm</b><span>Lead details by text</span></li>
+      <li><b>Intro email</b><span>First touch of the sequence</span></li>
+      <li><b>Reply alert</b><span>The PM knows right away</span></li>
+      <li><b>Photos</b><span>Filed and described</span></li>
+      <li><b>Report</b><span>Built and emailed</span></li>
+    </ol>
+  </div>
+  <div class="in">
+    <div class="story" id="story">
+      <div class="pin"><div class="phone">
+        <div class="scr">
+          <div class="notch"></div>
+          <div class="top"><div class="av">AI</div><b>Field Assistant</b><small>Your company number</small></div>
+          <div class="toast" id="toast"><span class="ax"><i></i></span><span><b>Voice memo shared · 3:12</b><small>Door conversation · 1287 Maple Ridge Dr</small></span></div>
+          <div class="msgs" id="msgs">
+            <div class="m sys">Today 2:14 PM</div>
+            <div class="m in" data-at="2">Got it. New lead from your conversation:
+<b>Maria Alvarez</b>
+1287 Maple Ridge Dr, Springfield
+(555) 555-0199 · maria.a@email.com
+Hail damage, north slope. Wants an inspection Fri 2–4.
+Add to the CRM? YES / EDIT</div>
+            <div class="m out" data-at="2">YES</div>
+            <div class="m in" data-at="2">Saved. Lead #1042 created and assigned to you.</div>
+            <div class="m in" data-at="3">Send the intro email (step 1 of your sequence) to Maria now? YES / SKIP</div>
+            <div class="m out" data-at="3">YES</div>
+            <div class="m in" data-at="3">Sent from your inbox ✓ I'll text you when she replies.</div>
+            <div class="m sys" data-at="4">3:02 PM</div>
+            <div class="m in" data-at="4">📩 Maria replied: "Friday at 2 works. Do I need to be home?" It's in your inbox.</div>
+            <div class="m sys" data-at="5">Friday 2:47 PM</div>
+            <div class="m out ph" data-at="5"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:45% 30%"><img src="/automationagent/assets/frames/f003.jpg" alt=""><img src="/automationagent/assets/before.jpg" alt="" style="object-position:70% 20%"></div>
+            <div class="m in" data-at="5">6 photos added to Maria Alvarez · Lead #1042, with notes on each: hail bruising on the north slope, lifted shingles at the ridge, worn vent boot.</div>
+            <div class="m in" data-at="6">Inspection report is ready (6 photos + notes). Email it to Maria? YES / SKIP</div>
+            <div class="m out" data-at="6">YES</div>
+            <div class="m in" data-at="6">Report emailed to Maria ✓ Logged on the lead.</div>
+          </div>
+        </div>
+        <div class="fl feed" data-show="2-4"><div class="h">Your CRM · Lead #1042</div><div>Contact: Maria Alvarez</div><div>Address, phone, email</div><div>Notes from the conversation</div><div>Assigned to the PM</div></div>
+        <div class="fl mail" data-show="3-4"><div class="from">From: chris@yourcompany.com</div><b>Great meeting you today, Maria</b>Hi <span class="f">Maria</span>, thanks for talking with me at <span class="f">1287 Maple Ridge</span>. I'm <span class="f">Chris</span>, your project manager. Here's a bit about us and what happens next.<br><span class="cta">Confirm Friday's inspection</span></div>
+        <div class="fl rep" data-show="6-6"><div class="rh"><b>Roof inspection report</b><small>Lead #1042</small></div>
+          <div class="ri"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:45% 30%"><span>Front slope: granule loss, aging shingles</span></div>
+          <div class="ri"><img src="/automationagent/assets/frames/f003.jpg" alt=""><span>North slope: hail bruising</span></div>
+          <div class="ri"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:70% 20%"><span>Ridge: lifted shingles, worn vent boot</span></div>
+          <div class="rs">Recommendation and next steps →</div></div>
+      </div></div>
+      <div class="steps">
+        <div class="step" data-step="1"><span class="n">01 · AT THE DOOR</span><h3>Just have the conversation.</h3><p>The PM records the talk in a voice memo app and shares it. No form on the porch, no typing in the truck.</p><span class="chip">Voice memo → agent</span></div>
+        <div class="step" data-step="2"><span class="n">02 · LEAD ENTRY</span><h3>The agent enters it. The PM confirms.</h3><p>It pulls the name, address, phone, email, and the problem from the recording, texts it back, and asks if it's right. "YES" saves it to the CRM. Anything missing gets asked for, never guessed.</p><span class="chip">Reply YES or EDIT</span></div>
+        <div class="step" data-step="3"><span class="n">03 · FIRST TOUCH</span><h3>The intro email goes out first.</h3><p>Right after saving, the agent offers the first email of your sequence: who the company is, who the PM is, and a clear next step. "YES" sends it from the PM's own inbox.</p><span class="chip">Sent as the PM</span></div>
+        <div class="step" data-step="4"><span class="n">04 · REPLIES</span><h3>They write back. The PM knows.</h3><p>The agent watches for a response and texts the PM as soon as one comes in, so the conversation keeps moving while it's warm.</p><span class="chip">Reply alert by text</span></div>
+        <div class="step" data-step="5"><span class="n">05 · PHOTOS</span><h3>Text the photos from the roof.</h3><p>The PM texts inspection photos to the same number. The agent files them on the right lead or job and writes a short description of what each one shows.</p><span class="chip">Filed + described</span></div>
+        <div class="step" data-step="6"><span class="n">06 · REPORT</span><h3>The report goes out before they leave.</h3><p>The agent builds an inspection or estimate report from the photos and notes, shows the PM, and emails it to the prospect on "YES".</p><span class="chip">Inspection or estimate report</span><button type="button" class="cta" data-cta="Phone demo · step 6">Get this for your team <span aria-hidden="true">→</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS TO REPORT -->
+<section class="light band" id="photos">
+  <div class="in head"><span class="label">Photos to report</span><h2>Text the photos.<br>Send the report.</h2><p class="sub">No uploading at night, no sorting a camera roll, no building a report from scratch. The photos go where they belong, and the report builds from them.</p></div>
+  <div class="in">
+    <div class="n2l">
+      <div class="card rv"><span class="k">01 · PM texts</span>
+        <div class="thumbs"><img src="/automationagent/assets/before.jpg" alt="Front of the house and main roof slope" style="object-position:45% 30%" loading="lazy"><img src="/automationagent/assets/frames/f003.jpg" alt="Aerial view of the roof" loading="lazy"><img src="/automationagent/assets/before.jpg" alt="Roof ridge line" style="object-position:70% 20%" loading="lazy"><img src="/automationagent/assets/before.jpg" alt="Side slope of the roof" style="object-position:10% 40%" loading="lazy"></div>
+        <div class="bub me">maria alvarez inspection</div></div>
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="card rv d1"><span class="k">02 · Agent files + describes</span>
+        <dl><dt>Photo 1</dt><dd>Front slope: granule loss, aging shingles</dd><dt>Photo 2</dt><dd>Aerial: hail bruising on the north slope</dd><dt>Photo 3</dt><dd>Ridge: lifted shingles, worn vent boot</dd><dt>Photo 4</dt><dd>Side slope: no visible damage</dd></dl>
+        <div class="filed">Filed to Maria Alvarez · Lead #1042</div></div>
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="card rv d2"><span class="k">03 · Report emailed</span>
+        <div class="mini"><b>Roof inspection report</b><span>1287 Maple Ridge Dr · Prepared by Chris</span><div class="ph2"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:45% 30%" loading="lazy"><img src="/automationagent/assets/frames/f003.jpg" alt="" loading="lazy"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:70% 20%" loading="lazy"></div><span class="bar2"></span><span class="bar2 s"></span><span class="bar2 t"></span></div>
+        <ul><li><b>Your template,</b> your logo, your wording</li><li><b>Inspection or estimate</b> report from the same photos</li><li><b>PM approves</b> before it's emailed</li></ul></div>
+    </div>
+    <p class="n2l-note">The PM sees every report before it goes out. Nothing is sent to a prospect without a "YES".</p>
+  </div>
+</section>
+
+<!-- AFTER THE INTRO -->
+<section class="band" id="after">
+  <div class="in head"><span class="label">After the intro</span><h2>No lead goes quiet unnoticed.</h2><p class="sub">The agent keeps an eye on every lead it entered, so the PM hears about replies right away and gets a nudge when there aren't any.</p></div>
+  <div class="in"><div class="days" id="days">
+    <div class="track"><i></i></div>
+    <div class="day rv"><span class="ping"></span><span class="d">Minute 0</span><p>Intro email sent from the PM's inbox, right after the lead is saved.</p></div>
+    <div class="day hot rv d1"><span class="ping"></span><span class="d">Reply<small>any time</small></span><p>"Maria replied: Friday at 2 works." The PM gets a text the moment it lands.</p></div>
+    <div class="day rv d2"><span class="ping"></span><span class="d">Day 3<small>no reply</small></span><p>"No reply from Maria yet. Send email 2 of the sequence?" YES sends it.</p></div>
+    <div class="day rv d3"><span class="ping"></span><span class="d">Day 6<small>still quiet</small></span><p>One more nudge. Leads the PM keeps skipping show up on the manager's list.</p></div>
+  </div>
+  <p class="daysnote rv">Timing, sequence emails, and who gets the manager list are set per team.</p></div>
+</section>
+
+<!-- CONNECTIONS -->
+<section class="band" id="connect" style="padding-top:0">
+  <div class="in head"><span class="label">How it connects</span><h2>Your CRM.<br>Your inbox.<br>One number.</h2><p class="sub">PMs install nothing new. Your CRM stays the system of record, and you can switch any connection off from your side at any time.</p></div>
+  <div class="in">
+    <div class="net rv">
+      <div class="nd"><div class="t"><span class="bx"><svg class="ico"><use href="#i-db"/></svg></span><h3>Your CRM</h3></div>
+        <dl><div><dt>We write</dt><dd>Contact, lead, notes, photos, emails sent, reports</dd></div><div><dt>We read</dt><dd>PMs, lead status, job details for emails and reports</dd></div></dl>
+        <span class="set">API access · set up once</span></div>
+      <div class="wire"><span>writes</span></div>
+      <div class="nd core"><div class="t"><span class="bx"><svg class="ico"><use href="#i-cpu"/></svg></span><h3>Field agent</h3></div>
+        <dl><div><dt>Listens to</dt><dd>Voice memos, texts, photos, and replies</dd></div><div><dt>Decides</dt><dd>What to ask the PM, and when</dd></div><div><dt>Keeps</dt><dd>A log of every prompt, approval, and send</dd></div></dl>
+        <span class="set" style="background:rgba(255,255,255,.16);color:#fff">Hosted by NewRevGen</span></div>
+      <div class="wire"><span>sends as PM</span></div>
+      <div class="stack">
+        <div class="nd"><div class="t"><span class="bx"><svg class="ico"><use href="#i-mail"/></svg></span><h3>Email</h3></div><dl><div><dt>Does</dt><dd>Sends from each PM's own address and watches for replies. Google Workspace or Microsoft 365.</dd></div></dl><span class="set">1 admin approval · all PMs</span></div>
+        <div class="nd"><div class="t"><span class="bx"><svg class="ico"><use href="#i-sms"/></svg></span><h3>Texting</h3></div><dl><div><dt>Does</dt><dd>One company number for voice memos, photos, confirmations, and alerts</dd></div></dl><span class="set">Carrier registration · 2–4 wks</span></div>
+      </div>
+    </div>
+
+    <div class="crms rv">
+      <span class="label">CRMs we connect to</span>
+      <h3>Works with the CRM you already use.</h3>
+      <ul class="crmgrid">
+        <li><b>AccuLynx</b><span>Roofing</span></li>
+        <li><b>JobNimbus</b><span>Roofing + exteriors</span></li>
+        <li><b>Leap</b><span>Home improvement</span></li>
+        <li><b>Roofr</b><span>Roofing</span></li>
+        <li><b>ServiceTitan</b><span>Trades</span></li>
+        <li><b>Jobber</b><span>Field service</span></li>
+        <li><b>Housecall Pro</b><span>Field service</span></li>
+        <li><b>HubSpot</b><span>General CRM</span></li>
+        <li><b>Salesforce</b><span>General CRM</span></li>
+        <li><b>Pipedrive</b><span>Sales CRM</span></li>
+        <li><b>GoHighLevel</b><span>Marketing + CRM</span></li>
+        <li class="any"><b>Yours</b><span>Has an API?</span></li>
+      </ul>
+      <p class="crmnote">Don't see yours? If your CRM has an API, or connects through Zapier or Make, we can usually connect to it. We confirm what your plan allows before anything is built.</p>
+      <button type="button" class="cta" data-cta="CRM list">Check if we connect to your CRM <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- SCORECARD -->
+<section class="light band" id="metrics">
+  <div class="in head"><span class="label">What you'll finally see</span><h2>Speed, by PM.</h2><p class="sub">Every lead, prompt, approval, and send is logged, so the follow-up numbers build themselves.</p></div>
+  <div class="in sc">
+    <div class="board rv" id="board">
+      <div class="bh"><span>PM scorecard · 30 days</span><em>Example data</em></div>
+      <div class="pr h"><span>PM</span><span>Intro sent within 1 hr</span><span>Leads</span><span>Reports</span></div>
+      <div class="pr"><span>Chris M.</span><span class="meter"><i style="--v:94%"></i></span><span>38</span><span>21</span></div>
+      <div class="pr"><span>Dana R.</span><span class="meter"><i style="--v:86%"></i></span><span>31</span><span>17</span></div>
+      <div class="pr"><span>Luis P.</span><span class="meter"><i style="--v:71%"></i></span><span>27</span><span>12</span></div>
+      <div class="pr"><span>Morgan T.</span><span class="meter"><i class="lo" style="--v:38%"></i></span><span>29</span><span>6</span></div>
+    </div>
+    <div class="avail rv d2">
+      <div class="av"><span>Leads entered by voice, confirmed or edited</span><span class="tagp now">Day 1</span></div>
+      <div class="av"><span>Time from conversation to intro email, by PM</span><span class="tagp now">Day 1</span></div>
+      <div class="av"><span>Photos filed and reports sent</span><span class="tagp now">Day 1</span></div>
+      <div class="av"><span>Prospect replies and PM response time</span><span class="tagp now">With email approval</span></div>
+      <div class="av"><span>Lead → won, from your CRM</span><span class="tagp later">With CRM access</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARDRAILS -->
+<section class="band" id="guardrails">
+  <div class="in head"><span class="label">Guardrails</span><h2>The PM stays in control.</h2><p class="sub">Nothing is saved to your CRM or sent to a prospect without the PM's "YES".</p></div>
+  <div class="in rails rv">
+    <div class="rail"><svg class="ico"><use href="#i-hand"/></svg><b>PM says yes first</b><span>Every lead, email, and report is confirmed by text.</span></div>
+    <div class="rail"><svg class="ico"><use href="#i-q"/></svg><b>Asks, never guesses</b><span>Missing a phone number or email? The agent asks.</span></div>
+    <div class="rail"><svg class="ico"><use href="#i-pause"/></svg><b>Stops on reply</b><span>Once the prospect writes back, the PM takes over.</span></div>
+    <div class="rail"><svg class="ico"><use href="#i-moon"/></svg><b>Quiet hours</b><span>No late-night texts. Messages wait for the morning.</span></div>
+    <div class="rail"><svg class="ico"><use href="#i-stop"/></svg><b>STOP honored</b><span>Opt-outs are checked before every message.</span></div>
+    <div class="rail"><svg class="ico"><use href="#i-power"/></svg><b>One off switch</b><span>Pauses everything instantly.</span></div>
+  </div>
+</section>
+
+<!-- PILOT -->
+<section class="light band" id="pilot">
+  <div class="in head"><span class="label">The pilot</span><h2>30 days. A few project managers.</h2><p class="sub">Start with two or three PMs, measure them against the rest of the team, and expand if it moves the numbers.</p></div>
+  <div class="in">
+    <div class="weeks rv">
+      <div class="wk"><span class="w"><small>Week 0</small>Connect</span><p>CRM access, email approval, texting registration starts, pilot PMs picked.</p></div>
+      <div class="wk"><span class="w"><small>Week 1</small>Go live</span><p>Baseline pulled from your CRM. Pilot PMs start recording and texting photos.</p></div>
+      <div class="wk"><span class="w"><small>Weeks 2–4</small>Tune</span><p>Weekly check-in. Adjust the intro email, the sequence, and the report template.</p></div>
+      <div class="wk"><span class="w"><small>Day 30</small>Readout</span><p>Pilot PMs vs. everyone else. Roll out to the team if it works.</p></div>
+    </div>
+    <div class="goals rv">
+      <div class="gr gh"><span>What we measure</span><span>Where it comes from</span></div>
+      <div class="gr"><span><b>Speed to first contact</b>Time from the door conversation to the intro email</span><span>Agent log, from day 1</span></div>
+      <div class="gr"><span><b>Admin time saved</b>Leads, photos, and reports the PM didn't enter by hand</span><span>Agent log, from day 1</span></div>
+      <div class="gr"><span><b>Replies</b>Prospects who answered the intro email, and how fast the PM responded</span><span>PM inboxes, with email approval</span></div>
+      <div class="gr"><span><b>Lead → won</b>Pilot PMs' close rate vs. the rest of the team, same 30 days</span><span>Your CRM</span></div>
+    </div>
+    <p class="price rv"><b>Pricing</b>Scoped to your team size and CRM after a walkthrough. Vendor costs (texting, hosting, AI) are passed through at actual usage, separate from NewRevGen's fee.</p>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="band" id="roadmap">
+  <div class="in head"><span class="label">Roadmap</span><h2>Start with one.<br>Add the next.</h2><p class="sub">Each piece goes on after the one before it is working for your PMs.</p></div>
+  <div class="in courses">
+    <article class="course now" style="--i:0"><span class="no">01</span><div class="bd"><span class="tg">Now</span><h3>Field-to-CRM agent</h3><p>Voice memo to lead, the intro email on YES, reply alerts, photos filed and described, and inspection reports emailed.</p></div></article>
+    <article class="course" style="--i:1"><span class="no">02</span><div class="bd"><span class="tg">Next</span><h3>Full follow-up sequences</h3><p>Every email after the intro, timed to the job type, with reminders when a lead goes quiet and a manager list for the ones that slip.</p></div></article>
+    <article class="course" style="--i:2"><span class="no">03</span><div class="bd"><span class="tg">Then</span><h3>Estimates on the spot</h3><p>Estimate reports from photos, measurements, and your price book, ready for the PM to approve from the driveway.</p></div></article>
+    <article class="course" style="--i:3"><span class="no">04</span><div class="bd"><span class="tg">Later</span><h3>Reviews and referrals</h3><p>A quick check with the PM when the job is done, then a review and referral ask only for the happy customers.</p></div></article>
+  </div>
+</section>
+
+<!-- ASKS -->
+<section class="light band" id="ask">
+  <div class="in head"><span class="label">What we need from you</span><h2>To get started.</h2></div>
+  <div class="in asks">
+    <div class="ask rv"><h3>Owner or ops lead</h3><ul>
+      <li>Which CRM, and who's the admin?<span>We confirm API access on your plan first.</span></li>
+      <li>Google Workspace or Microsoft 365, and who's the admin?<span>One approval covers every PM.</span></li>
+      <li>Legal name, EIN, authorized contact<span>To register the texting number with carriers.</span></li>
+      <li>Two or three pilot PMs<span>People who'll give honest feedback.</span></li></ul></div>
+    <div class="ask rv d1"><h3>Sales manager</h3><ul>
+      <li>Your current intro email and follow-ups<span>The agent sends your words, not ours.</span></li>
+      <li>Your inspection or estimate report template<span>So reports look like they already do.</span></li>
+      <li>Which lead fields are required<span>The agent asks for anything missing.</span></li>
+      <li>How leads get assigned to PMs<span>So every lead lands with the right person.</span></li></ul></div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close band" id="next">
+  <div class="in">
+    <span class="label">Next steps</span>
+    <h2>Get your project managers out of data entry.</h2>
+    <ol class="nx">
+      <li>A 30-minute walkthrough of how a lead moves through your team today.</li>
+      <li>Agree on pilot PMs, what we measure, and terms.</li>
+      <li>Connect your CRM and email. Texting registration starts the same day.</li>
+      <li>Pilot PMs go live.</li>
+    </ol>
+    <button type="button" class="cta big closecta" data-cta="Next steps">Book a walkthrough <span aria-hidden="true">→</span></button>
+  </div>
+</section>
+</main>
+<dialog class="lead" id="lead" aria-labelledby="leadTitle">
+  <form class="lf" id="leadForm" novalidate>
+    <button type="button" class="lx" id="leadClose" aria-label="Close">✕</button>
+    <div class="lf-body" id="leadBody">
+      <span class="label">Field-to-CRM agent</span>
+      <h3 id="leadTitle">Get this for your team</h3>
+      <p class="lf-sub">Leave your details and we'll reach out within one business day to set up a walkthrough.</p>
+      <div class="lf-grid">
+        <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Company<input name="company" autocomplete="organization" required maxlength="120"></label>
+        <label>Phone <em>optional</em><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>Your CRM<select name="crm" required><option value="">Choose one</option><option>AccuLynx</option><option>JobNimbus</option><option>Leap</option><option>Roofr</option><option>ServiceTitan</option><option>Jobber</option><option>Housecall Pro</option><option>HubSpot</option><option>Salesforce</option><option>Pipedrive</option><option>GoHighLevel</option><option>Other</option><option>No CRM yet</option></select></label>
+        <label>Project managers<select name="pms" required><option value="">How many?</option><option>1–3</option><option>4–10</option><option>11–25</option><option>26–50</option><option>50+</option></select></label>
+        <label class="wide">Anything we should know? <em>optional</em><textarea name="message" rows="3" maxlength="2000"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website_confirm" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <input type="hidden" name="cta">
+      <p class="lf-err" id="leadErr" role="alert" hidden></p>
+      <button type="submit" class="cta" id="leadSubmit">Send <span aria-hidden="true">→</span></button>
+      <p class="lf-fine">We only use this to contact you about the field-to-CRM agent.</p>
+    </div>
+    <div class="lf-done" id="leadDone" hidden>
+      <span class="label">Thanks</span>
+      <h3>We'll be in touch.</h3>
+      <p class="lf-sub">Expect a note from NewRevGen within one business day.</p>
+      <button type="button" class="cta" id="leadDoneClose">Close</button>
+    </div>
+  </form>
+</dialog>
+<footer><div class="in">Names, addresses, photos, emails, and scorecard figures on this page are examples.</div></footer>
+
+<script>
+(()=>{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const prog = $('#progress');
+
+/* hero step markers follow the video: each label lights up as the roof reaches that stage */
+const vid = $('#heroVid'), hud = $$('#hud span');
+function setHud(p){ hud.forEach((h, i) => { const from = +h.dataset.from, to = +(hud[i + 1]?.dataset.from ?? 2); h.classList.toggle('on', p >= from && p < to); h.classList.toggle('done', p >= to); }); }
+vid.addEventListener('timeupdate', () => setHud(Math.min(1, Math.max(0, (vid.currentTime * 5 - 2) / 123))));
+setHud(0);
+
+/* friction statements light up word by word as they cross the screen */
+$$('.words').forEach(q => { q.innerHTML = q.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
+const words = $$('.words .w');
+function wordsUpdate(){ const mid = innerHeight * 0.62; for (const w of words) w.classList.toggle('on', w.getBoundingClientRect().top < mid); }
+
+/* phone story: the step nearest the middle of the screen drives the phone */
+const steps = $$('.step'), msgs = $$('#msgs .m[data-at]'), cards = $$('.fl[data-show]'), toast = $('#toast');
+let shown = -1;
+function setStory(s){
+  if (s === shown) return; shown = s;
+  msgs.forEach(m => m.classList.toggle('show', +m.dataset.at <= s));
+  cards.forEach(c => { const [a, b] = c.dataset.show.split('-').map(Number); c.classList.toggle('vis', s >= a && s <= b); });
+  toast.classList.toggle('vis', s === 1);
+  steps.forEach(st => st.classList.toggle('on', +st.dataset.step === s));
+}
+const stacked = () => innerWidth <= 860;
+function storyUpdate(){
+  if (stacked()){ setStory(6); steps.forEach(st => st.classList.add('on')); return; }
+  let s = 1; steps.forEach(st => { if (st.getBoundingClientRect().top < innerHeight * 0.5) s = +st.dataset.step; });
+  setStory(s);
+}
+
+/* timeline track fills with scroll */
+const days = $('#days');
+function daysUpdate(){ const r = days.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.3))); days.style.setProperty('--p', p.toFixed(3)); }
+
+let ticking = false;
+function onScroll(){ if (ticking) return; ticking = true; requestAnimationFrame(() => {
+  const h = document.documentElement; prog.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - innerHeight)})`;
+  if (!reduce){ wordsUpdate(); daysUpdate(); storyUpdate(); }
+  ticking = false; }); }
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', () => { shown = -1; onScroll(); });
+onScroll();
+if (reduce){ words.forEach(w => w.classList.add('on')); days.style.setProperty('--p', 1); setStory(6); steps.forEach(st => st.classList.add('on')); }
+
+/* lead form: every CTA opens the same popup, tagged with where it was clicked */
+const FORM_ENDPOINT = '/api/automation-agent/lead';
+const dlg = $('#lead'), form = $('#leadForm'), err = $('#leadErr'), sendBtn = $('#leadSubmit');
+function openLead(source){
+  form.reset(); form.cta.value = source; err.hidden = true;
+  $('#leadBody').hidden = false; $('#leadDone').hidden = true;
+  $$('#leadForm [aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
+  document.documentElement.classList.add('lead-open'); dlg.showModal(); form.name.focus();
+}
+$$('[data-cta]').forEach(b => b.addEventListener('click', () => openLead(b.dataset.cta)));
+dlg.addEventListener('close', () => document.documentElement.classList.remove('lead-open'));
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$('#leadClose').addEventListener('click', () => dlg.close());
+$('#leadDoneClose').addEventListener('click', () => dlg.close());
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = ['name', 'email', 'company', 'crm', 'pms'].filter(k => !form[k].value.trim() || (k === 'email' && !form.email.checkValidity()));
+  $$('#leadForm [aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
+  bad.forEach(k => form[k].setAttribute('aria-invalid', 'true'));
+  if (bad.length){ err.textContent = 'Please fill in the highlighted fields.'; err.hidden = false; form[bad[0]].focus(); return; }
+  err.hidden = true; sendBtn.disabled = true;
+  try {
+    const data = Object.fromEntries(new FormData(form));
+    data.page = location.href;
+    const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+    if (!r.ok) throw 0;
+    $('#leadBody').hidden = true; $('#leadDone').hidden = false;
+  } catch {
+    err.textContent = "That didn't go through. Please try again, or email team@newrevgen.com.";
+    err.hidden = false;
+  } finally { sendBtn.disabled = false; }
+});
+
+/* reveal on enter */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px'});
+$$('.rv, #board').forEach(el => io.observe(el));
+
+/* roadmap: each card sticks where it's fully on screen */
+const courses = $$('.course');
+function placeCourses(){
+  if (reduce) return;
+  const small = innerWidth <= 640;
+  courses.forEach((c, i) => { const base = (small ? 64 : 80) + i * (small ? 14 : 26); c.style.top = Math.min(base, innerHeight - c.offsetHeight - 16) + 'px'; });
+}
+addEventListener('resize', placeCourses); addEventListener('load', placeCourses); placeCourses();
+})();
+</script>
+</body>
+</html>

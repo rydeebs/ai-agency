@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
     return [
       // Serve the self-contained Abacus Builders demo at a clean, extension-less URL.
       { source: "/abacusbuilders/demo", destination: "/abacusbuilders/demo.html" },
+      // Field-to-CRM automation agent demo: a self-contained page with its own lead form.
+      { source: "/automationagent", destination: "/automationagent/index.html" },
     ];
   },
 };
