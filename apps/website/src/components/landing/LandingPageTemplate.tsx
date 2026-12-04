@@ -1,4 +1,5 @@
-import { FoundersSection } from "../FoundersSection";
+// Hidden for now ("Who we are" section); restore with the JSX below.
+// import { FoundersSection } from "../FoundersSection";
 import { Footer } from "../Footer";
 import { HeroVariant } from "./HeroVariant";
 import { StatementVariant } from "./StatementVariant";
@@ -83,7 +84,7 @@ export function LandingPageTemplate({ content }: Props) {
       <StickyCardsVariant content={content.stickyCards} />
       <TickerStripsVariant content={content.ticker} />
       <PricingVariant content={content.pricing} />
-      <FoundersSection />
+      {/* <FoundersSection /> */}
       <FAQVariant content={content.faq} />
       <LeadFormSection content={content.leadForm} vertical={content.vertical} />
       <CTAVariant content={content.cta} />
