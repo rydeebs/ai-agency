@@ -507,23 +507,6 @@
   text-overflow: ellipsis;
 }
 
-/* =====================
-   Footer mountain backdrop
-   ===================== */
-.footer-backdrop {
-  position: absolute;
-  inset: 0;
-  background: url("/images/footer-mountains.webp") right bottom / cover no-repeat;
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .footer-backdrop {
-    background-size: auto 70%;
-    opacity: 0.6;
-  }
-}
-
 /* Capabilities: when the two cards stack, let each keep its own height. */
 @media (max-width: 900px) {
   .what-we-do-grid {
@@ -563,35 +546,85 @@
   color: #D3F463;
 }
 
-.footer-columns p {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.9);
+/* =====================
+   Site footer: link columns, legal line, full-bleed wordmark
+   ===================== */
+.site-footer {
+  background-color: #000000;
+  overflow: hidden;
 }
 
+.site-footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 60px) clamp(32px, 5vw, 48px);
+}
+
+/* Mobile first: 1 column, 2 on tablet, 4 on desktop. */
 .footer-columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 5vw, 48px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px clamp(24px, 4vw, 48px);
 }
 
 @media (min-width: 640px) {
   .footer-columns {
-    grid-template-columns: repeat(3, minmax(0, auto));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@media (min-width: 1024px) {
+  .footer-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.footer-heading {
+  margin: 0 0 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7d8aa0;
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .footer-link {
   display: block;
-  margin-bottom: clamp(8px, 2vw, 12px);
-  font-size: clamp(14px, 2.5vw, 16px);
+  margin-bottom: 14px;
+  font-family: var(--font-dm-sans, DM Sans, sans-serif);
+  font-size: 16px;
   color: rgba(255, 255, 255, 0.78);
   text-decoration: none;
-  font-family: var(--font-dm-sans, DM Sans, sans-serif);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.9);
   transition: color 0.2s ease;
 }
 
 .footer-link:hover {
   color: white;
+}
+
+.footer-legal {
+  margin: clamp(48px, 7vw, 80px) 0 0;
+  font-family: var(--font-dm-sans, DM Sans, sans-serif);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-wordmark {
+  width: 100%;
+  line-height: 0;
+}
+
+.footer-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Phones and touch screens: give stacked footer links a full 44px tap target. */
@@ -601,6 +634,9 @@
     align-items: center;
     min-height: 44px;
     margin-bottom: 0;
+  }
+  .footer-heading {
+    margin-bottom: 8px;
   }
 }
 

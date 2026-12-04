@@ -9,7 +9,8 @@ import { StickyCardsSection } from "@/components/StickyCardsSection";
 import { GrowthCapabilitiesSection } from "@/components/GrowthCapabilitiesSection";
 import { TickerStrips } from "@/components/TickerStrips";
 import { PricingSection } from "@/components/PricingSection";
-import { FoundersSection } from "@/components/FoundersSection";
+// Hidden for now ("Who we are" section); restore with the JSX below.
+// import { FoundersSection } from "@/components/FoundersSection";
 import { FAQSection } from "@/components/FAQSection";
 import { CTASection } from "@/components/CTASection";
 import { Footer } from "@/components/Footer";
@@ -45,7 +46,7 @@ export default function Home() {
         <GrowthCapabilitiesSection />
         <TickerStrips />
         <PricingSection />
-        <FoundersSection />
+        {/* <FoundersSection /> */}
         <FAQSection />
         <CTASection />
         <Footer />

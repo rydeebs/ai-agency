@@ -6,9 +6,9 @@ import { Navbar } from "./Navbar";
 import { HeadlineRotator } from "./HeadlineRotator";
 
 const stats = [
-  { number: "Assess", label: "find the right opportunity" },
-  { number: "Build", label: "connect tools and workflows" },
-  { number: "Manage", label: "monitor and improve" },
+  { number: "Discover", label: "audit how work gets done" },
+  { number: "Design", label: "plan the system around it" },
+  { number: "Deploy", label: "build, connect, and manage" },
 ];
 
 // What we build, two words max; rotates in the H1.
