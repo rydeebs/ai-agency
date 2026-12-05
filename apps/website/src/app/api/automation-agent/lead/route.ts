@@ -5,7 +5,7 @@ import { sendMail, teamRecipients } from "@/lib/mail/smtp";
 export const runtime = "nodejs";
 
 /**
- * Lead form on /automationagent (the field-to-CRM agent demo page).
+ * Lead form on /speed-to-lead (the speed-to-lead agent page).
  * Emails each validated lead to the team inbox through the site's SMTP
  * settings. Nothing is stored, and message content is never logged.
  */
@@ -91,7 +91,7 @@ export async function POST(request: Request) {
   }
 
   const body = [
-    "New lead from newrevgen.com/automationagent.",
+    "New lead from newrevgen.com/speed-to-lead.",
     "",
     `Name: ${lead.name}`,
     `Email: ${lead.email}`,
@@ -108,10 +108,10 @@ export async function POST(request: Request) {
   try {
     const outcome = await sendMail(
       {
-        fromName: "NewRevGen automation agent page",
+        fromName: "NewRevGen speed-to-lead page",
         to: teamRecipients(),
         replyTo: lead.email,
-        subject: `Automation agent lead: ${lead.company} (${lead.crm}, ${lead.pms} PMs)`,
+        subject: `Speed-to-lead page lead: ${lead.company} (${lead.crm}, ${lead.pms} PMs)`,
         text: body,
       },
       "automation-agent-lead",
