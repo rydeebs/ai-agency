@@ -3,14 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Field-to-CRM Agent · NewRevGen</title>
-<meta name="description" content="An AI field assistant for project managers: door conversations become CRM leads, intro emails go out on a YES, and texted photos become inspection reports.">
+<title>Speed to Lead Automation for Contractors | NewRevGen</title>
+<meta name="description" content="Speed to lead is how fast you answer a new lead. Our AI agent turns a project manager's door conversation into a CRM lead and a sent intro email, by text.">
+<link rel="canonical" href="https://newrevgen.com/speed-to-lead">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NewRevGen">
+<meta property="og:url" content="https://newrevgen.com/speed-to-lead">
+<meta property="og:title" content="Speed to Lead Automation for Contractors | NewRevGen">
+<meta property="og:description" content="Speed to lead is how fast you answer a new lead. Our AI agent turns a project manager's door conversation into a CRM lead and a sent intro email, by text.">
+<meta property="og:image" content="https://newrevgen.com/speed-to-lead/assets/frames/f003.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://newrevgen.com/speed-to-lead", "mainEntity": [{"@type": "Question", "name": "What is speed to lead?", "acceptedAnswer": {"@type": "Answer", "text": "Speed to lead is the time between a new lead showing up and your team's first real response: a call, a text, or an email. The shorter that gap, the better your chance of reaching the prospect while they are still interested, and before a competitor does. For field teams, the lead usually starts with a conversation at the door or on a job site, so the clock starts there, not when someone finally types it into the CRM."}}, {"@type": "Question", "name": "How do you calculate speed to lead?", "acceptedAnswer": {"@type": "Answer", "text": "For each lead, subtract the time it came in from the time of the first response. Track the median across all leads and break it out by rep, because one slow rep can hide behind a fast team average. Door leads are hard to measure because the CRM only knows when someone typed the lead in. The agent logs when the conversation happened and when the intro email went out, so the number reflects what really happened."}}, {"@type": "Question", "name": "What is a speed to lead agent?", "acceptedAnswer": {"@type": "Answer", "text": "A speed to lead agent is software that makes the first response to a new lead for your team, so it doesn't wait for someone's free time. This one is built for field teams: it turns a project manager's voice note into a CRM lead, drafts the intro email, and sends it from the project manager's own inbox once they text back YES."}}, {"@type": "Question", "name": "What is a good speed to lead?", "acceptedAnswer": {"@type": "Answer", "text": "Faster than anyone else the prospect is talking to. For door and job-site leads, a practical target is having the intro email in the homeowner's inbox before the project manager reaches the next appointment. The pilot measures your current speed first, so you can see the change for each project manager."}}, {"@type": "Question", "name": "How is this different from other speed to lead software?", "acceptedAnswer": {"@type": "Answer", "text": "Most speed to lead tools respond to web form and ad leads, which are already in a system when they arrive. Field leads start as a conversation, so nothing happens until someone enters them. This agent starts at the conversation: it enters the lead, sends the intro, and follows up from there."}}, {"@type": "Question", "name": "Which CRMs does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "AccuLynx, JobNimbus, Leap, Roofr, ServiceTitan, Jobber, Housecall Pro, HubSpot, Salesforce, Pipedrive, and GoHighLevel, plus other CRMs with an API. We confirm what your plan allows before anything is built."}}]}</script>
 <meta name="theme-color" content="#08101F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="/automationagent/assets/frames/f003.jpg">
+<link rel="preload" as="image" href="/speed-to-lead/assets/frames/f003.jpg">
 <style>
 /* Concept: the opening scroll re-roofs a real house while the story moves from the door to the report.
    Navy and brand blue, with OSB decking amber as the single warm accent. Display: Archivo; data: JetBrains Mono. */
@@ -337,6 +345,16 @@ a{color:inherit}
 @media (max-width:900px){.asks{grid-template-columns:minmax(0,1fr)}}
 
 /* CLOSE */
+.beat h1 .kick{display:block;font:500 clamp(12px,1.2vw,14px)/1.3 var(--mono);letter-spacing:.14em;color:var(--deck);margin-bottom:18px;max-width:none}
+.def{font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--on-dark-2);max-width:62ch}
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 26px/1 var(--mono);color:var(--deck);flex:none}
+.faq details[open] summary::after{content:"\2013"}
+.faq summary h3{font-size:clamp(17px,1.9vw,21px)}
+.faq details p{padding:0 0 24px;color:var(--on-dark-2);max-width:68ch}
 .close{background:var(--brand);color:#fff;position:relative;overflow:hidden}
 .close::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:80%;background:linear-gradient(153.4deg,transparent 49.6%,rgba(8,16,31,.18) 50%);pointer-events:none}
 .close h2{font-size:clamp(40px,8vw,112px)}
@@ -396,7 +414,7 @@ html.lead-open{overflow:hidden}
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="bar"><div class="in"><span><b>NewRevGen</b> · Field-to-CRM agent</span></div></div>
+<div class="bar"><div class="in"><span><b>NewRevGen</b> · Speed-to-lead agent</span></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
@@ -415,12 +433,12 @@ html.lead-open{overflow:hidden}
 <!-- HERO -->
 <section class="hero" id="hero" aria-label="Introduction">
   <div class="stage">
-    <video id="heroVid" src="/automationagent/assets/hero.mp4" poster="/automationagent/assets/frames/f003.jpg" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+    <video id="heroVid" src="/speed-to-lead/assets/hero.mp4" poster="/speed-to-lead/assets/frames/f003.jpg" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="shade"></div>
     <div class="beats">
       <div class="beat b0 on">
-        <h1>First to follow up. Every time.</h1>
-        <p class="sub">An AI field assistant that turns a PM's conversation at the door into a CRM lead, a sent intro email, and an inspection report. All by text.</p>
+        <h1><span class="kick">Automated speed to lead</span>First to follow up. Every time.</h1>
+        <p class="sub">An AI speed-to-lead agent that turns a project manager's conversation at the door into a CRM lead, a sent intro email, and an inspection report. All by text.</p>
       </div>
     </div>
     <div class="hud" aria-hidden="true"><div class="in" id="hud">
@@ -435,7 +453,7 @@ html.lead-open{overflow:hidden}
     <div class="q">
       <span class="who">The problem</span>
       <blockquote class="words">Project managers are too busy for admin. Leads slip through the cracks.</blockquote>
-      <p class="what rv">Project managers spend the day knocking doors, running inspections, and meeting homeowners. CRM entry, intro emails, photo uploads, and reports get pushed to tonight, or never. Every delay is a lead that goes cold, or goes to whoever followed up first.</p></div>
+      <p class="what rv">Project managers spend the day knocking doors, running inspections, and meeting homeowners. CRM entry, intro emails, photo uploads, and reports get pushed to tonight, or never. Every delay is a lead that goes cold, or goes to whoever followed up first. That gap between the conversation and the first follow-up is your speed to lead.</p></div>
     <div class="q right">
       <span class="who goal">The goal</span>
       <blockquote class="words">The PM says yes or no. Everything else gets done.</blockquote>
@@ -479,7 +497,7 @@ Add to the CRM? YES / EDIT</div>
             <div class="m sys" data-at="4">3:02 PM</div>
             <div class="m in" data-at="4">📩 Maria replied: "Friday at 2 works. Do I need to be home?" It's in your inbox.</div>
             <div class="m sys" data-at="5">Friday 2:47 PM</div>
-            <div class="m out ph" data-at="5"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:45% 30%"><img src="/automationagent/assets/frames/f003.jpg" alt=""><img src="/automationagent/assets/before.jpg" alt="" style="object-position:70% 20%"></div>
+            <div class="m out ph" data-at="5"><img src="/speed-to-lead/assets/before.jpg" alt="" style="object-position:45% 30%"><img src="/speed-to-lead/assets/frames/f003.jpg" alt=""><img src="/speed-to-lead/assets/before.jpg" alt="" style="object-position:70% 20%"></div>
             <div class="m in" data-at="5">6 photos added to Maria Alvarez · Lead #1042, with notes on each: hail bruising on the north slope, lifted shingles at the ridge, worn vent boot.</div>
             <div class="m in" data-at="6">Inspection report is ready (6 photos + notes). Email it to Maria? YES / SKIP</div>
             <div class="m out" data-at="6">YES</div>
@@ -489,9 +507,9 @@ Add to the CRM? YES / EDIT</div>
         <div class="fl feed" data-show="2-4"><div class="h">Your CRM · Lead #1042</div><div>Contact: Maria Alvarez</div><div>Address, phone, email</div><div>Notes from the conversation</div><div>Assigned to the PM</div></div>
         <div class="fl mail" data-show="3-4"><div class="from">From: chris@yourcompany.com</div><b>Great meeting you today, Maria</b>Hi <span class="f">Maria</span>, thanks for talking with me at <span class="f">1287 Maple Ridge</span>. I'm <span class="f">Chris</span>, your project manager. Here's a bit about us and what happens next.<br><span class="cta">Confirm Friday's inspection</span></div>
         <div class="fl rep" data-show="6-6"><div class="rh"><b>Roof inspection report</b><small>Lead #1042</small></div>
-          <div class="ri"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:45% 30%"><span>Front slope: granule loss, aging shingles</span></div>
-          <div class="ri"><img src="/automationagent/assets/frames/f003.jpg" alt=""><span>North slope: hail bruising</span></div>
-          <div class="ri"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:70% 20%"><span>Ridge: lifted shingles, worn vent boot</span></div>
+          <div class="ri"><img src="/speed-to-lead/assets/before.jpg" alt="" style="object-position:45% 30%"><span>Front slope: granule loss, aging shingles</span></div>
+          <div class="ri"><img src="/speed-to-lead/assets/frames/f003.jpg" alt=""><span>North slope: hail bruising</span></div>
+          <div class="ri"><img src="/speed-to-lead/assets/before.jpg" alt="" style="object-position:70% 20%"><span>Ridge: lifted shingles, worn vent boot</span></div>
           <div class="rs">Recommendation and next steps →</div></div>
       </div></div>
       <div class="steps">
@@ -512,7 +530,7 @@ Add to the CRM? YES / EDIT</div>
   <div class="in">
     <div class="n2l">
       <div class="card rv"><span class="k">01 · PM texts</span>
-        <div class="thumbs"><img src="/automationagent/assets/before.jpg" alt="Front of the house and main roof slope" style="object-position:45% 30%" loading="lazy"><img src="/automationagent/assets/frames/f003.jpg" alt="Aerial view of the roof" loading="lazy"><img src="/automationagent/assets/before.jpg" alt="Roof ridge line" style="object-position:70% 20%" loading="lazy"><img src="/automationagent/assets/before.jpg" alt="Side slope of the roof" style="object-position:10% 40%" loading="lazy"></div>
+        <div class="thumbs"><img src="/speed-to-lead/assets/before.jpg" alt="Front of the house and main roof slope" style="object-position:45% 30%" loading="lazy"><img src="/speed-to-lead/assets/frames/f003.jpg" alt="Aerial view of the roof" loading="lazy"><img src="/speed-to-lead/assets/before.jpg" alt="Roof ridge line" style="object-position:70% 20%" loading="lazy"><img src="/speed-to-lead/assets/before.jpg" alt="Side slope of the roof" style="object-position:10% 40%" loading="lazy"></div>
         <div class="bub me">maria alvarez inspection</div></div>
       <span class="arr" aria-hidden="true">→</span>
       <div class="card rv d1"><span class="k">02 · Agent files + describes</span>
@@ -520,7 +538,7 @@ Add to the CRM? YES / EDIT</div>
         <div class="filed">Filed to Maria Alvarez · Lead #1042</div></div>
       <span class="arr" aria-hidden="true">→</span>
       <div class="card rv d2"><span class="k">03 · Report emailed</span>
-        <div class="mini"><b>Roof inspection report</b><span>1287 Maple Ridge Dr · Prepared by Chris</span><div class="ph2"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:45% 30%" loading="lazy"><img src="/automationagent/assets/frames/f003.jpg" alt="" loading="lazy"><img src="/automationagent/assets/before.jpg" alt="" style="object-position:70% 20%" loading="lazy"></div><span class="bar2"></span><span class="bar2 s"></span><span class="bar2 t"></span></div>
+        <div class="mini"><b>Roof inspection report</b><span>1287 Maple Ridge Dr · Prepared by Chris</span><div class="ph2"><img src="/speed-to-lead/assets/before.jpg" alt="" style="object-position:45% 30%" loading="lazy"><img src="/speed-to-lead/assets/frames/f003.jpg" alt="" loading="lazy"><img src="/speed-to-lead/assets/before.jpg" alt="" style="object-position:70% 20%" loading="lazy"></div><span class="bar2"></span><span class="bar2 s"></span><span class="bar2 t"></span></div>
         <ul><li><b>Your template,</b> your logo, your wording</li><li><b>Inspection or estimate</b> report from the same photos</li><li><b>PM approves</b> before it's emailed</li></ul></div>
     </div>
     <p class="n2l-note">The PM sees every report before it goes out. Nothing is sent to a prospect without a "YES".</p>
@@ -584,7 +602,7 @@ Add to the CRM? YES / EDIT</div>
 
 <!-- SCORECARD -->
 <section class="light band" id="metrics">
-  <div class="in head"><span class="label">What you'll finally see</span><h2>Speed, by PM.</h2><p class="sub">Every lead, prompt, approval, and send is logged, so the follow-up numbers build themselves.</p></div>
+  <div class="in head"><span class="label">What you'll finally see</span><h2>Speed to lead, by project manager.</h2><p class="sub">Every lead, prompt, approval, and send is logged, so the follow-up numbers build themselves.</p></div>
   <div class="in sc">
     <div class="board rv" id="board">
       <div class="bh"><span>PM scorecard · 30 days</span><em>Example data</em></div>
@@ -629,7 +647,7 @@ Add to the CRM? YES / EDIT</div>
     </div>
     <div class="goals rv">
       <div class="gr gh"><span>What we measure</span><span>Where it comes from</span></div>
-      <div class="gr"><span><b>Speed to first contact</b>Time from the door conversation to the intro email</span><span>Agent log, from day 1</span></div>
+      <div class="gr"><span><b>Speed to lead</b>Time from the door conversation to the intro email</span><span>Agent log, from day 1</span></div>
       <div class="gr"><span><b>Admin time saved</b>Leads, photos, and reports the PM didn't enter by hand</span><span>Agent log, from day 1</span></div>
       <div class="gr"><span><b>Replies</b>Prospects who answered the intro email, and how fast the PM responded</span><span>PM inboxes, with email approval</span></div>
       <div class="gr"><span><b>Lead → won</b>Pilot PMs' close rate vs. the rest of the team, same 30 days</span><span>Your CRM</span></div>
@@ -642,7 +660,7 @@ Add to the CRM? YES / EDIT</div>
 <section class="band" id="roadmap">
   <div class="in head"><span class="label">Roadmap</span><h2>Start with one.<br>Add the next.</h2><p class="sub">Each piece goes on after the one before it is working for your PMs.</p></div>
   <div class="in courses">
-    <article class="course now" style="--i:0"><span class="no">01</span><div class="bd"><span class="tg">Now</span><h3>Field-to-CRM agent</h3><p>Voice memo to lead, the intro email on YES, reply alerts, photos filed and described, and inspection reports emailed.</p></div></article>
+    <article class="course now" style="--i:0"><span class="no">01</span><div class="bd"><span class="tg">Now</span><h3>Speed-to-lead agent</h3><p>Voice memo to lead, the intro email on YES, reply alerts, photos filed and described, and inspection reports emailed.</p></div></article>
     <article class="course" style="--i:1"><span class="no">02</span><div class="bd"><span class="tg">Next</span><h3>Full follow-up sequences</h3><p>Every email after the intro, timed to the job type, with reminders when a lead goes quiet and a manager list for the ones that slip.</p></div></article>
     <article class="course" style="--i:2"><span class="no">03</span><div class="bd"><span class="tg">Then</span><h3>Estimates on the spot</h3><p>Estimate reports from photos, measurements, and your price book, ready for the PM to approve from the driveway.</p></div></article>
     <article class="course" style="--i:3"><span class="no">04</span><div class="bd"><span class="tg">Later</span><h3>Reviews and referrals</h3><p>A quick check with the PM when the job is done, then a review and referral ask only for the happy customers.</p></div></article>
@@ -666,6 +684,18 @@ Add to the CRM? YES / EDIT</div>
   </div>
 </section>
 
+<!-- WHAT IS SPEED TO LEAD -->
+<section class="band" id="speed-to-lead">
+  <div class="in head"><span class="label">Speed to lead</span><h2>What is speed to lead?</h2><p class="def">Speed to lead is the time between a new lead showing up and your team's first real response: a call, a text, or an email. The shorter that gap, the better your chance of reaching the prospect while they are still interested, and before a competitor does. For field teams, the lead usually starts with a conversation at the door or on a job site, so the clock starts there, not when someone finally types it into the CRM.</p></div>
+  <div class="in"><div class="faq">
+      <details><summary><h3>How do you calculate speed to lead?</h3></summary><p>For each lead, subtract the time it came in from the time of the first response. Track the median across all leads and break it out by rep, because one slow rep can hide behind a fast team average. Door leads are hard to measure because the CRM only knows when someone typed the lead in. The agent logs when the conversation happened and when the intro email went out, so the number reflects what really happened.</p></details>
+      <details><summary><h3>What is a speed to lead agent?</h3></summary><p>A speed to lead agent is software that makes the first response to a new lead for your team, so it doesn't wait for someone's free time. This one is built for field teams: it turns a project manager's voice note into a CRM lead, drafts the intro email, and sends it from the project manager's own inbox once they text back YES.</p></details>
+      <details><summary><h3>What is a good speed to lead?</h3></summary><p>Faster than anyone else the prospect is talking to. For door and job-site leads, a practical target is having the intro email in the homeowner's inbox before the project manager reaches the next appointment. The pilot measures your current speed first, so you can see the change for each project manager.</p></details>
+      <details><summary><h3>How is this different from other speed to lead software?</h3></summary><p>Most speed to lead tools respond to web form and ad leads, which are already in a system when they arrive. Field leads start as a conversation, so nothing happens until someone enters them. This agent starts at the conversation: it enters the lead, sends the intro, and follows up from there.</p></details>
+      <details><summary><h3>Which CRMs does it work with?</h3></summary><p>AccuLynx, JobNimbus, Leap, Roofr, ServiceTitan, Jobber, Housecall Pro, HubSpot, Salesforce, Pipedrive, and GoHighLevel, plus other CRMs with an API. We confirm what your plan allows before anything is built.</p></details>
+  </div></div>
+</section>
+
 <!-- CLOSE -->
 <section class="close band" id="next">
   <div class="in">
@@ -685,7 +715,7 @@ Add to the CRM? YES / EDIT</div>
   <form class="lf" id="leadForm" novalidate>
     <button type="button" class="lx" id="leadClose" aria-label="Close">✕</button>
     <div class="lf-body" id="leadBody">
-      <span class="label">Field-to-CRM agent</span>
+      <span class="label">Speed-to-lead agent</span>
       <h3 id="leadTitle">Get this for your team</h3>
       <p class="lf-sub">Leave your details and we'll reach out within one business day to set up a walkthrough.</p>
       <div class="lf-grid">
@@ -701,7 +731,7 @@ Add to the CRM? YES / EDIT</div>
       <input type="hidden" name="cta">
       <p class="lf-err" id="leadErr" role="alert" hidden></p>
       <button type="submit" class="cta" id="leadSubmit">Send <span aria-hidden="true">→</span></button>
-      <p class="lf-fine">We only use this to contact you about the field-to-CRM agent.</p>
+      <p class="lf-fine">We only use this to contact you about the speed-to-lead agent.</p>
     </div>
     <div class="lf-done" id="leadDone" hidden>
       <span class="label">Thanks</span>
