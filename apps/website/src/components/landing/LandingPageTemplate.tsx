@@ -24,6 +24,18 @@ import {
 } from "@/lib/seo";
 import type { LandingContent } from "./types";
 
+/** The contractor service pages /operations is the parent of; it should link to each one. */
+const operationsServiceLinks = [
+  { label: "Missed-call text-back", href: "/missed-call-text-back" },
+  { label: "Answering service", href: "/answering-service-for-contractors" },
+  { label: "Estimate follow-up", href: "/estimate-follow-up" },
+  { label: "Outbound automation", href: "/outbound-automation" },
+  { label: "Data entry automation", href: "/data-entry-automation" },
+  { label: "Custom reporting", href: "/custom-reporting" },
+  { label: "Automated texts and emails", href: "/automated-texts-and-emails" },
+  { label: "Custom software", href: "/custom-software" },
+];
+
 export function landingPath(content: LandingContent): string {
   return `/${content.vertical}`;
 }
@@ -69,14 +81,31 @@ export function LandingPageTemplate({ content }: Props) {
       <HeroVariant content={content.hero} />
       <AnswerSummary
         summary={content.summary}
-        linksHeading={content.vertical === "operations" ? "Built for your trade" : undefined}
-        links={
+        linkGroups={
           content.vertical === "operations"
             ? [
-                { label: "Roofing contractors", href: "/roofing" },
-                ...industries.map((industry) => ({ label: industry.name, href: `/industries/${industry.slug}` })),
+                { heading: "What we set up", links: operationsServiceLinks },
+                {
+                  heading: "Built for your trade",
+                  links: [
+                    { label: "Roofing contractors", href: "/roofing" },
+                    ...industries.map((industry) => ({ label: industry.name, href: `/industries/${industry.slug}` })),
+                  ],
+                },
               ]
-            : undefined
+            : content.vertical === "firms"
+              ? [
+                  {
+                    heading: "Read next",
+                    links: [
+                      {
+                        label: "Using AI without risking client data",
+                        href: "/resources/ai-for-accounting-firms-client-data",
+                      },
+                    ],
+                  },
+                ]
+              : undefined
         }
       />
       <StatementVariant content={content.statement} />

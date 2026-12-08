@@ -1,17 +1,22 @@
 import Link from "next/link";
 
+interface SummaryLink {
+  label: string;
+  href: string;
+}
+
 interface AnswerSummaryProps {
   summary: string;
   label?: string;
-  links?: Array<{ label: string; href: string }>;
-  linksHeading?: string;
+  /** Chip groups shown under the summary, each with an optional heading. */
+  linkGroups?: Array<{ heading?: string; links: SummaryLink[] }>;
 }
 
 /**
  * Server-rendered "In short" block: a self-contained answer that search and
  * answer engines can quote without the surrounding animated sections.
  */
-export function AnswerSummary({ summary, label = "In short", links, linksHeading }: AnswerSummaryProps) {
+export function AnswerSummary({ summary, label = "In short", linkGroups = [] }: AnswerSummaryProps) {
   return (
     <section
       aria-label={label}
@@ -47,38 +52,40 @@ export function AnswerSummary({ summary, label = "In short", links, linksHeading
           >
             {summary}
           </p>
-          {links && links.length > 0 ? (
-            <nav aria-label={linksHeading ?? "Related pages"} style={{ marginTop: "20px" }}>
-              {linksHeading ? (
-                <p style={{ fontSize: "14px", fontWeight: 600, color: "#5D616A", margin: "0 0 8px" }}>
-                  {linksHeading}
-                </p>
-              ) : null}
-              <ul style={{ display: "flex", flexWrap: "wrap", gap: "8px", listStyle: "none", margin: 0, padding: 0 }}>
-                {links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        minHeight: "44px",
-                        padding: "6px 14px",
-                        borderRadius: "999px",
-                        border: "1px solid #D0D0D0",
-                        fontSize: "14px",
-                        color: "#17181B",
-                        textDecoration: "none",
-                        backgroundColor: "white",
-                      }}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
+          {linkGroups
+            .filter(({ links }) => links.length > 0)
+            .map(({ heading: linksHeading, links }) => (
+              <nav key={linksHeading ?? "related"} aria-label={linksHeading ?? "Related pages"} style={{ marginTop: "20px" }}>
+                {linksHeading ? (
+                  <p style={{ fontSize: "14px", fontWeight: 600, color: "#5D616A", margin: "0 0 8px" }}>
+                    {linksHeading}
+                  </p>
+                ) : null}
+                <ul style={{ display: "flex", flexWrap: "wrap", gap: "8px", listStyle: "none", margin: 0, padding: 0 }}>
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          minHeight: "44px",
+                          padding: "6px 14px",
+                          borderRadius: "999px",
+                          border: "1px solid #D0D0D0",
+                          fontSize: "14px",
+                          color: "#17181B",
+                          textDecoration: "none",
+                          backgroundColor: "white",
+                        }}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
         </div>
       </div>
     </section>
