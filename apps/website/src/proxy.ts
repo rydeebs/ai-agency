@@ -72,6 +72,6 @@ export function proxy(request: NextRequest): Response {
 
 export const config = {
   matcher: [
-    "/((?!api(?:/|$)|_next(?:/|$)|_vercel(?:/|$)|abacusbuilders(?:/|$)|speed-to-lead(?:/|$)|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|llms-full\\.txt$|manifest\\.webmanifest$|(?:.*/)?opengraph-image(?:-\\w+)?$|(?:.*/)?twitter-image(?:-\\w+)?$|apple-icon(?:-\\w+)?$|icon(?:-\\w+)?$|.*\\.(?:css|js|mjs|map|png|jpe?g|webp|gif|svg|ico|woff2?|mp4|avif|html)$).*)",
+    "/((?!api(?:/|$)|_next(?:/|$)|_vercel(?:/|$)|abacusbuilders(?:/|$)|speed-to-lead(?:/|$)|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|llms-full\\.txt$|manifest\\.webmanifest$|(?:.*/)?opengraph-image(?:-\\w+)?$|(?:.*/)?twitter-image(?:-\\w+)?$|apple-icon(?:-\\w+)?$|icon(?:-\\w+)?$|.*\\.(?:css|js|mjs|map|png|jpe?g|webp|gif|svg|ico|woff2?|mp4|avif|html|txt)$).*)",
   ],
 };

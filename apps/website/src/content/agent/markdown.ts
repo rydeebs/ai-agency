@@ -15,6 +15,13 @@ import {
   roofingHubContent,
   roofingServicePages,
 } from "@/content/landing/roofing";
+import {
+  contractorAnsweringServiceContent,
+  contractorEstimateFollowUpContent,
+  missedCallTextBackContent,
+} from "@/content/landing/services";
+import { serviceLinePages } from "@/content/landing/service-lines";
+import { tradeAnsweringServicePages } from "@/content/landing/trades";
 import { getToolGuide } from "@/content/tools/guides";
 import {
   assessmentTools,
@@ -504,6 +511,14 @@ const staticPages = new Map<string, string>([
   ...roofingServicePages.map(
     (page): [string, string] => [page.path, servicePageMarkdown(page)],
   ),
+  // Service pages shipped 2026-12-02/03. Their HTML advertises a .md copy, so each needs one here.
+  ...[
+    missedCallTextBackContent,
+    contractorAnsweringServiceContent,
+    contractorEstimateFollowUpContent,
+    ...serviceLinePages,
+    ...tradeAnsweringServicePages,
+  ].map((page): [string, string] => [page.path, servicePageMarkdown(page)]),
   ["/firms", landingPageMarkdown(firmsContent)],
   ["/101", landingPageMarkdown(ai101Content)],
   ["/tools", toolsMarkdown()],
