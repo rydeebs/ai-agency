@@ -24,14 +24,16 @@ const nextConfig: NextConfig = {
         destination: "https://newrevgen.com/:path*",
         permanent: true,
       },
+      // The field-to-CRM agent page moved to its keyword URL.
+      { source: "/automationagent", destination: "/speed-to-lead", permanent: true },
     ];
   },
   async rewrites() {
     return [
       // Serve the self-contained Abacus Builders demo at a clean, extension-less URL.
       { source: "/abacusbuilders/demo", destination: "/abacusbuilders/demo.html" },
-      // Field-to-CRM automation agent demo: a self-contained page with its own lead form.
-      { source: "/automationagent", destination: "/automationagent/index.html" },
+      // Speed-to-lead agent page: a self-contained page with its own lead form.
+      { source: "/speed-to-lead", destination: "/speed-to-lead/index.html" },
     ];
   },
 };
