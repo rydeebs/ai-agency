@@ -20,6 +20,7 @@ const footerColumns: Array<{ heading: string; links: FooterLink[] }> = [
       { label: 'Contractors & Service', href: '/operations' },
       { label: 'HVAC', href: '/industries/hvac' },
       { label: 'Plumbing', href: '/industries/plumbing' },
+      { label: 'Remodeling', href: '/industries/remodeling' },
       { label: 'Propane & Fuel', href: '/industries/propane-fuel-delivery' },
       { label: 'Paving', href: '/industries/paving' },
       { label: 'All Industries', href: '/industries' },

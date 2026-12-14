@@ -343,6 +343,11 @@ export const missedCallRecoveryContent: ServicePageContent = {
       label: "Missed-call text-back for all trades",
       description: "How text-back works for HVAC, plumbing, electrical, and other service businesses.",
     },
+    {
+      href: "/resources/texting-ai-calls-consent-rules",
+      label: "Texting and AI call consent rules",
+      description: "Consent, STOP handling, quiet hours, A2P 10DLC, and vendor questions.",
+    },
   ],
   faq: roofingFaq([
     {
@@ -363,7 +368,7 @@ export const missedCallRecoveryContent: ServicePageContent = {
     },
     {
       q: "Is it okay to text homeowners who called us?",
-      a: "Texting rules vary, so we keep these messages limited to people who contacted you first, include opt-out handling, and recommend confirming your obligations with your phone provider or counsel.",
+      a: "Texting rules vary, so we keep these messages limited to people who contacted you first, include opt-out handling, and recommend confirming your obligations with your phone provider or counsel. Our [texting and AI call consent checklist](/resources/texting-ai-calls-consent-rules) covers consent records, STOP handling, A2P 10DLC, and questions to ask a vendor.",
     },
     {
       q: "How do I know if missed-call recovery is working?",

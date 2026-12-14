@@ -259,6 +259,94 @@ export const industries: Industry[] = [
     parent: "/operations",
   },
   {
+    slug: "remodeling",
+    name: "Remodeling contractors",
+    metaTitle: "AI for Remodeling Contractors: Estimates and Consults",
+    metaDescription:
+      "How AI helps remodelers answer new inquiries fast, recover missed calls, book design consults, and follow up on open estimates over long decision cycles.",
+    eyebrow: "Industries / Remodeling",
+    h1: "Book design consults faster and keep open remodeling estimates moving through long decision cycles.",
+    summary:
+      "NewRevGen helps owner-led remodelers (kitchens, baths, additions) use AI to answer new inquiries quickly, recover missed calls, book design consults, and follow up on open estimates while homeowners take weeks to decide. The workflows run on your current CRM and phone system, so the office spends less time chasing callbacks and more time getting projects onto the calendar.",
+    painPoints: [
+      "Website and phone inquiries for kitchens, baths, and additions wait while the owner is on a job site.",
+      "Missed calls during estimates or installs often mean the homeowner books a consult with someone else.",
+      "Design consults are booked by hand across email, texts, and a shared calendar.",
+      "Open estimates sit for weeks with no steady follow-up while the homeowner compares quotes.",
+      "Project notes, selections, and who owns the next step live in the estimator's head or a text thread.",
+    ],
+    workflows: [
+      {
+        title: "Fast response to new inquiries",
+        description:
+          "Calls, web forms, and emails get an immediate acknowledgment, a few qualifying questions (project type, address, timeline), and an assigned owner in the CRM so nothing sits in a shared inbox.",
+      },
+      {
+        title: "Missed-call text-back",
+        description:
+          "When the office cannot pick up, the caller gets a text asking whether they need a design consult, an estimate, or a question on an existing project, and the reply is logged for follow-up. More on how [missed-call text-back](/missed-call-text-back) works.",
+      },
+      {
+        title: "Design consult booking",
+        description:
+          "Qualified leads can book a consult against open calendar slots you define, or request times that your team confirms, so scheduling does not depend on phone tag.",
+      },
+      {
+        title: "Open estimate follow-up",
+        description:
+          "Kitchen, bath, and addition quotes get a follow-up cadence suited to longer decision cycles, with drafts reviewed by your team before they send early on. See [how to follow up on open estimates](/resources/follow-up-on-open-estimates).",
+      },
+      {
+        title: "Project and selection notes in one place",
+        description:
+          "Homeowner questions, selections, and next steps are written back to the job record so anyone in the office can answer without calling the owner on a job site.",
+      },
+    ],
+    systems: [
+      "CRM or field-service software (such as Jobber, Housecall Pro, or Buildertrend)",
+      "Phone system and business texting",
+      "Website contact forms",
+      "Shared calendar for consults",
+      "Accounting software",
+      "Spreadsheets for open estimates and selections",
+    ],
+    firstSteps: [
+      "Walk through how a remodeling lead moves from first inquiry to consult to signed estimate today.",
+      "Pick one workflow closest to revenue, usually missed-call recovery or estimate follow-up.",
+      "Build it on your current CRM and phone system, with your team approving customer-facing messages at first.",
+      "Measure booked consults and estimate outcomes, then expand to consult booking or project notes.",
+    ],
+    faqs: [
+      {
+        q: "Can AI help a remodeling company book design consults?",
+        a: "Yes. AI can answer new inquiries, collect project type and address, and offer consult times from the calendar rules you set, or queue requests for your team to confirm. Pricing and scope stay with your estimator.",
+      },
+      {
+        q: "How should remodelers follow up on open estimates?",
+        a: "Give every open kitchen, bath, or addition quote a status, an owner, and a follow-up schedule that matches a longer decision cycle. Automation sends the routine check-ins; your team handles price questions and revised scopes. The [estimate follow-up gap tool](/tools/estimate-follow-up-gap) helps you see how many quotes are going quiet.",
+      },
+      {
+        q: "What happens when a remodeler misses a call from a homeowner?",
+        a: "Often the homeowner calls the next company on the list. A missed-call text-back keeps the conversation with you, asks what they need, and creates a callback task in your CRM. Use the [missed-call calculator](/tools/missed-call-calculator) with your own numbers.",
+      },
+      {
+        q: "Will AI replace my remodeling office manager or estimator?",
+        a: "No. NewRevGen builds systems that take repetitive chase work off your office, such as first replies, consult reminders, and estimate follow-up. Your team still runs consults, pricing, and selections, and consequential messages keep a human approval step.",
+      },
+      {
+        q: "What should a remodeling company automate first?",
+        a: "Start with the leak closest to booked work: usually slow replies to new inquiries and missed calls, or open estimates that never get a second touch. A focused pilot can often go live in 2-4 weeks once access and scope are confirmed. See [what to automate first](/resources/what-to-automate-first).",
+      },
+    ],
+    relatedTools: ["/tools/estimate-follow-up-gap", "/tools/missed-call-calculator", "/tools/revenue-leak-scorecard"],
+    relatedResources: [
+      "follow-up-on-open-estimates",
+      "stop-losing-revenue-from-missed-calls",
+      "texting-ai-calls-consent-rules",
+    ],
+    parent: "/operations",
+  },
+  {
     slug: "propane-fuel-delivery",
     name: "Propane and fuel delivery companies",
     metaTitle: "AI for Propane and Fuel Delivery: Will-Call and Tanks",
