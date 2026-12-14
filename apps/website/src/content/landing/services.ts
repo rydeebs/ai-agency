@@ -110,7 +110,7 @@ export const missedCallTextBackContent: ServicePageContent = {
       heading: "Texting rules to sort out before you turn it on",
       paragraphs: [
         "In the US, carriers expect businesses that text customers from a local number to register that number for business texting, often called A2P 10DLC registration, through their phone or texting provider. Unregistered business texts can be filtered or blocked, so we check this first.",
-        "Keep messages to people who called you first, honor anyone who replies STOP, and confirm your obligations with your provider or counsel. We set up opt-out handling as part of every build.",
+        "Keep messages to people who called you first, honor anyone who replies STOP, and confirm your obligations with your provider or counsel. We set up opt-out handling as part of every build. For a plain-English checklist covering consent, opt-outs, quiet hours, A2P 10DLC, and AI voice rules, read [texting and AI call rules for contractors](/resources/texting-ai-calls-consent-rules).",
       ],
     },
     {
@@ -157,6 +157,11 @@ export const missedCallTextBackContent: ServicePageContent = {
   related: [
     relatedLinks.missedCallTool,
     relatedLinks.missedCallsGuide,
+    {
+      href: "/resources/texting-ai-calls-consent-rules",
+      label: "Texting and AI call consent rules",
+      description: "Consent, STOP handling, quiet hours, A2P 10DLC, and questions to ask a vendor.",
+    },
     relatedLinks.hvac,
     relatedLinks.plumbing,
     relatedLinks.roofing,
@@ -187,6 +192,10 @@ export const missedCallTextBackContent: ServicePageContent = {
       {
         q: "What happens when the caller texts back?",
         a: "The reply lands in your CRM or a shared inbox your team already watches, and the assigned person is notified. If nobody responds in the time you set, the owner gets a reminder.",
+      },
+      {
+        q: "Is it okay to auto-text missed callers?",
+        a: "We keep texts limited to people who called you, honor STOP, and check A2P registration with your provider. Rules still depend on your facts, so review our [consent checklist](/resources/texting-ai-calls-consent-rules) and confirm obligations with your provider or counsel.",
       },
       {
         q: "How do I know it is working?",

@@ -71,7 +71,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "Does this work for every trade?" },
       {
         type: "p",
-        text: "The pattern is the same, but the routing rules change. An [HVAC company](/industries/hvac) in a heat wave or a [plumbing shop](/industries/plumbing) handling burst pipes needs emergency routing first. A roofing or remodeling company cares more about getting estimate requests onto the calendar. If you are weighing a voice agent against a live answering service, see [AI receptionist vs. answering service](/resources/ai-receptionist-vs-answering-service).",
+        text: "The pattern is the same, but the routing rules change. An [HVAC company](/industries/hvac) in a heat wave or a [plumbing shop](/industries/plumbing) handling burst pipes needs emergency routing first. A roofing or [remodeling](/industries/remodeling) company cares more about getting estimate requests onto the calendar. If you are weighing a voice agent against a live answering service, see [AI receptionist vs. answering service](/resources/ai-receptionist-vs-answering-service).",
       },
       { type: "h2", text: "Where NewRevGen fits" },
       {
@@ -94,13 +94,175 @@ export const resources: Resource[] = [
       },
       {
         q: "Is texting customers back automatically allowed?",
-        a: "Texting rules depend on your phone provider, how the customer contacted you, and the content of the message. Replying to someone who just called your business is common, but check your provider's requirements and get your own advice on consent rules before turning on any automated messaging.",
+        a: "Texting rules depend on your phone provider, how the customer contacted you, and the content of the message. Replying to someone who just called your business is common, but check consent, opt-out handling, and A2P registration before you turn anything on. See our [checklist on texting and AI call rules](/resources/texting-ai-calls-consent-rules), and get your own advice from counsel when you need it.",
       },
     ],
     datePublished: "2026-12-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-14",
     relatedTools: ["/tools/missed-call-calculator", "/tools/revenue-leak-scorecard"],
     relatedIndustries: ["hvac", "plumbing", "electrical"],
+  },
+  {
+    slug: "texting-ai-calls-consent-rules",
+    title: "Texting and AI calls for contractors: consent, opt-outs, and AI voice rules",
+    metaTitle: "Texting and AI Calls: Consent Rules for Contractors",
+    metaDescription:
+      "Plain-English checklist for contractors on texting and AI calls: consent, opt-outs, quiet hours, A2P 10DLC, AI voice rules, and vendor questions.",
+    category: "Automation basics",
+    answer:
+      "Before you turn on auto-text for missed callers or an AI voice on your business line, confirm how you will record consent, honor STOP and other opt-outs, respect calling-time rules, register for A2P 10DLC business texting, disclose AI or recorded voice where required, and handle call-recording notices. This page is a practical checklist for evaluating vendors, not legal advice. Confirm the details with your phone provider and your own counsel.",
+    takeaways: [
+      "Keep a record of how each person consented to texts or AI calls, and when.",
+      "Honor STOP and other opt-outs immediately, and test that path before go-live.",
+      "Telemarketing calls to homes are restricted before 8 a.m. and after 9 p.m. local time under FCC rules.",
+      "US carriers expect A2P 10DLC brand and campaign registration for business texts from local numbers.",
+      "FCC rules treat AI-generated voices as artificial voices under the TCPA, which means consent rules apply.",
+      "Ask every vendor plain questions about consent, opt-outs, registration, disclosure, and logs before you buy.",
+    ],
+    body: [
+      {
+        type: "callout",
+        title: "General information, not legal advice",
+        text: "This guide summarizes publicly available FCC, FTC, CTIA, and The Campaign Registry materials for contractors evaluating tools. It is not legal advice, and it is not a compliance program. Rules depend on how you contact people, what you say, which states you serve, and how your vendor sends messages. Have your own counsel and your phone or texting provider review your setup before you go live.",
+      },
+      { type: "h2", text: "Why contractors ask these questions" },
+      {
+        type: "p",
+        text: "Owner-led shops use [missed-call text-back](/missed-call-text-back) and AI call answering to stop losing jobs when nobody can pick up. Those tools only help if messages actually deliver, opt-outs work, and you can explain how consent was obtained. The same checklist applies whether you are a [roofer recovering missed calls](/roofing/missed-call-recovery), an HVAC or plumbing shop, or a remodeler booking consults.",
+      },
+      { type: "h2", text: "Consent records: what to keep" },
+      {
+        type: "p",
+        text: "The [FCC consumer guide on unwanted robocalls and texts](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts) explains that autodialed or prerecorded calls and texts to wireless numbers generally need the called party's consent, and that prerecorded telemarketing calls need prior written consent. Industry messaging practices go further: the [CTIA Messaging Principles and Best Practices](https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf) expect Non-Consumer (business) senders to obtain a consumer's consent before messaging them.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Write down how consent was obtained: the person called you, filled out a form, checked a box, or signed a service agreement.",
+          "Keep the date, phone number, channel (call, form, text), and the wording they agreed to when you have it.",
+          "Separate transactional replies (for example, answering someone who just called) from marketing broadcasts. Different use cases often need different consent and different registered campaigns.",
+          "Store consent with the customer record in your CRM so any vendor or staff member can see it.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Missed-call text-back is usually limited to people who just dialed your business. That is a common pattern, but it does not replace getting advice on your own facts. Our [missed-call recovery guide](/resources/stop-losing-revenue-from-missed-calls) covers the operational side of catching those callers.",
+      },
+      { type: "h2", text: "STOP and other opt-out handling" },
+      {
+        type: "p",
+        text: "If someone asks to stop texts, stop. CTIA's messaging principles treat clear opt-out handling as a core expectation for business messaging, and carriers filter senders that ignore it. Build and test the path before the first live text goes out.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Accept common keywords such as STOP, and make sure HELP returns useful contact information.",
+          "Remove the number from automated texts immediately, including follow-up sequences and marketing lists.",
+          "Log the opt-out on the customer record so a different tool does not text them again.",
+          "Confirm with your provider how long suppression lasts and whether it applies across all of your campaigns.",
+        ],
+      },
+      { type: "h2", text: "Quiet hours and calling-time rules" },
+      {
+        type: "p",
+        text: "Under FCC rules summarized in the [same FCC consumer guide](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts), telemarketing calls to a home are prohibited before 8 a.m. and after 9 p.m. local time at the called party. The FTC's [Complying with the Telemarketing Sales Rule](https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule) guide covers related telemarketing disclosures and practices for sellers who make or receive covered calls.",
+      },
+      {
+        type: "p",
+        text: "Ask your vendor how outbound AI calls and sales follow-ups respect local time zones, and whether after-hours messages are limited to people who contacted you first. Do not assume a missed-call reply and a cold outreach campaign follow the same rules.",
+      },
+      { type: "h2", text: "What is A2P 10DLC?" },
+      {
+        type: "p",
+        text: "A2P means application-to-person messaging: texts sent by software on behalf of a business, not person-to-person chats. 10DLC means those messages go over a standard 10-digit local phone number. US carriers use [The Campaign Registry](https://www.campaignregistry.com/) so brands and messaging use cases (campaigns) are registered before business traffic is allowed on that channel. The Campaign Registry's [10DLC overview](https://www.campaignregistry.com/wp-content/uploads/TCR-Intro-2026-v4_comp.pdf) states that businesses texting customers or employees on 10DLC need to register, usually through their messaging provider rather than directly with The Campaign Registry.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Register your brand (who is sending) and campaign (what the texts are for) through your phone or texting provider.",
+          "Use a campaign type that matches the real use case, such as customer care for missed-call replies versus marketing for promotional blasts.",
+          "Expect unregistered or mismatched traffic to be filtered or blocked by carriers.",
+          "Keep CTIA messaging principles in mind when you describe opt-in language and sample messages during registration. The current principles are also linked from [CTIA's industry commitments page](https://www.ctia.org/the-wireless-industry/industry-commitments/messaging-principles-and-best-practices).",
+        ],
+      },
+      { type: "h2", text: "AI voice disclosure and TCPA treatment" },
+      {
+        type: "p",
+        text: "In February 2024 the FCC confirmed that AI technologies that generate human-sounding voices are \"artificial\" voices under the Telephone Consumer Protection Act. The Commission's [declaratory ruling summary](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal) and the [full ruling PDF](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf) state that calls using those technologies generally need the called party's prior express consent, unless an emergency purpose or an FCC exemption applies. Telemarketing that uses artificial or prerecorded voice typically needs prior express written consent under the Commission's rules.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Decide when the system should say it is an automated or AI assistant, and put that wording in the script you approve.",
+          "Identify your company clearly at the start of any prerecorded or artificial-voice message, consistent with FCC robocall identification expectations in the consumer guide linked above.",
+          "Give callers an easy way to reach a person, especially for emergencies and frustrated callers.",
+          "Do not let the system quote prices, promise arrival times, or diagnose safety issues unless you have explicitly approved those rules.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you are comparing live answering and AI intake, see [AI receptionist vs. answering service](/resources/ai-receptionist-vs-answering-service).",
+      },
+      { type: "h2", text: "Call recording notices" },
+      {
+        type: "p",
+        text: "Call recording rules are often state-law questions (one-party vs all-party consent), not a single federal checklist. Ask your counsel which states you serve and what notice is required before a call is recorded or transcribed. Operationally, many contractors play a short notice at the start of recorded lines and keep a log of which calls were recorded.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Ask the vendor whether calls are recorded or transcribed by default.",
+          "Confirm where recordings are stored, who can access them, and how long they are kept.",
+          "Make sure your approved greeting includes any recording notice your counsel requires.",
+          "Turn recording off, or pause it, when your policy says you must.",
+        ],
+      },
+      { type: "h2", text: "Questions to ask a texting or AI calling vendor" },
+      {
+        type: "ol",
+        items: [
+          "How do you capture and store consent for texts and for AI or prerecorded voice calls?",
+          "What happens when someone texts STOP or asks to opt out on a call?",
+          "Is our brand and campaign registered for A2P 10DLC, and who owns that registration if we leave?",
+          "How do outbound calls and texts respect local quiet hours and time zones?",
+          "When does the AI disclose that it is automated, and can we edit that wording?",
+          "Are calls recorded or transcribed, and how is that disclosed?",
+          "Where do message and call logs live, and can we export them into our CRM?",
+          "Who is responsible if carriers filter our traffic or a regulator asks how consent was obtained?",
+        ],
+      },
+      { type: "h2", text: "Where NewRevGen fits" },
+      {
+        type: "p",
+        text: "We set up [missed-call text-back](/missed-call-text-back) and call answering on the number you already use, check texting registration with your provider, honor opt-outs, and keep your team approving customer-facing wording. We do not provide legal advice. If you want help mapping the operational checklist to your phone system and CRM, [get in touch](/contact).",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is it legal to auto-text someone who just called my contracting business?",
+        a: "Many contractors text people who just called, but legality depends on consent rules, message content, and how the text is sent. Review FCC and industry guidance with your provider and counsel, keep messages limited to people who contacted you, and honor opt-outs. This page is general information, not a yes or no for your facts.",
+      },
+      {
+        q: "Do I need consent to text leads from my website form?",
+        a: "Business texts generally need an appropriate consent path, and CTIA messaging principles expect Non-Consumer senders to obtain consent before messaging. Website forms should say you will text them, collect a clear agreement, and store that record. Ask counsel how to word the notice for your states and use cases.",
+      },
+      {
+        q: "What are the rules for AI phone calls to customers?",
+        a: "The FCC has confirmed that AI-generated human-sounding voices are artificial voices under the TCPA, so those calls generally need prior express consent unless an emergency purpose or exemption applies. Telemarketing with artificial or prerecorded voice typically needs prior express written consent. Disclose when appropriate, identify your company, and keep a path to a person.",
+      },
+      {
+        q: "What is A2P 10DLC registration?",
+        a: "A2P 10DLC is the US carrier framework for business texts sent from a 10-digit local number. Brands and campaigns are registered through The Campaign Registry via your messaging provider so carriers know who is sending and what the traffic is for. Unregistered business texts can be filtered or blocked.",
+      },
+      {
+        q: "Does NewRevGen give legal advice on texting compliance?",
+        a: "No. We help with the operational setup: registration checks with your provider, opt-out handling, approved wording, and CRM logging. For legal conclusions about consent or recording laws, use your own counsel.",
+      },
+    ],
+    datePublished: "2026-12-14",
+    dateModified: "2026-12-14",
+    relatedTools: ["/tools/missed-call-calculator", "/tools/revenue-leak-scorecard"],
+    relatedIndustries: ["hvac", "plumbing", "remodeling", "electrical"],
   },
   {
     slug: "follow-up-on-open-estimates",
@@ -165,7 +327,7 @@ export const resources: Resource[] = [
       { type: "h2", text: "Which trades benefit most?" },
       {
         type: "p",
-        text: "Any business with a gap between quote and decision. That includes [roofing](/roofing/estimate-follow-up), system replacements for [HVAC](/industries/hvac), and larger [septic, excavation, and well drilling](/industries/septic-excavation-well-drilling) projects where customers take time to decide. If you are not sure whether estimates or missed calls are the bigger leak, read [what to automate first](/resources/what-to-automate-first).",
+        text: "Any business with a gap between quote and decision. That includes [roofing](/roofing/estimate-follow-up), system replacements for [HVAC](/industries/hvac), [remodeling](/industries/remodeling) kitchens and baths, and larger [septic, excavation, and well drilling](/industries/septic-excavation-well-drilling) projects where customers take time to decide. If you are not sure whether estimates or missed calls are the bigger leak, read [what to automate first](/resources/what-to-automate-first).",
       },
       { type: "h2", text: "Where NewRevGen fits" },
       {
@@ -184,13 +346,13 @@ export const resources: Resource[] = [
       },
       {
         q: "Should estimate follow-up be by text or email?",
-        a: "Use the channel the customer used to reach you and the one your team already works from. Many shops use email for the quote itself and a short text for check-ins, but the right mix depends on your customers.",
+        a: "Use the channel the customer used to reach you and the one your team already works from. Many shops use email for the quote itself and a short text for check-ins, but the right mix depends on your customers. If you text, review [consent and opt-out rules](/resources/texting-ai-calls-consent-rules) before you automate.",
       },
     ],
     datePublished: "2026-12-01",
-    dateModified: "2026-12-01",
+    dateModified: "2026-12-14",
     relatedTools: ["/tools/estimate-follow-up-gap", "/tools/revenue-leak-scorecard"],
-    relatedIndustries: ["hvac", "septic-excavation-well-drilling", "restoration"],
+    relatedIndustries: ["hvac", "remodeling", "septic-excavation-well-drilling", "restoration"],
   },
   {
     slug: "what-to-automate-first",

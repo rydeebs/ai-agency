@@ -8,7 +8,7 @@ import { breadcrumbNode, buildMetadata, graph, itemListNode, webPageNode } from 
 
 const title = "AI and Automation Guides for Service Businesses";
 const description =
-  "Plain answers on missed calls, estimate follow-up, AI receptionists, connecting your CRM and accounting tools, AI pilots, and getting a business ready to sell.";
+  "Plain answers on missed calls, texting and AI call rules, estimate follow-up, AI receptionists, CRM connections, AI pilots, and getting a business ready to sell.";
 
 export const metadata: Metadata = buildMetadata({ title, description, path: "/resources" });
 
